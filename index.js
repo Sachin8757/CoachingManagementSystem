@@ -12,6 +12,8 @@ const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
 
 
+
+
 // ==============================
 // SESSION
 // ==============================
@@ -60,6 +62,6 @@ app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
 
 
 
-app.listen("3000",(req,res)=>{
+app.listen(Port,(req,res)=>{
     console.log(`Server Running on ${Port}`)
 })

@@ -1,5 +1,7 @@
 <% layout("./layout/boilerplate") -%>
+
 <link rel="stylesheet" href="/css/admin/dashboard.css">
+
 <main class="admin-dashboard">
 
     <!-- =========================================
@@ -8,9 +10,7 @@
 
     <aside class="admin-sidebar" id="adminSidebar">
 
-        <!-- Logo -->
-
-        <a href="/admin/dashboard" class="admin-logo">
+        <a href="/dashboard" class="admin-logo">
 
             <span class="admin-logo-mark">
                 N
@@ -23,22 +23,27 @@
         </a>
 
 
-        <!-- Admin Profile -->
+        <!-- ADMIN PROFILE -->
 
         <div class="admin-profile">
 
             <div class="admin-avatar">
-                <%= admin?.name ? admin.name.charAt(0).toUpperCase() : 'A' %>
+
+                <%= admin?.name
+                    ? admin.name.charAt(0).toUpperCase()
+                    : "A"
+                %>
+
             </div>
 
             <div class="admin-profile-info">
 
                 <strong>
-                    <%= admin?.name || 'Admin' %>
+                    <%= admin?.name || "Admin" %>
                 </strong>
 
                 <span>
-                    Founder
+                    Administrator
                 </span>
 
             </div>
@@ -46,7 +51,7 @@
         </div>
 
 
-        <!-- Navigation -->
+        <!-- NAVIGATION -->
 
         <nav class="admin-nav">
 
@@ -54,7 +59,11 @@
                 OVERVIEW
             </span>
 
-            <a href="/dashboard" class="admin-nav-link active">
+
+            <a
+                href="/dashboard"
+                class="admin-nav-link active"
+            >
 
                 <span class="nav-icon">
                     ◈
@@ -69,7 +78,11 @@
                 MANAGEMENT
             </span>
 
-            <a href="/students/admission" class="admin-nav-link">
+
+            <a
+                href="/students/admission"
+                class="admin-nav-link"
+            >
 
                 <span class="nav-icon">
                     ◇
@@ -77,37 +90,37 @@
 
                 Admission
 
-                <span class="nav-count">
-                    <%= stats.student %>
-                </span>
-
             </a>
 
 
-            <a href="/fee-payment" class="admin-nav-link">
+            <a
+                href="/fee-payment"
+                class="admin-nav-link"
+            >
 
                 <span class="nav-icon">
                     ₹
                 </span>
+
                 Pay Fee
+
             </a>
 
 
-            <a href="/students" class="admin-nav-link">
+            <a
+                href="/students"
+                class="admin-nav-link"
+            >
 
                 <span class="nav-icon">
-                    👨‍💼
+                    👨‍🎓
                 </span>
 
                 Students
 
-                <% if (stats?.newInquiries > 0) { %>
-
-                    <span class="nav-badge">
-                        <%= stats.newInquiries %>
-                    </span>
-
-                <% } %>
+                <span class="nav-count">
+                    <%= stats?.student || 0 %>
+                </span>
 
             </a>
 
@@ -117,7 +130,10 @@
             </span>
 
 
-            <a href="/admin/profile" class="admin-nav-link">
+            <a
+                href="/admin/profile"
+                class="admin-nav-link"
+            >
 
                 <span class="nav-icon">
                     ⚙
@@ -130,22 +146,33 @@
         </nav>
 
 
-        <!-- Sidebar Bottom -->
+        <!-- SIDEBAR BOTTOM -->
 
         <div class="sidebar-bottom">
 
-            <a href="/" class="view-website">
+            <a
+                href="/"
+                class="view-website"
+            >
 
-                <span>↗</span>
+                <span>
+                    ↗
+                </span>
 
                 View Website
 
             </a>
 
 
-            <form action="/logout" method="get">
+            <form
+                action="/logout"
+                method="get"
+            >
 
-                <button type="submit" class="logout-btn">
+                <button
+                    type="submit"
+                    class="logout-btn"
+                >
 
                     <span>
                         ⇥
@@ -170,7 +197,9 @@
     <section class="admin-main">
 
 
-        <!-- HEADER -->
+        <!-- =========================================
+             HEADER
+        ========================================== -->
 
         <header class="admin-header">
 
@@ -184,24 +213,33 @@
                     ☰
                 </button>
 
+
                 <span class="dashboard-label">
                     ADMIN PANEL
                 </span>
+
 
                 <h1>
                     Dashboard
                 </h1>
 
+
                 <p>
-                    Welcome back. Here's what's happening with Nova Stack.
+                    Welcome back. Here's what's happening
+                    with your coaching center.
                 </p>
 
             </div>
 
 
-            <a href="/students/admission" class="header-action">
+            <a
+                href="/students/admission"
+                class="header-action"
+            >
 
-                <span>+</span>
+                <span>
+                    +
+                </span>
 
                 New Admission
 
@@ -218,7 +256,9 @@
         <section class="stats-grid">
 
 
-            <!-- Projects -->
+            <!-- =====================================
+                 TOTAL STUDENTS
+            ====================================== -->
 
             <div class="stat-card">
 
@@ -234,9 +274,13 @@
 
                 </div>
 
+
                 <div class="stat-number">
-                    <%= stats.student %>
+
+                    <%= stats?.student || 0 %>
+
                 </div>
+
 
                 <p>
                     Total Students
@@ -246,9 +290,11 @@
 
 
 
-            <!-- Clients -->
+            <!-- =====================================
+                 MONTHLY COLLECTION
+            ====================================== -->
 
-            <div class="stat-card">
+            <div class="stat-card collection-stat-card">
 
                 <div class="stat-top">
 
@@ -257,26 +303,107 @@
                     </div>
 
                     <span class="stat-label">
-                        Monthly Collection
+                        MONTHLY COLLECTION
                     </span>
 
                 </div>
 
-                <div class="stat-number">
-                    <%= stats.currentMonthlyFee.toLocaleString("en-IN") %>
+
+                <!-- MONTH ONLY -->
+
+                <div class="collection-filter">
+
+                    <select
+                        id="collectionMonth"
+                        aria-label="Select collection month"
+                    >
+
+                        <option value="1">
+                            January
+                        </option>
+
+                        <option value="2">
+                            February
+                        </option>
+
+                        <option value="3">
+                            March
+                        </option>
+
+                        <option value="4">
+                            April
+                        </option>
+
+                        <option value="5">
+                            May
+                        </option>
+
+                        <option value="6">
+                            June
+                        </option>
+
+                        <option value="7">
+                            July
+                        </option>
+
+                        <option value="8">
+                            August
+                        </option>
+
+                        <option value="9">
+                            September
+                        </option>
+
+                        <option value="10">
+                            October
+                        </option>
+
+                        <option value="11">
+                            November
+                        </option>
+
+                        <option value="12">
+                            December
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="button"
+                        id="collectionSearch"
+                    >
+                        Search
+                    </button>
+
                 </div>
 
-                <p>
-                    This Month Collection 
+
+                <div
+                    class="stat-number"
+                    id="monthlyCollection"
+                >
+
+                    ₹<%= (
+                        stats?.currentMonthlyFee || 0
+                    ).toLocaleString("en-IN") %>
+
+                </div>
+
+
+                <p id="collectionLabel">
+                    This Month Collection
                 </p>
 
             </div>
 
 
 
-            <!-- Inquiries -->
+            <!-- =====================================
+                YEARLY COLLECTION
+            ====================================== -->
 
-            <div class="stat-card">
+            <div class="stat-card collection-stat-card">
 
                 <div class="stat-top">
 
@@ -285,16 +412,50 @@
                     </div>
 
                     <span class="stat-label">
-                        Yearly Collection
+                        YEARLY COLLECTION
                     </span>
 
                 </div>
 
-                <div class="stat-number">
-                    <%= stats.yearlyFee.toLocaleString("en-IN") %>
+
+                <!-- YEARLY SEARCH -->
+
+                <div class="collection-filter">
+
+                    <select id="collectionYear">
+
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+
+                    </select>
+
+
+                    <button
+                        type="button"
+                        id="yearlyCollectionSearch"
+                    >
+                        Search
+                    </button>
+
                 </div>
 
-                <p>
+
+                <div
+                    class="stat-number"
+                    id="yearlyCollection"
+                >
+
+                    ₹<%= (
+                        stats?.yearlyFee || 0
+                    ).toLocaleString("en-IN") %>
+
+                </div>
+
+
+                <p id="yearlyCollectionLabel">
                     Total Collection
                 </p>
 
@@ -302,7 +463,11 @@
 
 
 
-            <!-- New -->
+
+
+            <!-- =====================================
+                 PAYMENTS
+            ====================================== -->
 
             <div class="stat-card">
 
@@ -313,17 +478,21 @@
                     </div>
 
                     <span class="stat-label">
-                        NEW
+                        PAYMENTS
                     </span>
 
                 </div>
 
+
                 <div class="stat-number">
-                    <%= stats?.newInquiries || 0 %>
+
+                    <%= stats?.currentMonthlyPaymentCount || 0 %>
+
                 </div>
 
+
                 <p>
-                    Unread inquiries
+                    Payments This Month
                 </p>
 
             </div>
@@ -339,7 +508,9 @@
         <section class="dashboard-grid">
 
 
-            <!-- RECENT INQUIRIES -->
+            <!-- =====================================
+                 RECENT STUDENTS
+            ====================================== -->
 
             <div class="dashboard-card inquiries-card">
 
@@ -348,14 +519,15 @@
                     <div>
 
                         <span class="card-label">
-                            COMMUNICATION
+                            STUDENTS
                         </span>
 
                         <h2>
-                            Recent Admission
+                            Recent Students
                         </h2>
 
                     </div>
+
 
                     <a href="/students">
                         View all →
@@ -366,40 +538,53 @@
 
                 <div class="inquiry-list">
 
-                    <% if (recentInquiries && recentInquiries.length > 0) { %>
+                    <% if (
+                        recentInquiries &&
+                        recentInquiries.length > 0
+                    ) { %>
+
 
                         <% recentInquiries.forEach(inquiry => { %>
 
                             <div class="inquiry-item">
 
+
                                 <div class="inquiry-avatar">
 
                                     <%= inquiry.name
-                                        ? inquiry.name.charAt(0).toUpperCase()
-                                        : 'C'
+                                        ? inquiry.name
+                                            .charAt(0)
+                                            .toUpperCase()
+                                        : "S"
                                     %>
 
                                 </div>
 
+
                                 <div class="inquiry-info">
 
                                     <strong>
-                                        <%= inquiry.name %>
+
+                                        <%= inquiry.name || "Student" %>
+
                                     </strong>
 
+
                                     <span>
-                                        <%= inquiry.phone %>
+
+                                        <%= inquiry.studentID || "No ID" %>
+
                                     </span>
 
                                 </div>
 
+
                                 <div class="inquiry-date">
 
-                                    <%= new Date(
-                                        inquiry.createdAt
-                                    ).toLocaleDateString(
-                                        'en-IN'
-                                    ) %>
+                                    <%= inquiry.className ||
+                                        inquiry.studentClass ||
+                                        "Student"
+                                    %>
 
                                 </div>
 
@@ -407,16 +592,13 @@
 
                         <% }) %>
 
+
                     <% } else { %>
 
                         <div class="empty-state">
 
-                            <span>
-                                
-                            </span>
-
                             <p>
-                                No inquiries yet.
+                                No students found.
                             </p>
 
                         </div>
@@ -429,7 +611,9 @@
 
 
 
-            <!-- QUICK ACTIONS -->
+            <!-- =====================================
+                 QUICK ACTIONS
+            ====================================== -->
 
             <div class="dashboard-card quick-card">
 
@@ -462,6 +646,7 @@
                             +
                         </span>
 
+
                         <div>
 
                             <strong>
@@ -469,17 +654,17 @@
                             </strong>
 
                             <small>
-                                Add a new Student
+                                Add a new student
                             </small>
 
                         </div>
+
 
                         <span class="arrow">
                             →
                         </span>
 
                     </a>
-
 
 
                     <a
@@ -488,8 +673,9 @@
                     >
 
                         <span class="quick-icon purple">
-                           ₹
+                            ₹
                         </span>
+
 
                         <div>
 
@@ -498,10 +684,11 @@
                             </strong>
 
                             <small>
-                               Pay Fee
+                                Collect student fee
                             </small>
 
                         </div>
+
 
                         <span class="arrow">
                             →
@@ -510,15 +697,15 @@
                     </a>
 
 
-
                     <a
                         href="/students"
                         class="quick-action"
                     >
 
                         <span class="quick-icon cyan">
-                            👨‍💼
+                            👨‍🎓
                         </span>
+
 
                         <div>
 
@@ -527,10 +714,11 @@
                             </strong>
 
                             <small>
-                                View Students
+                                Manage all students
                             </small>
 
                         </div>
+
 
                         <span class="arrow">
                             →
@@ -547,11 +735,10 @@
 
 
         <!-- =========================================
-             BOTTOM SECTION
+             BUSINESS OVERVIEW
         ========================================== -->
 
         <section class="dashboard-bottom">
-
 
             <div class="dashboard-card activity-card">
 
@@ -560,11 +747,11 @@
                     <div>
 
                         <span class="card-label">
-                            BUSINESS
+                            OVERVIEW
                         </span>
 
                         <h2>
-                            Nova Stack Overview
+                            SSC Classes Overview
                         </h2>
 
                     </div>
@@ -574,14 +761,15 @@
 
                 <div class="overview-grid">
 
+
                     <div>
 
                         <span>
-                            Projects
+                            Students
                         </span>
 
                         <strong>
-                            <%= stats?.projects || 0 %>
+                            <%= stats?.student || 0 %>
                         </strong>
 
                     </div>
@@ -590,11 +778,15 @@
                     <div>
 
                         <span>
-                            Clients
+                            This Month
                         </span>
 
                         <strong>
-                            <%= stats?.clients || 0 %>
+
+                            ₹<%= (
+                                stats?.currentMonthlyFee || 0
+                            ).toLocaleString("en-IN") %>
+
                         </strong>
 
                     </div>
@@ -603,11 +795,15 @@
                     <div>
 
                         <span>
-                            Inquiries
+                            This Year
                         </span>
 
                         <strong>
-                            <%= stats?.inquiries || 0 %>
+
+                            ₹<%= (
+                                stats?.yearlyFee || 0
+                            ).toLocaleString("en-IN") %>
+
                         </strong>
 
                     </div>
@@ -616,11 +812,11 @@
                     <div>
 
                         <span>
-                            New
+                            Payments
                         </span>
 
                         <strong>
-                            <%= stats?.newInquiries || 0 %>
+                            <%= stats?.yearlyPaymentCount || 0 %>
                         </strong>
 
                     </div>
@@ -629,20 +825,27 @@
 
             </div>
 
-
         </section>
 
 
-        <!-- FOOTER -->
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
 
         <footer class="admin-footer">
 
             <span>
-                © <%= new Date().getFullYear() %> Nova Stack
+
+                © <%= new Date().getFullYear() %> SSC Classes
+
             </span>
 
+
             <span>
-                Founder Admin Panel
+
+                Admin Panel
+
             </span>
 
         </footer>
@@ -653,23 +856,7 @@
 
 
 
-<script>
-
-    const menuBtn =
-        document.getElementById("mobileMenuBtn");
-
-    const sidebar =
-        document.getElementById("adminSidebar");
-
-
-    if (menuBtn && sidebar) {
-
-        menuBtn.addEventListener("click", () => {
-
-            sidebar.classList.toggle("open");
-
-        });
-
-    }
-
-</script>
+<!-- =============================================
+     JAVASCRIPT
+================================================= -->
+<script src="/javascript/javascript.js"></script>

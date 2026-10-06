@@ -29,8 +29,25 @@ router.get("/dashboard",adminAuth,adminController.admindashboard);
 // ==============================
 // LOGOUT
 // ==============================
+    router.get(
+        "/dashboard",
+        adminAuth,
+        adminController.admindashboard
+    );
 
-router.get("/logout", adminController.logoutAdmin);
+
+    router.get(
+        "/dashboard/collection",
+        adminAuth,
+        adminController.getCollection
+    );
+
+
+    router.get(
+        "/dashboard/yearly-collection",
+        adminAuth,
+        adminController.getYearlyCollection
+    );
 
 
 module.exports = router;

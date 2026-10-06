@@ -109,10 +109,6 @@ exports.registerAdmin = async (req, res) => {
             password: hashedPassword
         });
 
-
-        console.log("Admin created:", admin.email);
-
-
         return res.render("admin/auth", {
             error: null,
             success: "Admin account created successfully. You can now login.",
@@ -141,7 +137,6 @@ exports.loginAdmin = async (req, res) => {
     try {
 
         const { email, password } = req.body;
-        console.log(req.body)
         if (!email || !password) {
 
             return res.render("admin/auth", {
@@ -152,15 +147,10 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
-        console.log("1 part pass")
-
         // Find admin
         const admin = await Admin.findOne({
             email: email.toLowerCase().trim()
         });
-
-        console.log("2 part pass")
-
         if (!admin) {
 
             return res.render("admin/auth", {
@@ -171,14 +161,13 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
-        console.log("3 part pass")
+
         // Compare password
         const isPasswordCorrect = await bcrypt.compare(
             password,
             admin.password
         );
 
-        console.log("4 part pass")
         if (!isPasswordCorrect) {
 
             return res.render("admin/auth", {
@@ -189,15 +178,11 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
-        console.log("5 part pass")
+
         // Create session
         req.session.adminId = admin._id.toString();
         req.session.adminName = admin.name;
         req.session.adminEmail = admin.email;
-
-
-        console.log("Admin logged in:", admin.email);
-
 
         res.redirect("/dashboard");
 
@@ -234,10 +219,10 @@ exports.logoutAdmin = (req, res) => {
 };
 
 
-// ========================================
-// DASHBOARD
-// ========================================
 
+// =====================================================
+// ADMIN DASHBOARD
+// =====================================================
 
 exports.admindashboard = async (req, res) => {
 
@@ -247,130 +232,152 @@ exports.admindashboard = async (req, res) => {
         // STUDENT COUNT
         // ========================================
 
-        const student = await Student.countDocuments();
+        const student =
+            await Student.countDocuments();
+
+
 
         // ========================================
         // DATE SETUP
         // ========================================
 
-        const now = new Date();
-
-        // Start of current month
-        const startOfMonth = new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            1
-        );
-
-        // Start of next month
-        const startOfNextMonth = new Date(
-            now.getFullYear(),
-            now.getMonth() + 1,
-            1
-        );
+        const now =
+            new Date();
 
 
-        // Start of current year
-        const startOfYear = new Date(
-            now.getFullYear(),
-            0,
-            1
-        );
+        const startOfMonth =
+            new Date(
+                now.getFullYear(),
+                now.getMonth(),
+                1
+            );
 
-        // Start of next year
-        const startOfNextYear = new Date(
-            now.getFullYear() + 1,
-            0,
-            1
-        );
+
+        const startOfNextMonth =
+            new Date(
+                now.getFullYear(),
+                now.getMonth() + 1,
+                1
+            );
+
 
 
         // ========================================
-        // CURRENT MONTH FEE
+        // CURRENT MONTH PAYMENT COUNT
         // ========================================
 
-        const monthlyFeeResult = await Receipt.aggregate([
+        const monthlyPaymentResult =
+            await Receipt.aggregate([
 
-            {
-                $match: {
-                    paymentDate: {
-                        $gte: startOfMonth,
-                        $lt: startOfNextMonth
-                    },
+                {
+                    $match: {
 
-                    type: "monthly"
-                }
-            },
+                        type: "fee",
 
-            {
-                $group: {
-                    _id: null,
+                        paymentDate: {
 
-                    total: {
-                        $sum: "$amount"
+                            $gte:
+                                startOfMonth,
+
+                            $lt:
+                                startOfNextMonth
+
+                        }
+
                     }
-                }
-            }
 
-        ]);
+                },
+
+                {
+                    $group: {
+
+                        _id: null,
+
+                        total: {
+                            $sum: "$amount"
+                        },
+
+                        count: {
+                            $sum: 1
+                        }
+
+                    }
+
+                }
+
+            ]);
 
 
         const currentMonthlyFee =
-            monthlyFeeResult[0]?.total || 0;
+            monthlyPaymentResult[0]?.total || 0;
+
+
+        const currentMonthlyPaymentCount =
+            monthlyPaymentResult[0]?.count || 0;
+
 
 
         // ========================================
-        // YEARLY FEE
+        // YEARLY TOTAL
+        //
+        // ALL FEE RECEIPTS
+        // JANUARY TO DECEMBER
         // ========================================
 
-        const yearlyFeeResult = await Receipt.aggregate([
+        const yearlyFeeResult =
+            await Receipt.aggregate([
 
-            {
-                $match: {
-                    paymentDate: {
-                        $gte: startOfYear,
-                        $lt: startOfNextYear
-                    },
+                {
+                    $match: {
 
-                    type: "monthly"
-                }
-            },
+                        type: "fee"
 
-            {
-                $group: {
-                    _id: null,
-
-                    total: {
-                        $sum: "$amount"
                     }
-                }
-            }
 
-        ]);
+                },
+
+                {
+                    $group: {
+
+                        _id: null,
+
+                        total: {
+                            $sum: "$amount"
+                        },
+
+                        count: {
+                            $sum: 1
+                        }
+
+                    }
+
+                }
+
+            ]);
 
 
         const yearlyFee =
             yearlyFeeResult[0]?.total || 0;
 
+
+        const yearlyPaymentCount =
+            yearlyFeeResult[0]?.count || 0;
+
+
+
         // ========================================
-        // TODAY
+        // RECENT STUDENTS
         // ========================================
 
-        const startOfToday = new Date();
+        const recentInquiries =
+            await Student.find()
+                .sort({
+                    createdAt: -1
+                })
+                .limit(5);
 
-        startOfToday.setHours(
-            0,
-            0,
-            0,
-            0
-        );
-        
-        // ========================================
-        // RECENT INQUIRIES
-        // ========================================
 
-        const recentInquiries =await Student.find().limit(5);
-        
+
         // ========================================
         // DASHBOARD STATS
         // ========================================
@@ -381,20 +388,54 @@ exports.admindashboard = async (req, res) => {
 
             currentMonthlyFee,
 
-            yearlyFee
+            currentMonthlyPaymentCount,
+
+            yearlyFee,
+
+            yearlyPaymentCount,
+
+            projects: 0,
+
+            clients: 0,
+
+            inquiries: 0,
+
+            newInquiries: 0
 
         };
 
 
+
         // ========================================
-        // RENDER
+        // ADMIN SESSION
+        // ========================================
+
+        const admin = {
+
+            name:
+                req.session.adminName ||
+                "Admin",
+
+            email:
+                req.session.adminEmail ||
+                ""
+
+        };
+
+
+
+        // ========================================
+        // RENDER DASHBOARD
         // ========================================
 
         res.render(
             "admin/dashboard",
             {
-                admin: req.session.admin,
+
+                admin,
+
                 stats,
+
                 recentInquiries
 
             }
@@ -408,6 +449,7 @@ exports.admindashboard = async (req, res) => {
             error
         );
 
+
         res.status(500).send(
             "Server Error"
         );
@@ -417,5 +459,327 @@ exports.admindashboard = async (req, res) => {
 };
 
 
+
+// =====================================================
+// MONTHLY COLLECTION SEARCH
+// =====================================================
+
+exports.getCollection = async (req, res) => {
+
+    try {
+        const month =
+            Number(req.query.month);
+
+
+
+        // =========================================
+        // VALIDATE MONTH
+        // =========================================
+
+        if (
+            !month ||
+            month < 1 ||
+            month > 12
+        ) {
+
+            return res.status(400).json({
+
+                success: false,
+
+                message:
+                    "Invalid month."
+
+            });
+
+        }
+
+
+
+        // =========================================
+        // MONTH NAMES
+        // =========================================
+
+        const monthNames = [
+
+            "january",
+
+            "february",
+
+            "march",
+
+            "april",
+
+            "may",
+
+            "june",
+
+            "july",
+
+            "august",
+
+            "september",
+
+            "october",
+
+            "november",
+
+            "december"
+
+        ];
+
+
+
+        const selectedMonth =
+            monthNames[month - 1];
+
+        // =========================================
+        // FIND FEE RECEIPTS
+        // =========================================
+
+        const receipts =
+            await Receipt.find({
+
+                type: "fee"
+
+            }).select(
+                "receiptNo studentID amount month paymentDate"
+            );
+
+
+
+        // =========================================
+        // FILTER MONTH
+        // =========================================
+
+        const matchingReceipts =
+            receipts.filter(
+                receipt => {
+
+                    if (!receipt.month) {
+
+                        return false;
+
+                    }
+
+
+                    return (
+
+                        receipt.month
+                            .toString()
+                            .trim()
+                            .toLowerCase() ===
+                        selectedMonth
+
+                    );
+
+                }
+            );
+
+
+
+        // =========================================
+        // CALCULATE COLLECTION
+        // =========================================
+
+        const collection =
+            matchingReceipts.reduce(
+                (
+                    total,
+                    receipt
+                ) => {
+
+                    return (
+
+                        total +
+                        Number(
+                            receipt.amount || 0
+                        )
+
+                    );
+
+                },
+                0
+            );
+
+
+
+        const paymentCount =
+            matchingReceipts.length;
+
+
+
+
+
+   
+
+
+
+        // =========================================
+        // RESPONSE
+        // =========================================
+
+        return res.json({
+
+            success: true,
+
+            collection,
+
+            paymentCount,
+
+            month
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "GET MONTHLY COLLECTION ERROR:",
+            error
+        );
+
+
+        return res.status(500).json({
+
+            success: false,
+
+            message:
+                error.message ||
+                "Unable to load monthly collection."
+
+        });
+
+    }
+
+};
+
+
+
+// =====================================================
+// YEARLY COLLECTION SEARCH
+// =====================================================
+//
+// IMPORTANT:
+//
+// There is NO year filter here.
+//
+// This calculates the complete collection
+// from ALL fee receipts.
+//
+// January
+// + February
+// + March
+// + ...
+// + December
+//
+// =====================================================
+
+exports.getYearlyCollection = async (req, res) => {
+
+    try {
+
+        const year = Number(req.query.year);
+
+
+        if (!year || year < 2000 || year > 2100) {
+
+            return res.status(400).json({
+                success: false,
+                message: "Invalid year."
+            });
+
+        }
+
+
+        const startOfYear = new Date(
+            year,
+            0,
+            1
+        );
+
+
+        const startOfNextYear = new Date(
+            year + 1,
+            0,
+            1
+        );
+
+
+        const result = await Receipt.aggregate([
+
+            {
+                $match: {
+
+                    type: "fee",
+
+                    paymentDate: {
+                        $gte: startOfYear,
+                        $lt: startOfNextYear
+                    }
+
+                }
+            },
+
+            {
+                $group: {
+
+                    _id: null,
+
+                    total: {
+                        $sum: "$amount"
+                    },
+
+                    count: {
+                        $sum: 1
+                    }
+
+                }
+            }
+
+        ]);
+
+
+        const collection =
+            result[0]?.total || 0;
+
+
+        const paymentCount =
+            result[0]?.count || 0;
+
+
+        return res.json({
+
+            success: true,
+
+            collection,
+
+            paymentCount,
+
+            year
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "YEARLY COLLECTION ERROR:",
+            error
+        );
+
+
+        return res.status(500).json({
+
+            success: false,
+
+            message:
+                error.message ||
+                "Unable to load yearly collection."
+
+        });
+
+    }
+
+};
 
 

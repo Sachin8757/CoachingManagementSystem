@@ -1271,3 +1271,289 @@ button {
         font-size: 7px;
     }
 }
+
+/* =========================================================
+   MONTHLY COLLECTION FILTER
+========================================================= */
+
+.collection-stat-card {
+    position: relative;
+}
+
+
+/* FILTER CONTAINER */
+
+.collection-filter {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 14px;
+}
+
+
+/* SELECT */
+
+.collection-filter select {
+    min-width: 0;
+
+    height: 30px;
+
+    flex: 1;
+
+    padding: 0 8px;
+
+    border: 1px solid #1e293b;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    background: #0d1321;
+
+    color: #cbd5e1;
+
+    font-family: inherit;
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* SELECT HOVER */
+
+.collection-filter select:hover {
+    border-color: #334155;
+
+    background: #111827;
+}
+
+
+/* SELECT FOCUS */
+
+.collection-filter select:focus {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 2px rgba(59, 130, 246, 0.08);
+}
+
+
+/* DROPDOWN OPTIONS */
+
+.collection-filter select option {
+    background: #0d1321;
+
+    color: #e2e8f0;
+}
+
+
+/* SEARCH BUTTON */
+
+.collection-filter button {
+    height: 30px;
+
+    flex-shrink: 0;
+
+    padding: 0 10px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: #fff;
+
+    font-family: inherit;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+/* BUTTON HOVER */
+
+.collection-filter button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px rgba(59, 130, 246, 0.20);
+}
+
+
+/* BUTTON ACTIVE */
+
+.collection-filter button:active {
+    transform: translateY(0);
+}
+
+
+/* BUTTON DISABLED */
+
+.collection-filter button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+/* COLLECTION NUMBER */
+
+.collection-stat-card .stat-number {
+    margin-top: 16px;
+}
+
+
+/* COLLECTION LABEL */
+
+.collection-stat-card #collectionLabel {
+    min-height: 12px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   COLLECTION FILTER - TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .collection-filter {
+        gap: 5px;
+    }
+
+
+    .collection-filter select {
+        height: 29px;
+
+        padding: 0 7px;
+
+        font-size: 8px;
+    }
+
+
+    .collection-filter button {
+        height: 29px;
+
+        padding: 0 9px;
+
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================================
+   COLLECTION FILTER - MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .collection-filter {
+        gap: 5px;
+
+        margin-top: 12px;
+    }
+
+
+    .collection-filter select {
+        height: 30px;
+
+        padding: 0 7px;
+
+        font-size: 8px;
+    }
+
+
+    .collection-filter button {
+        height: 30px;
+
+        padding: 0 9px;
+
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================================
+   COLLECTION FILTER - SMALL PHONE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .collection-filter {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 6px;
+
+        margin-top: 11px;
+    }
+
+
+    .collection-filter select {
+        width: 100%;
+
+        height: 29px;
+
+        padding: 0 6px;
+
+        font-size: 7px;
+    }
+
+
+    .collection-filter button {
+        width: 100%;
+
+        height: 29px;
+
+        grid-column: 1 / -1;
+
+        font-size: 8px;
+    }
+
+
+    .collection-stat-card .stat-number {
+        margin-top: 14px;
+    }
+
+}
