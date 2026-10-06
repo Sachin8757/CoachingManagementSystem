@@ -141,8 +141,7 @@ exports.loginAdmin = async (req, res) => {
     try {
 
         const { email, password } = req.body;
-
-
+        console.log(req.body)
         if (!email || !password) {
 
             return res.render("admin/auth", {
@@ -153,12 +152,14 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
+        console.log("1 part pass")
 
         // Find admin
         const admin = await Admin.findOne({
             email: email.toLowerCase().trim()
         });
 
+        console.log("2 part pass")
 
         if (!admin) {
 
@@ -170,14 +171,14 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
-
+        console.log("3 part pass")
         // Compare password
         const isPasswordCorrect = await bcrypt.compare(
             password,
             admin.password
         );
 
-
+        console.log("4 part pass")
         if (!isPasswordCorrect) {
 
             return res.render("admin/auth", {
@@ -188,7 +189,7 @@ exports.loginAdmin = async (req, res) => {
 
         }
 
-
+        console.log("5 part pass")
         // Create session
         req.session.adminId = admin._id.toString();
         req.session.adminName = admin.name;
