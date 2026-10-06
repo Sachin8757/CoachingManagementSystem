@@ -1,5 +1,5 @@
 const bcrypt = require("bcrypt");
-const Admin = require("../models/Admin");
+const Admin = require("../Models/Admin.js");
 const Student=require("../Models/Student.js")
 const Receipt=require("../Models/Receipt.js")
 
