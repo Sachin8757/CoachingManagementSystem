@@ -20,6 +20,9 @@ router.post("/register", adminController.registerAdmin);
 
 router.post("/login", adminController.loginAdmin);
 
+
+router.get("/logout", adminController.logoutAdmin);
+
 // ==============================
 // PROTECTED ROUTES
 // ==============================

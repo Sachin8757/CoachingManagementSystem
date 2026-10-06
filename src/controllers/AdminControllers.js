@@ -781,5 +781,3 @@ exports.getYearlyCollection = async (req, res) => {
     }
 
 };
-
-
