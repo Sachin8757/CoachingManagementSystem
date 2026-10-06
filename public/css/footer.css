@@ -1,0 +1,301 @@
+
+/* =========================================
+   SSC CLASSES FOOTER
+========================================= */
+
+.ssc-footer {
+    background: #070b14;
+    border-top: 1px solid #1e293b;
+    color: #cbd5e1;
+    margin-top: 60px;
+}
+
+.ssc-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 45px;
+
+    display: grid;
+    grid-template-columns:
+        2fr 1fr 1fr 1.5fr;
+
+    gap: 50px;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.ssc-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #f8fafc;
+    text-decoration: none;
+
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.ssc-footer-logo strong {
+    color: #3b82f6;
+}
+
+.ssc-logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #06b6d4,
+            #3b82f6,
+            #7c3aed
+        );
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 25px rgba(59, 130, 246, 0.25);
+}
+
+.ssc-footer-brand p {
+    max-width: 360px;
+
+    margin: 20px 0 24px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SOCIAL
+========================================= */
+
+.ssc-footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.ssc-footer-social a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+
+    color: #cbd5e1;
+    background: #0d1321;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.ssc-footer-social a:hover {
+    transform: translateY(-3px);
+
+    background: #111827;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   FOOTER COLUMNS
+========================================= */
+
+.ssc-footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ssc-footer-column h3 {
+    margin: 0 0 10px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ssc-footer-column a {
+    color: #94a3b8;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ssc-footer-column a:hover {
+    color: #3b82f6;
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.ssc-footer-contact p {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ssc-footer-contact p > span:first-child {
+    min-width: 20px;
+}
+
+.ssc-footer-contact a {
+    color: #94a3b8;
+}
+
+.ssc-footer-contact a:hover {
+    color: #06b6d4;
+}
+
+
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.ssc-footer-bottom {
+    border-top: 1px solid #1e293b;
+}
+
+.ssc-footer-bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 20px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.ssc-footer-bottom p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.ssc-footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ssc-footer-legal a {
+    color: #64748b;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+.ssc-footer-legal a:hover {
+    color: #3b82f6;
+}
+
+.ssc-footer-legal span {
+    color: #334155;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .ssc-footer-container {
+        grid-template-columns:
+            1.5fr 1fr 1fr;
+
+        gap: 35px;
+    }
+
+    .ssc-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .ssc-footer-container {
+        grid-template-columns: 1fr;
+
+        padding: 45px 20px 35px;
+
+        gap: 32px;
+    }
+
+    .ssc-footer-brand {
+        grid-column: auto;
+    }
+
+    .ssc-footer-bottom-container {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 18px 20px;
+    }
+
+    .ssc-footer-legal {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+}
+

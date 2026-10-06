@@ -418,9 +418,9 @@ select {
    GENERAL SECTION
 ========================================= */
 
-section {
+/* section {
     padding: 100px 7%;
-}
+} */
 
 .section-header {
     max-width: 700px;
