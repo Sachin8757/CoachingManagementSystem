@@ -10,29 +10,20 @@ const path = require("path");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
-// ==============================
-// VIEW ENGINE
-// ==============================
 
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
-
-app.engine("ejs", ejsMate);
-
-app.use(express.static(path.join(__dirname, "public")));
-
-app.use(express.urlencoded({
-    extended: true
-}));
 
 // ==============================
 // SESSION
 // ==============================
 
+app.set("trust proxy", 1);
+
 app.use(
     session({
         secret: process.env.SESSION_SECRET,
+
         resave: false,
+
         saveUninitialized: false,
 
         store: MongoStore.create({
@@ -41,16 +32,28 @@ app.use(
 
         cookie: {
             httpOnly: true,
+
             secure: process.env.NODE_ENV === "production",
+
+            sameSite: "lax",
+
             maxAge: 1000 * 60 * 60 * 24
         }
     })
 );
 
+
+// ==============================
+// VIEW ENGINE
+// ==============================
+
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.engine("ejs", ejsMate);
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({extended: true}));
 app.use(AdminRoutes) // access Admin routes form routes/adminRoutes.js
 app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
-
-
 
 
 
