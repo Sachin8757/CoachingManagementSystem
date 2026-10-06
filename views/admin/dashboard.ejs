@@ -1,0 +1,675 @@
+<% layout("./layout/boilerplate") -%>
+<link rel="stylesheet" href="/css/admin/dashboard.css">
+<main class="admin-dashboard">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <!-- Logo -->
+
+        <a href="/admin/dashboard" class="admin-logo">
+
+            <span class="admin-logo-mark">
+                N
+            </span>
+
+            <span>
+                NOVA <strong>STACK</strong>
+            </span>
+
+        </a>
+
+
+        <!-- Admin Profile -->
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                <%= admin?.name ? admin.name.charAt(0).toUpperCase() : 'A' %>
+            </div>
+
+            <div class="admin-profile-info">
+
+                <strong>
+                    <%= admin?.name || 'Admin' %>
+                </strong>
+
+                <span>
+                    Founder
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="admin-nav">
+
+            <span class="nav-title">
+                OVERVIEW
+            </span>
+
+            <a href="/dashboard" class="admin-nav-link active">
+
+                <span class="nav-icon">
+                    ◈
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <span class="nav-title">
+                MANAGEMENT
+            </span>
+
+            <a href="/students/admission" class="admin-nav-link">
+
+                <span class="nav-icon">
+                    ◇
+                </span>
+
+                Admission
+
+                <span class="nav-count">
+                    <%= stats.student %>
+                </span>
+
+            </a>
+
+
+            <a href="/fee-payment" class="admin-nav-link">
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+                Pay Fee
+            </a>
+
+
+            <a href="/students" class="admin-nav-link">
+
+                <span class="nav-icon">
+                    👨‍💼
+                </span>
+
+                Students
+
+                <% if (stats?.newInquiries > 0) { %>
+
+                    <span class="nav-badge">
+                        <%= stats.newInquiries %>
+                    </span>
+
+                <% } %>
+
+            </a>
+
+
+            <span class="nav-title">
+                SYSTEM
+            </span>
+
+
+            <a href="/admin/profile" class="admin-nav-link">
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <a href="/" class="view-website">
+
+                <span>↗</span>
+
+                View Website
+
+            </a>
+
+
+            <form action="/logout" method="get">
+
+                <button type="submit" class="logout-btn">
+
+                    <span>
+                        ⇥
+                    </span>
+
+                    Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <section class="admin-main">
+
+
+        <!-- HEADER -->
+
+        <header class="admin-header">
+
+            <div>
+
+                <button
+                    type="button"
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                >
+                    ☰
+                </button>
+
+                <span class="dashboard-label">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    Welcome back. Here's what's happening with Nova Stack.
+                </p>
+
+            </div>
+
+
+            <a href="/students/admission" class="header-action">
+
+                <span>+</span>
+
+                New Admission
+
+            </a>
+
+        </header>
+
+
+
+        <!-- =========================================
+             STAT CARDS
+        ========================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- Projects -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon blue">
+                        ◇
+                    </div>
+
+                    <span class="stat-label">
+                        STUDENTS
+                    </span>
+
+                </div>
+
+                <div class="stat-number">
+                    <%= stats.student %>
+                </div>
+
+                <p>
+                    Total Students
+                </p>
+
+            </div>
+
+
+
+            <!-- Clients -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon purple">
+                        ₹
+                    </div>
+
+                    <span class="stat-label">
+                        Monthly Collection
+                    </span>
+
+                </div>
+
+                <div class="stat-number">
+                    <%= stats.currentMonthlyFee.toLocaleString("en-IN") %>
+                </div>
+
+                <p>
+                    This Month Collection 
+                </p>
+
+            </div>
+
+
+
+            <!-- Inquiries -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon cyan">
+                        ₹
+                    </div>
+
+                    <span class="stat-label">
+                        Yearly Collection
+                    </span>
+
+                </div>
+
+                <div class="stat-number">
+                    <%= stats.yearlyFee.toLocaleString("en-IN") %>
+                </div>
+
+                <p>
+                    Total Collection
+                </p>
+
+            </div>
+
+
+
+            <!-- New -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon green">
+                        ↗
+                    </div>
+
+                    <span class="stat-label">
+                        NEW
+                    </span>
+
+                </div>
+
+                <div class="stat-number">
+                    <%= stats?.newInquiries || 0 %>
+                </div>
+
+                <p>
+                    Unread inquiries
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             CONTENT GRID
+        ========================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- RECENT INQUIRIES -->
+
+            <div class="dashboard-card inquiries-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            COMMUNICATION
+                        </span>
+
+                        <h2>
+                            Recent Admission
+                        </h2>
+
+                    </div>
+
+                    <a href="/students">
+                        View all →
+                    </a>
+
+                </div>
+
+
+                <div class="inquiry-list">
+
+                    <% if (recentInquiries && recentInquiries.length > 0) { %>
+
+                        <% recentInquiries.forEach(inquiry => { %>
+
+                            <div class="inquiry-item">
+
+                                <div class="inquiry-avatar">
+
+                                    <%= inquiry.name
+                                        ? inquiry.name.charAt(0).toUpperCase()
+                                        : 'C'
+                                    %>
+
+                                </div>
+
+                                <div class="inquiry-info">
+
+                                    <strong>
+                                        <%= inquiry.name %>
+                                    </strong>
+
+                                    <span>
+                                        <%= inquiry.phone %>
+                                    </span>
+
+                                </div>
+
+                                <div class="inquiry-date">
+
+                                    <%= new Date(
+                                        inquiry.createdAt
+                                    ).toLocaleDateString(
+                                        'en-IN'
+                                    ) %>
+
+                                </div>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty-state">
+
+                            <span>
+                                
+                            </span>
+
+                            <p>
+                                No inquiries yet.
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="dashboard-card quick-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            QUICK ACTIONS
+                        </span>
+
+                        <h2>
+                            Manage
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a
+                        href="/students/admission"
+                        class="quick-action"
+                    >
+
+                        <span class="quick-icon blue">
+                            +
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Add Admission
+                            </strong>
+
+                            <small>
+                                Add a new Student
+                            </small>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="/fee-payment"
+                        class="quick-action"
+                    >
+
+                        <span class="quick-icon purple">
+                           ₹
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Pay Fee
+                            </strong>
+
+                            <small>
+                               Pay Fee
+                            </small>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="/students"
+                        class="quick-action"
+                    >
+
+                        <span class="quick-icon cyan">
+                            👨‍💼
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                View Students
+                            </strong>
+
+                            <small>
+                                View Students
+                            </small>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             BOTTOM SECTION
+        ========================================== -->
+
+        <section class="dashboard-bottom">
+
+
+            <div class="dashboard-card activity-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            BUSINESS
+                        </span>
+
+                        <h2>
+                            Nova Stack Overview
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+                    <div>
+
+                        <span>
+                            Projects
+                        </span>
+
+                        <strong>
+                            <%= stats?.projects || 0 %>
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Clients
+                        </span>
+
+                        <strong>
+                            <%= stats?.clients || 0 %>
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Inquiries
+                        </span>
+
+                        <strong>
+                            <%= stats?.inquiries || 0 %>
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            New
+                        </span>
+
+                        <strong>
+                            <%= stats?.newInquiries || 0 %>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="admin-footer">
+
+            <span>
+                © <%= new Date().getFullYear() %> Nova Stack
+            </span>
+
+            <span>
+                Founder Admin Panel
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+
+<script>
+
+    const menuBtn =
+        document.getElementById("mobileMenuBtn");
+
+    const sidebar =
+        document.getElementById("adminSidebar");
+
+
+    if (menuBtn && sidebar) {
+
+        menuBtn.addEventListener("click", () => {
+
+            sidebar.classList.toggle("open");
+
+        });
+
+    }
+
+</script>

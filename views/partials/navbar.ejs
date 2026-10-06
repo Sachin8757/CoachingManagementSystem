@@ -1,0 +1,86 @@
+<link rel="stylesheet" href="/css/navbar.css">
+<style>
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 20px;
+    visibility: hidden;
+
+    transition:
+        max-height 0.5s ease,
+        opacity 0.3s ease,
+        padding 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.mobile-menu.active {
+    max-height: 500px;
+    opacity: 1;
+    padding: 20px;
+    visibility: visible;
+}
+</style>
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <!-- Logo -->
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            <span class="brand-name">
+                SSC <strong>Classes</strong>
+            </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/solutions">Solutions</a>
+            <a href="/about">About</a>
+
+        </div>
+
+        <!-- CTA -->
+        <a href="/auth" class="nav-cta">
+            Admin<span>→</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/about">About</a>
+
+    <a href="/auth" class="mobile-cta">
+        Admin →
+    </a>
+
+</div>
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+
+        if (mobileMenu.classList.contains("active")) {
+            menuBtn.textContent = "✕";
+        } else {
+            menuBtn.textContent = "☰";
+        }
+    });
+</script>

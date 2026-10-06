@@ -1,0 +1,526 @@
+<% layout("./layout/boilerplate") -%>
+<link rel="stylesheet" href="/css/admin/students/edit.css">
+
+<main class="edit-page">
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <div class="edit-header">
+
+        <div>
+
+            <a
+                href="/admin/students/<%= student._id %>"
+                class="back-link"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Profile
+
+            </a>
+
+            <span class="page-badge">
+                STUDENT MANAGEMENT
+            </span>
+
+            <h1>Edit Student</h1>
+
+            <p>
+                Update student information and fee details.
+            </p>
+
+        </div>
+
+
+        <div class="student-id-display">
+
+            <span>Student ID</span>
+
+            <strong>
+                <%= student.studentID %>
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         FORM
+    ====================================== -->
+
+    <form
+        action="/students/<%= student._id %>/edit"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+
+        <!-- =====================================
+             PERSONAL INFORMATION
+        ====================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Personal Information</h2>
+
+                    <p>
+                        Update student's basic information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Student Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        value="<%= student.name || '' %>"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Student Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        value="<%= student.phone || '' %>"
+                    >
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <textarea
+                        name="address"
+                    ><%= student.address || '' %></textarea>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PARENT INFORMATION
+        ====================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon purple">
+
+                    <i class="fa-solid fa-people-roof"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Parent Information</h2>
+
+                    <p>
+                        Update parent and guardian details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- FATHER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Father Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="fatherName"
+                        value="<%= student.fatherName || '' %>"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FATHER PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Father Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="fatherPhone"
+                        value="<%= student.fatherPhone || '' %>"
+                    >
+
+                </div>
+
+
+                <!-- MOTHER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Mother Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="motherName"
+                        value="<%= student.motherName || '' %>"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PHOTO
+        ====================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon cyan">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Student Photo</h2>
+
+                    <p>
+                        Upload a new photo if required.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="photo-area">
+
+                <div class="current-photo">
+
+                    <% if (student.studentPic) { %>
+
+                        <img
+                            src="<%= student.studentPic %>"
+                            alt="Student"
+                        >
+
+                    <% } else { %>
+
+                        <i class="fa-solid fa-user"></i>
+
+                    <% } %>
+
+                </div>
+
+
+                <div>
+
+                    <label
+                        for="studentPic"
+                        class="upload-btn"
+                    >
+
+                        <i class="fa-solid fa-upload"></i>
+
+                        Choose New Photo
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="studentPic"
+                        name="studentPic"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <p class="upload-note">
+                        JPG, PNG or WEBP. Recommended square image.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ADMISSION INFORMATION
+        ====================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon green">
+
+                    <i class="fa-solid fa-school"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Admission Information</h2>
+
+                    <p>
+                        Update admission and fee details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- ADMISSION DATE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Admission Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="admissionDate"
+                        value="<%=
+                            student.admissionDate
+                                ? new Date(student.admissionDate)
+                                    .toISOString()
+                                    .split('T')[0]
+                                : ''
+                        %>"
+                    >
+
+                </div>
+
+
+                <!-- ADMISSION FEE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Admission Fee
+                    </label>
+
+                    <div class="amount-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            name="admissionFee"
+                            min="0"
+                            value="<%= student.admissionFee || 0 %>"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MONTHLY FEE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Monthly Fee
+                    </label>
+
+                    <div class="amount-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            name="monthFee"
+                            min="0"
+                            value="<%= student.monthFee || 0 %>"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MONTHLY FEES
+        ====================================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon orange">
+
+                    <i class="fa-solid fa-money-bill-wave"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Monthly Fee</h2>
+
+                    <p>
+                        Set the fee amount for each month.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="fee-grid">
+
+                <% const months = [
+                    "january",
+                    "february",
+                    "march",
+                    "april",
+                    "may",
+                    "june",
+                    "july",
+                    "august",
+                    "september",
+                    "october",
+                    "november",
+                    "december"
+                ]; %>
+
+
+                <% months.forEach(month => { %>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            <%= month.charAt(0).toUpperCase() +
+                                month.slice(1) %>
+
+                        </label>
+
+                        <div class="amount-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                min="0"
+                                name="<%= month %>"
+                                value="<%= student.monthlyFee?.[month] || 0 %>"
+                            >
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ACTIONS
+        ====================================== -->
+
+        <div class="form-actions">
+
+            <a
+                href="/admin/students/<%= student._id %>"
+                class="cancel-btn"
+            >
+
+                Cancel
+
+            </a>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+                Save Changes
+
+            </button>
+
+        </div>
+
+
+    </form>
+
+</main>

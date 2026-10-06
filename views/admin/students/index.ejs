@@ -1,0 +1,347 @@
+<% layout("./layout/boilerplate") -%>
+<link rel="stylesheet" href="/css/admin/students/students.css">
+<main class="students-page">
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <div class="students-header">
+
+        <div>
+
+            <span class="page-badge">
+                STUDENT MANAGEMENT
+            </span>
+
+            <h1>All Students</h1>
+
+            <p>
+                Manage all students enrolled in
+                SSC Classes.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/admin/students/admission"
+            class="add-student-btn"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Student
+
+        </a>
+
+    </div>
+
+
+    <!-- =================================
+         STATS
+    ================================== -->
+
+    <div class="student-summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+
+                <span>Total Students</span>
+
+                <strong>
+                    <%= students.length %>
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         STUDENT TABLE
+    ================================== -->
+
+    <div class="students-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h2>Student List</h2>
+
+                <p>
+                    Click a student to view complete profile.
+                </p>
+
+            </div>
+
+
+            <div class="search-wrapper">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search student..."
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="student-table-wrapper">
+
+            <table class="student-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Student ID</th>
+
+                        <th>Phone</th>
+
+                        <th>Father</th>
+
+                        <th>Admission Date</th>
+
+                        <th>Action</th>
+                        <th>Action</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="studentTableBody">
+
+                    <% students.forEach(student => { %>
+
+                        <tr class="student-row">
+
+                            <!-- STUDENT -->
+
+                            <td>
+
+                                <a
+                                    href="/admin/students/<%= student._id %>"
+                                    class="student-info"
+                                >
+
+                                    <div class="student-avatar">
+
+                                        <% if (student.studentPic) { %>
+
+                                            <img
+                                                src="<%= student.studentPic %>"
+                                                alt="<%= student.name %>"
+                                            >
+
+                                        <% } else { %>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                        <% } %>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            <%= student.name %>
+                                        </strong>
+
+                                        <small>
+                                            View Profile
+                                        </small>
+
+                                    </div>
+
+                                </a>
+
+                            </td>
+
+
+                            <!-- ID -->
+
+                            <td>
+
+                                <span class="student-id">
+
+                                    <%= student.studentID %>
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- PHONE -->
+
+                            <td>
+
+                                <%= student.phone || "—" %>
+
+                            </td>
+
+
+                            <!-- FATHER -->
+
+                            <td>
+
+                                <%= student.fatherName || "—" %>
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                <% if (student.admissionDate) { %>
+
+                                    <%= new Date(
+                                        student.admissionDate
+                                    ).toLocaleDateString("en-IN") %>
+
+                                <% } else { %>
+
+                                    —
+
+                                <% } %>
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <a
+                                    href="/admin/students/<%= student._id %>"
+                                    class="view-btn"
+                                >
+
+                                    View
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </td>
+                            <td>
+
+                                <a
+                                    href="/students/<%= student._id %>/edit"
+                                    class="view-btn"
+                                >
+
+                                    Edit
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </td>
+                            <td>
+
+                                <a
+                                    href="/students/<%= student._id %>/delete"
+                                    class="view-btn"
+                                >
+
+                                    Delete
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+
+                    <% if (students.length === 0) { %>
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="empty-state"
+                            >
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <h3>
+                                    No Students Found
+                                </h3>
+
+                                <p>
+                                    No students have been admitted yet.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const searchInput =
+    document.getElementById("studentSearch");
+
+const rows =
+    document.querySelectorAll(".student-row");
+
+
+searchInput.addEventListener(
+    "input",
+    function () {
+
+        const value =
+            this.value.toLowerCase();
+
+
+        rows.forEach(row => {
+
+            const text =
+                row.textContent.toLowerCase();
+
+            row.style.display =
+                text.includes(value)
+                    ? ""
+                    : "none";
+
+        });
+
+    }
+);
+
+</script>

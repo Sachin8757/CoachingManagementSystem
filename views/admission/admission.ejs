@@ -1,0 +1,792 @@
+<% layout("./layout/boilerplate") %>
+<link rel="stylesheet" href="/css/admission/admission.css">
+
+<div class="admission-page">
+
+    <!-- ==============================
+         PAGE HEADER
+    =============================== -->
+
+    <div class="admission-header">
+
+        <div>
+            <span class="page-badge">
+                Student Management
+            </span>
+
+            <h1>
+                Student Admission
+            </h1>
+
+            <p>
+                Add a new student to SSC Classes.
+                Enter the student's personal, parent
+                and fee details below.
+            </p>
+        </div>
+
+        <a
+            href="/admin/students"
+            class="back-btn"
+        >
+            ← Back to Students
+        </a>
+
+    </div>
+
+
+    <!-- ==============================
+         ADMISSION FORM
+    =============================== -->
+
+    <form
+        action="/admin/admission"
+        method="POST"
+        enctype="multipart/form-data"
+        class="admission-form"
+    >
+
+
+        <!-- ==============================
+             PERSONAL INFORMATION
+        =============================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    👤
+                </div>
+
+                <div>
+                    <h2>
+                        Personal Information
+                    </h2>
+
+                    <p>
+                        Basic information about the student.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- Student Name -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Student Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Father Name -->
+
+                <div class="form-group">
+
+                    <label for="fatherName">
+                        Father Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fatherName"
+                        name="fatherName"
+                        placeholder="Enter father's name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Mother Name -->
+
+                <div class="form-group">
+
+                    <label for="motherName">
+                        Mother Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="motherName"
+                        name="motherName"
+                        placeholder="Enter mother's name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Student Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Student Phone
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Father Phone -->
+
+                <div class="form-group">
+
+                    <label for="fatherPhone">
+                        Father Phone
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="fatherPhone"
+                        name="fatherPhone"
+                        placeholder="Enter father's phone"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+                <div class="form-group">
+
+                    <label for="MonthlyFee">
+                        Monthly Fee
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="fatherPhone"
+                        name="monthFee"
+                        placeholder="Enter Monthly Fee"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+                <!-- Student Class -->
+
+            <div class="form-group">
+
+                <label for="class">
+                    Class
+                    <span>*</span>
+                </label>
+
+                <select
+                    id="class"
+                    name="classs"
+                    required
+                >
+                    <option value="">Choose Class</option>
+
+                    <option value="Nursery">Nursery</option>
+                    <option value="LKG">LKG</option>
+                    <option value="UKG">UKG</option>
+
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+
+                </select>
+
+            </div>
+
+
+                <!-- Address -->
+
+                <div class="form-group full-width">
+
+                    <label for="address">
+                        Address
+                        <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="3"
+                        placeholder="Enter complete address"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==============================
+             STUDENT PHOTO
+        =============================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    📷
+                </div>
+
+                <div>
+
+                    <h2>
+                        Student Photo
+                    </h2>
+
+                    <p>
+                        Upload a clear profile photograph.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="photo-upload">
+
+                <div class="photo-preview">
+
+                    <div id="photoPlaceholder">
+                        👤
+                    </div>
+
+                    <img
+                        id="photoPreview"
+                        src=""
+                        alt="Student Preview"
+                    >
+
+                </div>
+
+
+                <div class="photo-content">
+
+                    <label
+                        for="studentPic"
+                        class="upload-btn"
+                    >
+                        Choose Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="studentPic"
+                        name="studentPic"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <p>
+                        JPG, JPEG or PNG
+                    </p>
+
+                    <small>
+                        Recommended size: 500 × 500px
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==============================
+             ADMISSION INFORMATION
+        =============================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    🎓
+                </div>
+
+                <div>
+
+                    <h2>
+                        Admission Information
+                    </h2>
+
+                    <p>
+                        Enter admission and initial fee details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- Admission Fee -->
+
+                <div class="form-group">
+
+                    <label for="admissionFee">
+                        Admission Fee
+                        <span>*</span>
+                    </label>
+
+                    <div class="input-prefix">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="admissionFee"
+                            name="admissionFee"
+                            placeholder="0"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Admission Date -->
+
+                <div class="form-group">
+
+                    <label for="admissionDate">
+                        Admission Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="admissionDate"
+                        name="admissionDate"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==============================
+             MONTHLY FEES
+        =============================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    💰
+                </div>
+
+                <div>
+
+                    <h2>
+                        Monthly Fees
+                    </h2>
+
+                    <p>
+                        Set the monthly fee for each month.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="fee-info">
+
+                <div class="fee-info-icon">
+                    ℹ
+                </div>
+
+                <p>
+                    Enter <strong>0</strong> if no fee is
+                    applicable for a particular month.
+                </p>
+
+            </div>
+
+
+            <div class="fee-grid">
+
+
+                <!-- January -->
+
+                <div class="fee-group">
+
+                    <label for="january">
+                        January
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="january"
+                            name="monthlyFee[january]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- February -->
+
+                <div class="fee-group">
+
+                    <label for="february">
+                        February
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="february"
+                            name="monthlyFee[february]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- March -->
+
+                <div class="fee-group">
+
+                    <label for="march">
+                        March
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="march"
+                            name="monthlyFee[march]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- April -->
+
+                <div class="fee-group">
+
+                    <label for="april">
+                        April
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="april"
+                            name="monthlyFee[april]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- May -->
+
+                <div class="fee-group">
+
+                    <label for="may">
+                        May
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="may"
+                            name="monthlyFee[may]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- June -->
+
+                <div class="fee-group">
+
+                    <label for="june">
+                        June
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="june"
+                            name="monthlyFee[june]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- July -->
+
+                <div class="fee-group">
+
+                    <label for="july">
+                        July
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="july"
+                            name="monthlyFee[july]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- August -->
+
+                <div class="fee-group">
+
+                    <label for="august">
+                        August
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="august"
+                            name="monthlyFee[august]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- September -->
+
+                <div class="fee-group">
+
+                    <label for="september">
+                        September
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="september"
+                            name="monthlyFee[september]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- October -->
+
+                <div class="fee-group">
+
+                    <label for="october">
+                        October
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="october"
+                            name="monthlyFee[october]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- November -->
+
+                <div class="fee-group">
+
+                    <label for="november">
+                        November
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="november"
+                            name="monthlyFee[november]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- December -->
+
+                <div class="fee-group">
+
+                    <label for="december">
+                        December
+                    </label>
+
+                    <div class="fee-input">
+
+                        <span>₹</span>
+
+                        <input
+                            type="number"
+                            id="december"
+                            name="monthlyFee[december]"
+                            min="0"
+                            placeholder="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==============================
+             FORM ACTIONS
+        =============================== -->
+
+        <div class="form-actions">
+
+            <a
+                href="/admin/students"
+                class="cancel-btn"
+            >
+                Cancel
+            </a>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                <span>✓</span>
+                Add Student
+            </button>
+
+        </div>
+
+
+    </form>
+
+</div>

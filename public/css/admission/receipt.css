@@ -1,0 +1,495 @@
+/* ========================================
+   RECEIPT PAGE
+======================================== */
+
+.receipt-page {
+    min-height: 100vh;
+
+    padding: 40px 20px;
+
+    background: #f3f4f6;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+
+/* ========================================
+   RECEIPT CARD
+======================================== */
+
+.receipt-card {
+    width: 100%;
+    max-width: 720px;
+
+    background: #ffffff;
+
+    padding: 40px;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.receipt-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.receipt-logo {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #111827;
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.receipt-header h1 {
+    margin: 0;
+
+    font-size: 25px;
+
+    color: #111827;
+}
+
+.receipt-header p {
+    margin: 3px 0 0;
+
+    color: #6b7280;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.receipt-title {
+    text-align: center;
+
+    padding: 25px 0;
+}
+
+.receipt-title h2 {
+    margin: 0 0 7px;
+
+    font-size: 24px;
+
+    color: #111827;
+
+    letter-spacing: 1px;
+}
+
+.receipt-title span {
+    font-size: 13px;
+
+    color: #16a34a;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   RECEIPT INFO
+======================================== */
+
+.receipt-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    padding: 18px;
+
+    background: #f9fafb;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+}
+
+.receipt-info div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.receipt-info span,
+.student-grid span {
+    font-size: 11px;
+
+    color: #6b7280;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+.receipt-info strong {
+    font-size: 14px;
+
+    color: #111827;
+}
+
+
+/* ========================================
+   STUDENT SECTION
+======================================== */
+
+.student-section h3,
+.fee-section h3 {
+    margin: 0 0 15px;
+
+    font-size: 15px;
+
+    color: #111827;
+}
+
+.student-section {
+    margin-bottom: 25px;
+}
+
+.student-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+
+    padding: 20px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+}
+
+.student-grid div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.student-grid strong {
+    font-size: 14px;
+
+    color: #111827;
+}
+
+
+/* ========================================
+   FEE SECTION
+======================================== */
+
+.fee-section {
+    margin-bottom: 20px;
+}
+
+.fee-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 20px;
+
+    background: #f9fafb;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+.fee-row span {
+    color: #374151;
+
+    font-weight: 600;
+}
+
+.fee-row strong {
+    font-size: 17px;
+
+    color: #111827;
+}
+
+
+/* ========================================
+   TOTAL
+======================================== */
+
+.total-section {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 0;
+
+    border-top: 1px dashed #d1d5db;
+
+    border-bottom: 1px dashed #d1d5db;
+}
+
+.total-section span {
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #374151;
+}
+
+.total-section strong {
+    font-size: 24px;
+
+    color: #111827;
+}
+
+
+/* ========================================
+   PAYMENT STATUS
+======================================== */
+
+.payment-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 25px;
+
+    padding: 16px;
+
+    border-radius: 10px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+}
+
+.check {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #16a34a;
+
+    color: white;
+
+    font-size: 20px;
+}
+
+.payment-status strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #15803d;
+
+    font-size: 14px;
+}
+
+.payment-status p {
+    margin: 0;
+
+    color: #4b5563;
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.receipt-footer {
+    text-align: center;
+
+    padding: 25px 0 10px;
+}
+
+.receipt-footer p {
+    margin: 0 0 5px;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.receipt-footer span {
+    color: #9ca3af;
+
+    font-size: 11px;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.receipt-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.print-btn,
+.back-btn {
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.print-btn {
+    border: none;
+
+    background: #111827;
+
+    color: white;
+}
+
+.print-btn:hover {
+    background: #000000;
+}
+
+.back-btn {
+    background: #f3f4f6;
+
+    color: #374151;
+
+    border: 1px solid #e5e7eb;
+}
+
+.back-btn:hover {
+    background: #e5e7eb;
+}
+
+
+/* ========================================
+   PRINT
+======================================== */
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .receipt-page {
+        padding: 0;
+
+        background: white;
+    }
+
+    .receipt-card {
+        max-width: none;
+
+        padding: 20px;
+
+        box-shadow: none;
+
+        border-radius: 0;
+    }
+
+    .receipt-actions {
+        display: none;
+    }
+
+    .receipt-header {
+        border-bottom: 1px solid #000;
+    }
+
+    .payment-status {
+        background: white;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .receipt-page {
+        padding: 15px;
+    }
+
+    .receipt-card {
+        padding: 22px;
+    }
+
+    .receipt-info {
+        grid-template-columns: 1fr;
+    }
+
+    .student-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-actions {
+        flex-direction: column;
+    }
+
+    .print-btn,
+    .back-btn {
+        width: 100%;
+
+        text-align: center;
+
+        box-sizing: border-box;
+    }
+
+}

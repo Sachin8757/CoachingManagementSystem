@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fee Payment | CoachPro</title>
+
+    <link rel="stylesheet" href="/css/admission/FeePayment.css">
+</head>
+
+<body>
+
+    <div class="fee-page">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-logo">C</div>
+
+                <div>
+                    <h2>CoachPro</h2>
+                    <span>Coaching Management System</span>
+                </div>
+            </div>
+
+            <a href="/dashboard" class="back-link">
+                ← Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- Main -->
+
+        <main class="container">
+
+            <!-- Page Heading -->
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">FEE MANAGEMENT</span>
+
+                    <h1>Record Fee Payment</h1>
+
+                    <p>
+                        Search a student by Student ID and record
+                        their monthly fee payment.
+                    </p>
+                </div>
+
+                <div class="receipt-icon">
+                    ₹
+                </div>
+
+            </div>
+
+
+            <!-- Payment Card -->
+
+            <div class="payment-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Payment Details</h2>
+
+                        <p>
+                            Search student and enter payment details
+                        </p>
+                    </div>
+
+                    <span class="status-badge">
+                        New Payment
+                    </span>
+
+                </div>
+
+
+                <form action="/fee-payment" method="POST">
+
+
+                    <!-- =========================
+                         STUDENT INFORMATION
+                    ========================== -->
+
+                    <div class="form-section">
+
+                        <h3>Student Information</h3>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Student ID
+                                <span>*</span>
+                            </label>
+
+
+                            <div class="search-box">
+
+                                <input
+                                    type="text"
+                                    id="studentIdSearch"
+                                    name="studentId"
+                                    placeholder="Enter Student ID e.g. STU-1001"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    id="searchStudentBtn"
+                                    class="search-btn"
+                                >
+                                    Search
+                                </button>
+
+                            </div>
+
+
+                            <small>
+                                Enter the student's unique ID to find their account.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Student Result -->
+
+                        <div
+                            id="studentResult"
+                            class="student-result"
+                            style="display: none;"
+                        >
+
+                            <div class="student-photo">
+
+                                <img
+                                    id="studentPhoto"
+                                    src="/images/default-student.png"
+                                    alt="Student Photo"
+                                >
+
+                            </div>
+
+
+                            <div class="student-info">
+
+                                <div class="student-info-top">
+
+                                    <div>
+
+                                        <span class="result-label">
+                                            STUDENT
+                                        </span>
+
+                                        <h3 id="studentName">
+                                            -
+                                        </h3>
+
+                                    </div>
+
+
+                                    <span
+                                        id="studentStatus"
+                                        class="active-badge"
+                                    >
+                                        Active
+                                    </span>
+
+                                </div>
+
+
+                                <div class="student-details">
+
+                                    <div>
+
+                                        <span>Student ID</span>
+
+                                        <strong id="displayStudentId">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>Class</span>
+
+                                        <strong id="studentClass">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>Father Name</span>
+
+                                        <strong id="fatherName">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>Phone</span>
+
+                                        <strong id="studentPhone">
+                                            -
+                                        </strong>
+
+                                    </div>
+                                    <div>
+
+                                        <span>monthly Fee</span>
+
+                                        <strong id="MonthlyFee">
+                                            -
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         FEE DETAILS
+                    ========================== -->
+
+                    <div class="form-section">
+
+                        <h3>Fee Details</h3>
+
+
+                        <div class="form-grid">
+
+
+                            <!-- Month -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Fee Month
+                                    <span>*</span>
+                                </label>
+
+
+                                <select
+                                    name="month"
+                                    id="month"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select month
+                                    </option>
+
+                                    <option value="January">
+                                        January
+                                    </option>
+
+                                    <option value="February">
+                                        February
+                                    </option>
+
+                                    <option value="March">
+                                        March
+                                    </option>
+
+                                    <option value="April">
+                                        April
+                                    </option>
+
+                                    <option value="May">
+                                        May
+                                    </option>
+
+                                    <option value="June">
+                                        June
+                                    </option>
+
+                                    <option value="July">
+                                        July
+                                    </option>
+
+                                    <option value="August">
+                                        August
+                                    </option>
+
+                                    <option value="September">
+                                        September
+                                    </option>
+
+                                    <option value="October">
+                                        October
+                                    </option>
+
+                                    <option value="November">
+                                        November
+                                    </option>
+
+                                    <option value="December">
+                                        December
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <!-- Amount -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Amount
+                                    <span>*</span>
+                                </label>
+
+
+                                <div class="amount-input">
+
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="amount"
+                                        id="amount"
+                                        min="1"
+                                        placeholder="Enter amount"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Payment Date -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Payment Date
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="paymentDate"
+                                    id="paymentDate"
+                                    required
+                                >
+
+                            </div>
+
+
+
+                            <!-- Payment Method -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Payment Method
+                                    <span>*</span>
+                                </label>
+
+
+                                <select
+                                    name="paymentMethod"
+                                    required
+                                >
+
+                                    <option value="Cash">
+                                        Cash
+                                    </option>
+
+                                    <option value="UPI">
+                                        UPI
+                                    </option>
+
+                                    <option value="Bank Transfer">
+                                        Bank Transfer
+                                    </option>
+
+                                    <option value="Card">
+                                        Card
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         NOTE
+                    ========================== -->
+
+                    <div class="form-section">
+
+                        <h3>Additional Information</h3>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Note
+                            </label>
+
+                            <textarea
+                                name="note"
+                                rows="4"
+                                placeholder="Add any additional information about this payment..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         SUMMARY
+                    ========================== -->
+
+                    <div class="payment-summary">
+
+                        <div class="summary-icon">
+                            ✓
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Payment will be recorded
+                            </strong>
+
+                            <p>
+                                The selected month's fee will be
+                                updated with the paid amount.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         ACTIONS
+                    ========================== -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="clear-btn"
+                            id="clearBtn"
+                        >
+                            Clear
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                            id="submitPayment"
+                            disabled
+                        >
+                            Record Payment →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const searchButton =
+            document.getElementById("searchStudentBtn");
+
+        const studentIdInput =
+            document.getElementById("studentIdSearch");
+
+        const studentResult =
+            document.getElementById("studentResult");
+
+        const submitPayment =
+            document.getElementById("submitPayment");
+
+        const clearBtn =
+            document.getElementById("clearBtn");
+
+
+
+        // Search Student
+
+        searchButton.addEventListener("click", async () => {
+
+            const studentId =
+                studentIdInput.value.trim();
+
+
+            if (!studentId) {
+
+                alert("Please enter Student ID");
+
+                return;
+
+            }
+
+
+            try {
+
+                searchButton.disabled = true;
+
+                searchButton.innerText = "Searching...";
+
+
+                const response = await fetch(
+                    `/fee/student/${encodeURIComponent(studentId)}`
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok || !data.success) {
+
+                    studentResult.style.display = "none";
+
+                    submitPayment.disabled = true;
+
+                    alert(
+                        data.message || "Student not found"
+                    );
+
+                    return;
+
+                }
+
+
+                const student = data.student;
+
+
+
+                // Student Name
+
+                document.getElementById("studentName").innerText =
+                    student.name;
+
+
+
+                // Student ID
+
+                document.getElementById("displayStudentId").innerText =
+                    student.studentID;
+
+
+
+                // Class
+
+                document.getElementById("studentClass").innerText =
+                    student.classs;
+
+
+
+                // Father Name
+
+                document.getElementById("fatherName").innerText =
+                    student.fatherName || "-";
+
+
+
+                // Phone
+
+                document.getElementById("studentPhone").innerText =
+                    student.phone || "-";
+                // Phone
+
+                document.getElementById("MonthlyFee").innerText =
+                    student.monthFee || "0";
+
+
+
+                // Student Photo
+
+                if (student.studentPic) {
+
+                    document.getElementById("studentPhoto").src =
+                        student.studentPic;
+
+                } else {
+
+                    document.getElementById("studentPhoto").src =
+                        "/images/default-student.png";
+
+                }
+
+
+
+                // Student Status
+
+                document.getElementById("studentStatus").innerText =
+                    student.status || "Active";
+
+
+
+                // Show student
+
+                studentResult.style.display = "flex";
+
+
+
+                // Enable payment button
+
+                submitPayment.disabled = false;
+
+
+            } catch (error) {
+
+                console.error(
+                    "Student Search Error:",
+                    error
+                );
+
+                alert(
+                    "Unable to search student"
+                );
+
+            } finally {
+
+                searchButton.disabled = false;
+
+                searchButton.innerText = "Search";
+
+            }
+
+        });
+
+
+
+        // Search with Enter
+
+        studentIdInput.addEventListener(
+            "keydown",
+            (event) => {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    searchButton.click();
+
+                }
+
+            }
+        );
+
+
+
+        // Clear form
+
+        clearBtn.addEventListener("click", () => {
+
+            studentResult.style.display = "none";
+
+            submitPayment.disabled = true;
+
+            studentIdInput.value = "";
+
+        });
+
+
+
+        // Today's date
+
+        document.getElementById("paymentDate").value =
+            new Date().toISOString().split("T")[0];
+
+    </script>
+
+</body>
+
+</html>
