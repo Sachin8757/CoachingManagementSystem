@@ -1,0 +1,776 @@
+/* =====================================================
+   MAIN PAGE
+===================================================== */
+
+.student-attendance-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+
+/* =====================================================
+   SEARCH AREA
+===================================================== */
+
+.report-search {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+
+.report-search-header {
+    margin-bottom: 20px;
+}
+
+
+.page-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.report-search-header h1 {
+    margin: 6px 0;
+    font-size: 30px;
+}
+
+
+.report-search-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   SEARCH FORM
+===================================================== */
+
+.attendance-search-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+.form-group label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    color: var(--text-primary);
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+
+.search-btn {
+    align-self: end;
+
+    height: 46px;
+
+    padding: 0 25px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.search-btn:hover {
+    opacity: 0.9;
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.error-message {
+    margin-top: 15px;
+
+    padding: 13px 15px;
+
+    background: #450a0a;
+
+    border: 1px solid #7f1d1d;
+
+    border-radius: 8px;
+
+    color: #fecaca;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   A4 REPORT
+===================================================== */
+
+.a4-report {
+    width: 210mm;
+    min-height: 297mm;
+
+    margin: 0 auto;
+
+    padding: 12mm;
+
+    box-sizing: border-box;
+
+    background: white;
+
+    color: #111827;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =====================================================
+   REPORT HEADER
+===================================================== */
+
+.report-header {
+    display: grid;
+
+    grid-template-columns: 65px 1fr auto;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 2px solid #111827;
+}
+
+
+.school-logo {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+.school-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+.school-heading {
+    text-align: center;
+}
+
+
+.school-heading h1 {
+    margin: 0;
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+.school-heading h2 {
+    margin: 4px 0;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+
+.school-heading p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+
+.print-btn {
+    padding: 9px 15px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #111827;
+
+    color: white;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   STUDENT DETAILS
+===================================================== */
+
+.student-details {
+    display: flex;
+
+    gap: 18px;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+}
+
+
+.student-photo {
+    width: 65px;
+    height: 65px;
+
+    min-width: 65px;
+
+    overflow: hidden;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+}
+
+
+.student-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #e5e7eb;
+
+    color: #374151;
+
+    font-size: 25px;
+
+    font-weight: 700;
+}
+
+
+.student-info {
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px 20px;
+}
+
+
+.info-item {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+
+.info-item span {
+    color: #6b7280;
+
+    font-size: 8px;
+
+    text-transform: uppercase;
+}
+
+
+.info-item strong {
+    color: #111827;
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 7px;
+
+    margin: 12px 0;
+}
+
+
+.summary-box {
+    padding: 8px;
+
+    text-align: center;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+}
+
+
+.summary-box span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+
+.summary-box strong {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 17px;
+}
+
+
+.present-box strong {
+    color: #15803d;
+}
+
+
+.absent-box strong {
+    color: #dc2626;
+}
+
+
+.holiday-box strong {
+    color: #7c3aed;
+}
+
+
+.working-box strong {
+    color: #2563eb;
+}
+
+
+.percentage-box strong {
+    color: #0891b2;
+}
+
+
+/* =====================================================
+   ATTENDANCE TABLE
+===================================================== */
+
+.attendance-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 9px;
+}
+
+
+.attendance-table th {
+    padding: 6px 8px;
+
+    background: #f1f5f9;
+
+    border: 1px solid #111827;
+
+    color: #111827;
+
+    text-align: left;
+
+    font-size: 9px;
+}
+
+
+.attendance-table td {
+    padding: 4px 8px;
+
+    border: 1px solid #d1d5db;
+
+    color: #374151;
+}
+
+
+.attendance-table tr {
+    page-break-inside: avoid;
+}
+
+
+.status {
+    display: inline-block;
+
+    min-width: 58px;
+
+    padding: 3px 5px;
+
+    border-radius: 3px;
+
+    text-align: center;
+
+    font-size: 8px;
+
+    font-weight: 700;
+}
+
+
+.status.present {
+    background: #dcfce7;
+
+    color: #166534;
+}
+
+
+.status.absent {
+    background: #fee2e2;
+
+    color: #991b1b;
+}
+
+
+.status.holiday {
+    background: #ede9fe;
+
+    color: #5b21b6;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.report-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    margin-top: 20px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #d1d5db;
+}
+
+
+.generated-text p {
+    margin: 0 0 3px;
+
+    color: #64748b;
+
+    font-size: 8px;
+}
+
+
+.generated-text strong {
+    font-size: 9px;
+}
+
+
+.signature {
+    width: 140px;
+
+    text-align: center;
+}
+
+
+.signature-line {
+    height: 25px;
+
+    border-bottom: 1px solid #111827;
+
+    margin-bottom: 4px;
+}
+
+
+.signature span {
+    color: #374151;
+
+    font-size: 8px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .student-attendance-page {
+        padding: 20px;
+    }
+
+    .attendance-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .a4-report {
+        width: 100%;
+        min-height: auto;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .student-attendance-page {
+        padding: 12px;
+    }
+
+    .attendance-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .report-search-header h1 {
+        font-size: 24px;
+    }
+
+    .report-header {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+    .school-logo {
+        margin: auto;
+    }
+
+    .student-details {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .student-info {
+        width: 100%;
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =====================================================
+   A4 PRINT
+===================================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+
+        margin: 10mm;
+    }
+
+
+    html,
+    body {
+        width: 210mm;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        background: white !important;
+    }
+
+
+    body {
+        -webkit-print-color-adjust: exact !important;
+
+        print-color-adjust: exact !important;
+    }
+
+
+    /* Hide search and website UI */
+
+    .no-print,
+    nav,
+    aside,
+    footer,
+    .navbar,
+    .sidebar {
+        display: none !important;
+    }
+
+
+    .student-attendance-page {
+        width: 100%;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        background: white !important;
+    }
+
+
+    /* Actual A4 paper */
+
+    .a4-report {
+        width: 190mm;
+
+        min-height: 277mm;
+
+        margin: 0;
+
+        padding: 0;
+
+        box-shadow: none;
+
+        background: white;
+    }
+
+
+    .report-header {
+        padding-bottom: 10px;
+    }
+
+
+    .school-heading h1 {
+        font-size: 21px;
+    }
+
+
+    .school-heading h2 {
+        font-size: 13px;
+    }
+
+
+    .student-details {
+        margin-top: 10px;
+
+        padding: 9px;
+    }
+
+
+    .summary {
+        margin: 10px 0;
+    }
+
+
+    .summary-box {
+        padding: 6px;
+    }
+
+
+    .summary-box strong {
+        font-size: 15px;
+    }
+
+
+    .attendance-table {
+        font-size: 8px;
+    }
+
+
+    .attendance-table th {
+        padding: 5px;
+    }
+
+
+    .attendance-table td {
+        padding: 3px 6px;
+    }
+
+
+    .report-footer {
+        margin-top: 12px;
+    }
+
+}

@@ -1,6 +1,6 @@
 const Student = require("../Models/Student.js");
 const Receipt = require("../Models/Receipt.js");
-
+const Attendance = require("../Models/Attendance");
 
 // ========================================
 // GET ADMISSION PAGE
@@ -759,4 +759,287 @@ exports.updateStudent = async (req, res) => {
         );
     }
 };
+
+
+
+// ==========================================
+// SHOW ATTENDANCE PAGE
+// ==========================================
+
+exports.getAttendancePage = async (req, res) => {
+    try {
+
+        // ==========================================
+        // TODAY'S DATE
+        // ==========================================
+
+        const now = new Date();
+
+        const startOfDay = new Date(now);
+        startOfDay.setHours(0, 0, 0, 0);
+
+        const endOfDay = new Date(now);
+        endOfDay.setHours(23, 59, 59, 999);
+
+
+        // ==========================================
+        // GET STUDENTS WHO ARE ALREADY PRESENT TODAY
+        // ==========================================
+
+        const todayAttendance = await Attendance.find({
+            date: {
+                $gte: startOfDay,
+                $lte: endOfDay
+            },
+            status: "Present"
+        }).select("student");
+
+
+        // Get their Student ObjectIds
+        const presentStudentIds = todayAttendance.map(
+            attendance => attendance.student
+        );
+
+
+        // ==========================================
+        // GET ACTIVE STUDENTS
+        // EXCLUDE TODAY'S PRESENT STUDENTS
+        // ==========================================
+
+        const students = await Student.find({
+            status: "active",
+            _id: {
+                $nin: presentStudentIds
+            }
+        }).sort({
+            studentID: 1
+        });
+
+
+        // ==========================================
+        // SEND TO EJS
+        // ==========================================
+
+        res.render("admin/attendance", {
+            students
+        });
+
+
+    } catch (error) {
+
+        console.error("Attendance page error:", error);
+
+        res.status(500).send("Something went wrong");
+    }
+};
+
+// ==========================================
+// MARK STUDENT PRESENT
+// ==========================================
+
+exports.markPresent = async (req, res) => {
+    try {
+        const { studentID } = req.params;
+        // Find student
+        const student = await Student.findOne({
+            studentID: studentID
+        });
+        if (!student) {
+            return res.status(404).send("Student not found");
+        }
+        // ==========================================
+        // CURRENT DATE
+        // ==========================================
+        const now = new Date();
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+        // ==========================================
+        // CHECK TODAY'S ATTENDANCE
+        // ==========================================
+        const startOfDay = new Date(now);
+        startOfDay.setHours(0, 0, 0, 0);
+        const endOfDay = new Date(now);
+        endOfDay.setHours(23, 59, 59, 999);
+        const alreadyMarked = await Attendance.findOne({
+            student: student._id,
+            date: {
+                $gte: startOfDay,
+                $lte: endOfDay
+            }
+        });
+        if (alreadyMarked) {
+            return res.redirect("/attendance");
+        }
+        // ==========================================
+        // CREATE ATTENDANCE
+        // ==========================================
+
+        const attendance = new Attendance({
+            student: student._id,
+            studentID: student.studentID,
+            date: now,
+            month: month,
+            year: year,
+            status: "Present"
+
+        });
+        await attendance.save();
+        // ==========================================
+        // REDIRECT BACK
+        // ==========================================
+        res.redirect("/attendance");
+
+    } catch (error) {
+
+        console.error("Mark attendance error:", error);
+
+        res.status(500).send("Unable to mark attendance");
+    }
+};
+
+
+// ======================================================
+// STUDENT ATTENDANCE REPORT
+// ======================================================
+exports.getStudentAttendanceReport = async (req, res) => {
+    try {
+        const {
+            studentID = "",
+            month = "",
+            year = ""
+        } = req.query;
+
+        let student = null;
+        let attendance = [];
+        let summary = null;
+        let error = null;
+
+        // Search tabhi chale jab teeno values available hon
+        if (studentID && month && year) {
+
+            const cleanStudentID = studentID.trim();
+
+            // Student find
+            student = await Student.findOne({
+                studentID: cleanStudentID
+            });
+
+            if (!student) {
+
+                error = "Student ID not found.";
+
+            } else {
+
+                const selectedMonth = Number(month);
+                const selectedYear = Number(year);
+
+                // Selected student + month + year attendance
+                const records = await Attendance.find({
+                    student: student._id,
+                    month: selectedMonth,
+                    year: selectedYear
+                }).sort({
+                    date: 1
+                });
+
+                // Present dates
+                const presentDates = new Set(
+                    records
+                        .filter(record => record.status === "Present")
+                        .map(record => {
+                            return new Date(record.date).getDate();
+                        })
+                );
+
+                // Total days in selected month
+                const totalDays = new Date(
+                    selectedYear,
+                    selectedMonth,
+                    0
+                ).getDate();
+
+                let present = 0;
+                let absent = 0;
+                let holiday = 0;
+
+                // Generate complete month
+                for (let day = 1; day <= totalDays; day++) {
+
+                    const date = new Date(
+                        selectedYear,
+                        selectedMonth - 1,
+                        day
+                    );
+
+                    let status;
+
+                    // Sunday = Holiday
+                    if (date.getDay() === 0) {
+
+                        status = "Holiday";
+                        holiday++;
+
+                    } else if (presentDates.has(day)) {
+
+                        status = "Present";
+                        present++;
+
+                    } else {
+
+                        status = "Absent";
+                        absent++;
+                    }
+
+                    attendance.push({
+                        date,
+                        dayNumber: day,
+                        dayName: date.toLocaleDateString("en-IN", {
+                            weekday: "long"
+                        }),
+                        status
+                    });
+                }
+
+                const workingDays = present + absent;
+
+                const percentage = workingDays > 0
+                    ? ((present / workingDays) * 100).toFixed(2)
+                    : "0.00";
+
+                summary = {
+                    present,
+                    absent,
+                    holiday,
+                    workingDays,
+                    percentage
+                };
+            }
+        }
+
+        res.render("admin/studentAttendanceReport", {
+            student,
+            attendance,
+            summary,
+            error,
+
+            filters: {
+                studentID,
+                month,
+                year
+            }
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Student attendance report error:",
+            error
+        );
+
+        res.status(500).send(
+            "Unable to load attendance report"
+        );
+    }
+};
+
 

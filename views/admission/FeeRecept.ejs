@@ -1,193 +1,207 @@
 <link rel="stylesheet" href="/css/admission/receipt.css">
 
 <div class="receipt-page">
+    
+<div class="receipt-card">
 
-    <div class="receipt-card">
+    <!-- ================= HEADER ================= -->
+    <div class="receipt-header">
 
-        <!-- Header -->
-        <div class="receipt-header">
-            <div class="receipt-logo">
-               <img src="/images/SCC.png" alt="SCC Classes Logo">
-            </div>
-
-            <div>
-                <h1>SCC Classes</h1>
-                <p>Coaching Management</p>
-            </div>
-
+        <div class="receipt-logo">
+            <img src="/images/SCC.png" alt="SCC Classes Logo">
         </div>
 
+        <div class="receipt-brand">
+            <h1>SCC Classes</h1>
+            <p>Coaching Management</p>
+        </div>
 
-        <!-- Receipt Title -->
-        <div class="receipt-title">
+    </div>
 
-            <h2>FEE RECEIPT</h2>
 
-            <span>
-                Payment Successful
+    <!-- ================= RECEIPT TITLE ================= -->
+    <div class="receipt-title">
+
+        <div>
+            <span class="receipt-label">
+                OFFICIAL RECEIPT
             </span>
 
+            <h2>FEE RECEIPT</h2>
+        </div>
+
+        <div class="payment-badge">
+            ✓ Payment Successful
+        </div>
+
+    </div>
+
+
+    <!-- ================= RECEIPT INFORMATION ================= -->
+    <div class="receipt-info">
+
+        <div class="info-box">
+            <span>Receipt Date</span>
+
+            <strong>
+                <%= new Date(receipt.paymentDate).toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }) %>
+            </strong>
         </div>
 
 
-        <!-- Receipt Information -->
-        <div class="receipt-info">
+        <div class="info-box">
+            <span>Receipt No</span>
 
-            <div>
+            <strong>
+                <%= receipt.receiptNo %>
+            </strong>
+        </div>
 
-                <span>
-                    Receipt Date
-                </span>
+    </div>
 
-                <strong>
-                    <%= new Date(receipt.paymentDate).toLocaleDateString("en-IN") %>
-                </strong>
+
+    <!-- ================= STUDENT INFORMATION ================= -->
+    <section class="student-section">
+
+        <div class="section-heading">
+            <span>01</span>
+            <h3>Student Information</h3>
+        </div>
+
+
+        <div class="student-content">
+
+            <!-- Student Photo -->
+            <div class="student-photo">
+
+                <% if (student.studentPic) { %>
+
+                    <img
+                        src="<%= student.studentPic %>"
+                        alt="<%= student.name %>"
+                    >
+
+                <% } else { %>
+
+                    <div class="photo-placeholder">
+                        <%= student.name.charAt(0).toUpperCase() %>
+                    </div>
+
+                <% } %>
 
             </div>
 
 
-            <div>
-
-                <span>
-                    Receipt No
-                </span>
-
-                <strong>
-                    <%= receipt.receiptNo %>
-                </strong>
-
-            </div>
-
-        </div>
-
-
-        <!-- Student Information -->
-        <div class="student-section">
-
-            <h3>
-                Student Information
-            </h3>
-
+            <!-- Student Details -->
             <div class="student-grid">
 
-                <div>
-
-                    <span>
-                        Student ID
-                    </span>
-
+                <div class="detail-item">
+                    <span>Student ID</span>
                     <strong>
                         <%= student.studentID %>
                     </strong>
-
                 </div>
 
 
-                <div>
-
-                    <span>
-                        Student Name
-                    </span>
-
+                <div class="detail-item">
+                    <span>Student Name</span>
                     <strong>
                         <%= student.name %>
                     </strong>
-
                 </div>
 
 
-                <div>
-
-                    <span>
-                        Class
-                    </span>
-
+                <div class="detail-item">
+                    <span>Class</span>
                     <strong>
                         <%= student.classs %>
                     </strong>
-
                 </div>
 
 
-                <div>
-
-                    <span>
-                        Father Name
-                    </span>
-
+                <div class="detail-item">
+                    <span>Father Name</span>
                     <strong>
                         <%= student.fatherName %>
                     </strong>
-
                 </div>
 
 
-                <div>
-
-                    <span>
-                        Phone
-                    </span>
-
+                <div class="detail-item">
+                    <span>Phone</span>
                     <strong>
                         <%= student.phone %>
                     </strong>
-
                 </div>
 
             </div>
 
         </div>
 
+    </section>
 
-        <!-- Fee Details -->
-        <div class="fee-section">
 
-            <h3>
-                Fee Details
-            </h3>
+    <!-- ================= FEE DETAILS ================= -->
+    <section class="fee-section">
 
-            <div class="fee-row">
+        <div class="section-heading">
+            <span>02</span>
+            <h3>Fee Details</h3>
+        </div>
+
+
+        <div class="fee-table">
+
+            <div class="fee-table-header">
+                <span>Description</span>
+                <span>Amount</span>
+            </div>
+
+
+            <div class="fee-table-row">
 
                 <span>
-
                     <%= receipt.month
                         ? receipt.month.charAt(0).toUpperCase()
-                        + receipt.month.slice(1)
+                          + receipt.month.slice(1)
                         : "Monthly"
                     %>
-
                     Fee
-
                 </span>
 
                 <strong>
-
                     ₹ <%= Number(receipt.amount).toLocaleString("en-IN") %>
-
                 </strong>
 
             </div>
 
         </div>
 
+    </section>
 
-        <!-- Total -->
-        <div class="total-section">
 
-            <span>
-                Total Paid
-            </span>
+    <!-- ================= TOTAL ================= -->
+    <div class="total-section">
 
-            <strong>
-
-                ₹ <%= Number(receipt.amount).toLocaleString("en-IN") %>
-
-            </strong>
-
+        <div>
+            <span>Total Amount Paid</span>
+            <small>Payment received successfully</small>
         </div>
 
+        <strong>
+            ₹ <%= Number(receipt.amount).toLocaleString("en-IN") %>
+        </strong>
 
-        <!-- Payment Status -->
+    </div>
+
+
+    <!-- ================= PAYMENT INFORMATION ================= -->
+    <div class="payment-information">
+
         <div class="payment-status">
 
             <span class="check">
@@ -195,28 +209,22 @@
             </span>
 
             <div>
-
-                <strong>
-                    Payment Received
-                </strong>
+                <strong>Payment Received</strong>
 
                 <p>
-                    Fee payment has been successfully recorded.
+                    This payment has been successfully recorded
+                    by SCC Classes.
                 </p>
-
             </div>
 
         </div>
 
 
-        <!-- Payment Method -->
         <% if (receipt.paymentMethod) { %>
 
             <div class="payment-method">
 
-                <span>
-                    Payment Method
-                </span>
+                <span>Payment Method</span>
 
                 <strong>
                     <%= receipt.paymentMethod %>
@@ -226,42 +234,75 @@
 
         <% } %>
 
+    </div>
 
-        <!-- Footer -->
-        <div class="receipt-footer">
+
+    <!-- ================= NOTE ================= -->
+    <% if (receipt.note) { %>
+
+        <div class="receipt-note">
+
+            <span>Note</span>
+
+            <p>
+                <%= receipt.note %>
+            </p>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- ================= FOOTER ================= -->
+    <div class="receipt-footer">
+
+        <div>
+            <strong>SCC Classes</strong>
 
             <p>
                 Thank you for choosing SCC Classes.
             </p>
-
-            <span>
-                This is a computer-generated receipt.
-            </span>
-
         </div>
 
 
-        <!-- Buttons -->
-        <div class="receipt-actions">
+        <div class="signature">
 
-            <button
-                type="button"
-                onclick="window.print()"
-                class="print-btn"
-            >
-                🖨 Print Receipt
-            </button>
+            <div class="signature-line"></div>
 
-
-            <a
-                href="/fee-payment"
-                class="back-btn"
-            >
-                Back to Fee Payment
-            </a>
+            <span>Authorized Signature</span>
 
         </div>
 
     </div>
+
+
+    <div class="computer-generated">
+        This is a computer-generated receipt and does not require a physical stamp.
+    </div>
+
+
+    <!-- ================= BUTTONS ================= -->
+    <div class="receipt-actions no-print">
+
+        <button
+            type="button"
+            onclick="window.print()"
+            class="print-btn"
+        >
+            🖨 Print Receipt
+        </button>
+
+
+        <a
+            href="/fee-payment"
+            class="back-btn"
+        >
+            ← Back to Fee Payment
+        </a>
+
+    </div>
+
+</div>
+
 
 </div>

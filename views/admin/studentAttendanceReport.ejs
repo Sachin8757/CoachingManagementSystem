@@ -1,0 +1,567 @@
+<% layout("./layout/boilerplate") -%>
+
+<link
+    rel="stylesheet"
+    href="/css/admin/studentAttendanceReport.css"
+>
+
+
+<main class="student-attendance-page">
+
+
+    <!-- =========================================
+         SEARCH FORM
+    ========================================== -->
+
+    <section class="report-search no-print">
+
+        <div class="report-search-header">
+
+            <div>
+
+                <span class="page-label">
+                    SCC CLASSES
+                </span>
+
+                <h1>
+                    Student Attendance Report
+                </h1>
+
+                <p>
+                    Search attendance by Student ID, Month and Year.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            action="/report"
+            method="GET"
+            class="attendance-search-form"
+        >
+
+
+            <!-- Student ID -->
+
+            <div class="form-group">
+
+                <label for="studentID">
+                    Student ID
+                </label>
+
+                <input
+                    type="text"
+                    id="studentID"
+                    name="studentID"
+                    value="<%= filters.studentID %>"
+                    placeholder="Example: SCC101"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Month -->
+
+            <div class="form-group">
+
+                <label for="month">
+                    Month
+                </label>
+
+                <select
+                    id="month"
+                    name="month"
+                    required
+                >
+
+                    <option value="">
+                        Select Month
+                    </option>
+
+                    <option value="1"
+                        <%= filters.month == "1" ? "selected" : "" %>>
+                        January
+                    </option>
+
+                    <option value="2"
+                        <%= filters.month == "2" ? "selected" : "" %>>
+                        February
+                    </option>
+
+                    <option value="3"
+                        <%= filters.month == "3" ? "selected" : "" %>>
+                        March
+                    </option>
+
+                    <option value="4"
+                        <%= filters.month == "4" ? "selected" : "" %>>
+                        April
+                    </option>
+
+                    <option value="5"
+                        <%= filters.month == "5" ? "selected" : "" %>>
+                        May
+                    </option>
+
+                    <option value="6"
+                        <%= filters.month == "6" ? "selected" : "" %>>
+                        June
+                    </option>
+
+                    <option value="7"
+                        <%= filters.month == "7" ? "selected" : "" %>>
+                        July
+                    </option>
+
+                    <option value="8"
+                        <%= filters.month == "8" ? "selected" : "" %>>
+                        August
+                    </option>
+
+                    <option value="9"
+                        <%= filters.month == "9" ? "selected" : "" %>>
+                        September
+                    </option>
+
+                    <option value="10"
+                        <%= filters.month == "10" ? "selected" : "" %>>
+                        October
+                    </option>
+
+                    <option value="11"
+                        <%= filters.month == "11" ? "selected" : "" %>>
+                        November
+                    </option>
+
+                    <option value="12"
+                        <%= filters.month == "12" ? "selected" : "" %>>
+                        December
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Year -->
+
+            <div class="form-group">
+
+                <label for="year">
+                    Year
+                </label>
+
+                <select
+                    id="year"
+                    name="year"
+                    required
+                >
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <% for (
+                        let y = new Date().getFullYear() - 2;
+                        y <= new Date().getFullYear() + 2;
+                        y++
+                    ) { %>
+
+                        <option
+                            value="<%= y %>"
+                            <%= filters.year == y ? "selected" : "" %>
+                        >
+                            <%= y %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+                Search
+            </button>
+
+        </form>
+
+
+        <% if (error) { %>
+
+            <div class="error-message">
+                <span>⚠</span>
+                <%= error %>
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+
+    <!-- =========================================
+         A4 REPORT
+    ========================================== -->
+
+    <% if (student && summary) { %>
+
+        <section class="a4-report">
+
+
+            <!-- HEADER -->
+
+            <header class="report-header">
+
+                <div class="school-logo">
+
+                    <img
+                        src="/images/SCC.png"
+                        alt="SCC Classes"
+                    >
+
+                </div>
+
+
+                <div class="school-heading">
+
+                    <h1>
+                        SCC CLASSES
+                    </h1>
+
+                    <h2>
+                        STUDENT ATTENDANCE REPORT
+                    </h2>
+
+                    <p>
+                        Monthly Attendance Statement
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="print-btn no-print"
+                    onclick="window.print()"
+                >
+                    🖨 Print
+                </button>
+
+            </header>
+
+
+
+            <!-- STUDENT INFORMATION -->
+
+            <section class="student-details">
+
+
+                <div class="student-photo">
+
+                    <% if (student.studentPic) { %>
+
+                        <img
+                            src="<%= student.studentPic %>"
+                            alt="<%= student.name %>"
+                        >
+
+                    <% } else { %>
+
+                        <div class="photo-placeholder">
+                            <%= student.name
+                                .charAt(0)
+                                .toUpperCase()
+                            %>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+
+                <div class="student-info">
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Student Name
+                        </span>
+
+                        <strong>
+                            <%= student.name %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Student ID
+                        </span>
+
+                        <strong>
+                            <%= student.studentID %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Father's Name
+                        </span>
+
+                        <strong>
+                            <%= student.fatherName %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Class
+                        </span>
+
+                        <strong>
+                            <%= student.classs %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Month
+                        </span>
+
+                        <strong>
+
+                            <%= new Date(
+                                Number(filters.year),
+                                Number(filters.month) - 1,
+                                1
+                            ).toLocaleDateString(
+                                "en-IN",
+                                {
+                                    month: "long",
+                                    year: "numeric"
+                                }
+                            ) %>
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SUMMARY -->
+
+            <section class="summary">
+
+
+                <div class="summary-box present-box">
+
+                    <span>Present</span>
+
+                    <strong>
+                        <%= summary.present %>
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box absent-box">
+
+                    <span>Absent</span>
+
+                    <strong>
+                        <%= summary.absent %>
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box holiday-box">
+
+                    <span>Holiday</span>
+
+                    <strong>
+                        <%= summary.holiday %>
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box working-box">
+
+                    <span>Class Days</span>
+
+                    <strong>
+                        <%= summary.workingDays %>
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box percentage-box">
+
+                    <span>Attendance</span>
+
+                    <strong>
+                        <%= summary.percentage %>%
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ATTENDANCE TABLE -->
+
+            <section class="attendance-table-section">
+
+                <table class="attendance-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Day
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% attendance.forEach((record, index) => { %>
+
+                            <tr>
+
+                                <td>
+                                    <%= index + 1 %>
+                                </td>
+
+                                <td>
+
+                                    <%= record.date.toLocaleDateString(
+                                        "en-IN",
+                                        {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        }
+                                    ) %>
+
+                                </td>
+
+                                <td>
+                                    <%= record.dayName %>
+                                </td>
+
+                                <td>
+
+                                    <% if (record.status === "Present") { %>
+
+                                        <span class="status present">
+                                            ✓ Present
+                                        </span>
+
+                                    <% } else if (record.status === "Absent") { %>
+
+                                        <span class="status absent">
+                                            ✕ Absent
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="status holiday">
+                                            — Holiday
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer class="report-footer">
+
+                <div class="generated-text">
+
+                    <p>
+                        This is a computer-generated attendance report.
+                    </p>
+
+                    <strong>
+                        SCC CLASSES
+                    </strong>
+
+                </div>
+
+
+                <div class="signature">
+                    <div class="signature-line"></div>
+                    <span>
+                        Authorized Signature
+                    </span>
+
+                </div>
+
+            </footer>
+
+
+        </section>
+
+    <% } %>
+
+</main>

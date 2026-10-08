@@ -149,6 +149,12 @@ const studentSchema = new mongoose.Schema(
                 ref: "Receipt"
             }
         ],
+        Attendance: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Attendance"
+            }
+        ],
         // ==============================
         // STUDENT STATUS
         // ==============================

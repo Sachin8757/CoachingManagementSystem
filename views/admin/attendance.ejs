@@ -1,0 +1,365 @@
+<% layout("./layout/boilerplate") -%>
+
+<link rel="stylesheet" href="/css/admin/attendance.css">
+
+<main class="attendance-page">
+
+<!-- ======================================
+     HEADER
+======================================= -->
+
+<section class="attendance-header">
+
+    <div>
+        <span class="page-label">
+            SSC CLASSES
+        </span>
+
+        <h1>
+            Student Attendance
+        </h1>
+
+        <p>
+            Mark today's attendance for students.
+        </p>
+    </div>
+
+    <div class="today-box">
+
+        <span>Today</span>
+
+        <strong>
+            <%= new Date().toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }) %>
+        </strong>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     SEARCH
+======================================= -->
+
+<section class="attendance-tools">
+
+    <div class="search-box">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="text"
+            id="studentSearch"
+            placeholder="Search by Student ID, Name or Father Name..."
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="clearSearch"
+            class="clear-search"
+            style="display: none;"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div class="student-count">
+        Showing <strong id="visibleCount"><%= students.length %></strong>
+        of <strong><%= students.length %></strong> students
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     STUDENT LIST
+======================================= -->
+
+<section class="students-section">
+
+    <div class="table-wrapper">
+
+        <table class="students-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Student</th>
+
+                    <th>Student ID</th>
+
+                    <th>Father Name</th>
+
+                    <th>Class</th>
+
+                    <th>Attendance</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="studentTableBody">
+
+                <% if (students.length === 0) { %>
+
+                    <tr>
+
+                        <td colspan="6" class="no-students">
+                            No active students found.
+                        </td>
+
+                    </tr>
+
+                <% } %>
+
+
+                <% students.forEach((student, index) => { %>
+
+                    <tr
+                        class="student-row"
+                        data-name="<%= student.name.toLowerCase() %>"
+                        data-student-id="<%= student.studentID.toLowerCase() %>"
+                        data-father-name="<%= student.fatherName.toLowerCase() %>"
+                    >
+
+                        <!-- NUMBER -->
+
+                        <td class="serial">
+                            <%= index + 1 %>
+                        </td>
+
+
+                        <!-- STUDENT -->
+
+                        <td>
+
+                            <div class="student-info">
+
+                                <div class="student-avatar">
+
+                                    <% if (student.studentPic) { %>
+
+                                        <img
+                                            src="<%= student.studentPic %>"
+                                            alt="<%= student.name %>"
+                                        >
+
+                                    <% } else { %>
+
+                                        <div class="avatar-placeholder">
+                                            <%= student.name.charAt(0).toUpperCase() %>
+                                        </div>
+
+                                    <% } %>
+
+                                </div>
+
+
+                                <div class="student-name">
+
+                                    <strong>
+                                        <%= student.name %>
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- STUDENT ID -->
+
+                        <td>
+
+                            <span class="student-id">
+                                <%= student.studentID %>
+                            </span>
+
+                        </td>
+
+
+                        <!-- FATHER NAME -->
+
+                        <td>
+
+                            <span class="father-name">
+                                <%= student.fatherName %>
+                            </span>
+
+                        </td>
+
+
+                        <!-- CLASS -->
+
+                        <td>
+
+                            <span class="class-badge">
+                                <%= student.classs %>
+                            </span>
+
+                        </td>
+
+
+                        <!-- ATTENDANCE -->
+
+                        <td>
+
+                            <form
+                                action="/attendance/<%= student.studentID %>/present"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="present-btn"
+                                >
+                                    ✓ Present
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+
+                <!-- NO SEARCH RESULT -->
+
+                <tr
+                    id="noSearchResult"
+                    class="no-students"
+                    style="display: none;"
+                >
+
+                    <td colspan="6">
+
+                        No student found matching your search.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ======================================
+     SEARCH JAVASCRIPT
+====================================== -->
+
+<script>
+
+    const searchInput = document.getElementById("studentSearch");
+
+    const clearSearch = document.getElementById("clearSearch");
+
+    const studentRows = document.querySelectorAll(".student-row");
+
+    const visibleCount = document.getElementById("visibleCount");
+
+    const noSearchResult = document.getElementById("noSearchResult");
+
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value
+            .toLowerCase()
+            .trim();
+
+
+        let count = 0;
+
+
+        studentRows.forEach(row => {
+
+            const name = row.dataset.name;
+
+            const studentID = row.dataset.studentId;
+
+            const fatherName = row.dataset.fatherName;
+
+
+            const matched =
+                name.includes(searchValue) ||
+                studentID.includes(searchValue) ||
+                fatherName.includes(searchValue);
+
+
+            if (matched) {
+
+                row.style.display = "";
+
+                count++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        visibleCount.textContent = count;
+
+
+        // Show / hide clear button
+
+        if (searchValue.length > 0) {
+
+            clearSearch.style.display = "block";
+
+        } else {
+
+            clearSearch.style.display = "none";
+
+        }
+
+
+        // Show no-result message
+
+        if (count === 0 && searchValue !== "") {
+
+            noSearchResult.style.display = "table-row";
+
+        } else {
+
+            noSearchResult.style.display = "none";
+
+        }
+
+    });
+
+
+    // Clear search
+
+    clearSearch.addEventListener("click", function () {
+
+        searchInput.value = "";
+
+        searchInput.dispatchEvent(new Event("input"));
+
+        searchInput.focus();
+
+    });
+
+</script>

@@ -3,6 +3,7 @@ const Admin = require("../Models/Admin.js");
 const Student=require("../Models/Student.js")
 const Receipt=require("../Models/Receipt.js")
 
+
 // ========================================
 // SHOW AUTH PAGE
 // ========================================

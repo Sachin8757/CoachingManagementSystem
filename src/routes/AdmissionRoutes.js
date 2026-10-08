@@ -15,59 +15,39 @@ app.post("/fee-payment", isAdmin, AdmissionControllers.postFeePayment);
 
 app.get( "/fee/student/:studentId",isAdmin,AdmissionControllers.getStudentForFee);
 
-app.get(
-    "/students",
-    isAdmin,
-    AdmissionControllers.getAllStudents
-);
-
+app.get("/students",isAdmin,AdmissionControllers.getAllStudents);
 
 // ========================================
 // STUDENT PROFILE
 // ========================================
 
-app.get(
-    "/admin/students/:id",
-    isAdmin,
-    AdmissionControllers.getStudentProfile
-);
-
+app.get("/admin/students/:id",isAdmin,AdmissionControllers.getStudentProfile);
 
 // ========================================
 // DELETE STUDENT
 // ========================================
 
-app.get(
-    "/students/:id/delete",
-    isAdmin,
-    AdmissionControllers.deleteStudent
-);
+app.get("/students/:id/delete",isAdmin,AdmissionControllers.deleteStudent);
 
 // ========================================
 // EDIT STUDENT PAGE
 // ========================================
 
-app.get(
-    "/students/:id/edit",
-    isAdmin,
-    AdmissionControllers.getEditStudent
-);
+app.get("/students/:id/edit",isAdmin,AdmissionControllers.getEditStudent);
 
 
 // ========================================
 // UPDATE STUDENT
 // ========================================
 
-app.post(
-    "/students/:id/edit",
-    isAdmin,
-    upload.single("studentPic"),
-    AdmissionControllers.updateStudent
-);
+app.post("/students/:id/edit",isAdmin,upload.single("studentPic"),AdmissionControllers.updateStudent);
 
 
+// Make Attendance Routes
+app.get("/attendance",isAdmin,AdmissionControllers.getAttendancePage);
+app.post("/attendance/:studentID/present",isAdmin,AdmissionControllers.markPresent)
 
-
+app.get("/report",isAdmin,AdmissionControllers.getStudentAttendanceReport)
 
 
 module.exports=app;
