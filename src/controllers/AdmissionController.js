@@ -60,7 +60,7 @@ exports.postadmission = async (req, res) => {
 
         const lastStudent = await Student
             .findOne({
-                studentID: /^SSC\d+$/
+                studentID: /^SCC\d+$/
             })
             .sort({
                 studentID: -1
@@ -73,7 +73,7 @@ exports.postadmission = async (req, res) => {
         if (lastStudent) {
 
             const lastNumber = parseInt(
-                lastStudent.studentID.replace("SSC", "")
+                lastStudent.studentID.replace("SCC", "")
             );
 
             if (!isNaN(lastNumber)) {
@@ -84,7 +84,7 @@ exports.postadmission = async (req, res) => {
 
         }
 
-        const studentID = `SSC${nextNumber}`;
+        const studentID = `SCC${nextNumber}`;
         // ========================================
         // CLOUDINARY IMAGE
         // ========================================

@@ -547,18 +547,25 @@
                         <% recentInquiries.forEach(inquiry => { %>
 
                             <div class="inquiry-item">
+                            <div class="inquiry-avatar">
+                                <% if (inquiry.studentPic) { %>
 
+                                    <img
+                                        src="<%= inquiry.studentPic %>"
+                                        alt="<%= inquiry.name || 'Student' %>"
+                                    >
 
-                                <div class="inquiry-avatar">
+                                <% } else { %>
 
-                                    <%= inquiry.name
-                                        ? inquiry.name
-                                            .charAt(0)
-                                            .toUpperCase()
-                                        : "S"
-                                    %>
+                                    <div class="avatar-placeholder">
+                                        <%= inquiry.name
+                                            ? inquiry.name.charAt(0).toUpperCase()
+                                            : "S"
+                                        %>
+                                    </div>
 
-                                </div>
+                                <% } %>
+                            </div>
 
 
                                 <div class="inquiry-info">
@@ -577,14 +584,15 @@
                                     </span>
 
                                 </div>
+                                <h4><%= inquiry.fatherName%></h4>
 
 
                                 <div class="inquiry-date">
 
-                                    <%= inquiry.className ||
+                                    <%= inquiry.classs ||
                                         inquiry.studentClass ||
                                         "Student"
-                                    %>
+                                    %> th
 
                                 </div>
 

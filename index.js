@@ -57,7 +57,9 @@ app.use(express.urlencoded({extended: true}));
 app.use(AdminRoutes) // access Admin routes form routes/adminRoutes.js
 app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
 
-
+app.use((req, res) => {
+    res.status(404).render("error.ejs");
+});
 
 
 
