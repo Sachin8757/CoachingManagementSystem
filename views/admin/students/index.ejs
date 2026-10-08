@@ -1,5 +1,8 @@
+
 <% layout("./layout/boilerplate") -%>
+
 <link rel="stylesheet" href="/css/admin/students/students.css">
+
 <main class="students-page">
 
     <!-- =================================
@@ -28,14 +31,12 @@
             href="/students/admission"
             class="add-student-btn"
         >
-
             <i class="fa-solid fa-plus"></i>
-
             Add Student
-
         </a>
 
     </div>
+
 
 
     <!-- =================================
@@ -47,14 +48,16 @@
         <div class="summary-card">
 
             <div class="summary-icon">
+
                 <i class="fa-solid fa-users"></i>
+
             </div>
 
             <div>
 
                 <span>Total Students</span>
 
-                <strong>
+                <strong id="totalStudentCount">
                     <%= students.length %>
                 </strong>
 
@@ -65,11 +68,16 @@
     </div>
 
 
+
     <!-- =================================
          STUDENT TABLE
     ================================== -->
 
     <div class="students-card">
+
+        <!-- =================================
+             TABLE HEADER
+        ================================== -->
 
         <div class="table-header">
 
@@ -84,20 +92,128 @@
             </div>
 
 
+
+            <!-- =================================
+                 SEARCH SECTION
+            ================================== -->
+
             <div class="search-wrapper">
 
-                <i class="fa-solid fa-search"></i>
+                <!-- Student Search -->
 
-                <input
-                    type="text"
-                    id="studentSearch"
-                    placeholder="Search student..."
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student..."
+                    >
+
+                </div>
+
+
+
+                <!-- Class Dropdown -->
+
+                <div class="class-filter">
+
+                    <select id="classFilter">
+
+                        <option value="">
+                            All Classes
+                        </option>
+
+                        <option value="nursery">
+                            Nursery
+                        </option>
+
+                        <option value="lkg">
+                            LKG
+                        </option>
+
+                        <option value="ukg">
+                            UKG
+                        </option>
+
+                        <option value="1">
+                            Class 1
+                        </option>
+
+                        <option value="2">
+                            Class 2
+                        </option>
+
+                        <option value="3">
+                            Class 3
+                        </option>
+
+                        <option value="4">
+                            Class 4
+                        </option>
+
+                        <option value="5">
+                            Class 5
+                        </option>
+
+                        <option value="6">
+                            Class 6
+                        </option>
+
+                        <option value="7">
+                            Class 7
+                        </option>
+
+                        <option value="8">
+                            Class 8
+                        </option>
+
+                        <option value="9">
+                            Class 9
+                        </option>
+
+                        <option value="10">
+                            Class 10
+                        </option>
+
+                        <option value="11">
+                            Class 11
+                        </option>
+
+                        <option value="12">
+                            Class 12
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Search Button -->
+
+                <button
+                    type="button"
+                    id="classSearchBtn"
+                    class="class-search-btn"
                 >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
 
             </div>
 
         </div>
 
+
+
+        <!-- =================================
+             STUDENT TABLE
+        ================================== -->
 
         <div class="student-table-wrapper">
 
@@ -111,28 +227,39 @@
 
                         <th>Student ID</th>
 
+                        <th>Class</th>
+
                         <th>Phone</th>
 
                         <th>Father</th>
 
                         <th>Admission Date</th>
 
-                        <th>Action</th>
-                        <th>Action</th>
-                        <th>Action</th>
+                        <th>View</th>
+
+                        <th>Edit</th>
+
+                        <th>Delete</th>
 
                     </tr>
 
                 </thead>
 
 
+
                 <tbody id="studentTableBody">
 
                     <% students.forEach(student => { %>
 
-                        <tr class="student-row">
+                        <tr
+                            class="student-row"
+                            data-class="<%= String(student.classs || '').toLowerCase().trim() %>"
+                        >
 
-                            <!-- STUDENT -->
+
+                            <!-- =================================
+                                 STUDENT
+                            ================================== -->
 
                             <td>
 
@@ -159,6 +286,7 @@
                                     </div>
 
 
+
                                     <div>
 
                                         <strong>
@@ -176,7 +304,10 @@
                             </td>
 
 
-                            <!-- ID -->
+
+                            <!-- =================================
+                                 STUDENT ID
+                            ================================== -->
 
                             <td>
 
@@ -189,7 +320,26 @@
                             </td>
 
 
-                            <!-- PHONE -->
+
+                            <!-- =================================
+                                 CLASS
+                            ================================== -->
+
+                            <td>
+
+                                <span class="student-class">
+
+                                    <%= student.classs || "—" %>
+
+                                </span>
+
+                            </td>
+
+
+
+                            <!-- =================================
+                                 PHONE
+                            ================================== -->
 
                             <td>
 
@@ -198,7 +348,10 @@
                             </td>
 
 
-                            <!-- FATHER -->
+
+                            <!-- =================================
+                                 FATHER
+                            ================================== -->
 
                             <td>
 
@@ -207,7 +360,10 @@
                             </td>
 
 
-                            <!-- DATE -->
+
+                            <!-- =================================
+                                 ADMISSION DATE
+                            ================================== -->
 
                             <td>
 
@@ -226,7 +382,10 @@
                             </td>
 
 
-                            <!-- ACTION -->
+
+                            <!-- =================================
+                                 VIEW
+                            ================================== -->
 
                             <td>
 
@@ -242,6 +401,13 @@
                                 </a>
 
                             </td>
+
+
+
+                            <!-- =================================
+                                 EDIT
+                            ================================== -->
+
                             <td>
 
                                 <a
@@ -256,6 +422,13 @@
                                 </a>
 
                             </td>
+
+
+
+                            <!-- =================================
+                                 DELETE
+                            ================================== -->
+
                             <td>
 
                                 <a
@@ -276,12 +449,17 @@
                     <% }) %>
 
 
+
+                    <!-- =================================
+                         NO STUDENT
+                    ================================== -->
+
                     <% if (students.length === 0) { %>
 
                         <tr>
 
                             <td
-                                colspan="6"
+                                colspan="9"
                                 class="empty-state"
                             >
 
@@ -312,34 +490,191 @@
 </main>
 
 
+
 <script>
+
+
+// ==========================================
+// ELEMENTS
+// ==========================================
 
 const searchInput =
     document.getElementById("studentSearch");
 
+const classFilter =
+    document.getElementById("classFilter");
+
+const searchButton =
+    document.getElementById("classSearchBtn");
+
 const rows =
     document.querySelectorAll(".student-row");
 
+const totalStudentCount =
+    document.getElementById("totalStudentCount");
+
+
+
+// ==========================================
+// FILTER STUDENTS
+// ==========================================
+
+function filterStudents() {
+
+    const searchValue =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+    const selectedClass =
+        classFilter.value
+            .toLowerCase()
+            .trim();
+
+
+    let visibleCount = 0;
+
+
+
+    rows.forEach(row => {
+
+        // Complete row text
+        const rowText =
+            row.textContent
+                .toLowerCase()
+                .trim();
+
+
+        // Student class
+        const studentClass =
+            row.dataset.class
+                .toLowerCase()
+                .trim();
+
+
+
+        // ==================================
+        // SEARCH MATCH
+        // ==================================
+
+        const matchesSearch =
+            rowText.includes(searchValue);
+
+
+
+        // ==================================
+        // CLASS MATCH
+        // ==================================
+
+        let matchesClass = true;
+
+
+        // If a class is selected
+        if (selectedClass !== "") {
+
+            matchesClass =
+                studentClass === selectedClass;
+
+        }
+
+
+
+        // ==================================
+        // SHOW / HIDE
+        // ==================================
+
+        if (
+            matchesSearch &&
+            matchesClass
+        ) {
+
+            row.style.display = "";
+
+            visibleCount++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+
+
+    // ==================================
+    // UPDATE TOTAL COUNT
+    // ==================================
+
+    totalStudentCount.innerText =
+        visibleCount;
+
+}
+
+
+
+// ==========================================
+// SEARCH BUTTON
+// ==========================================
+
+searchButton.addEventListener(
+    "click",
+    function () {
+
+        filterStudents();
+
+    }
+);
+
+
+
+// ==========================================
+// TEXT SEARCH
+// ==========================================
 
 searchInput.addEventListener(
     "input",
     function () {
 
-        const value =
-            this.value.toLowerCase();
+        filterStudents();
+
+    }
+);
 
 
-        rows.forEach(row => {
 
-            const text =
-                row.textContent.toLowerCase();
+// ==========================================
+// ENTER KEY
+// ==========================================
 
-            row.style.display =
-                text.includes(value)
-                    ? ""
-                    : "none";
+searchInput.addEventListener(
+    "keydown",
+    function (event) {
 
-        });
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            filterStudents();
+
+        }
+
+    }
+);
+
+
+
+// ==========================================
+// CLASS CHANGE
+// ==========================================
+
+classFilter.addEventListener(
+    "change",
+    function () {
+
+        // Do not automatically filter.
+        // User can select class and click Search.
 
     }
 );

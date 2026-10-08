@@ -252,7 +252,155 @@ exports.getFeePayment=(req,res)=>{
 // ========================
 // POST FEE PAYMENT
 // =========================
-exports.postFeePayment=async(req, res)=> {
+// exports.postFeePayment=async(req, res)=> {
+//     try {
+//         const {
+//             studentId,
+//             month,
+//             amount,
+//             paymentMethod,
+//             paymentDate,
+//             note
+//         } = req.body;
+
+
+//         // =========================
+//         // 1. VALIDATION
+//         // =========================
+
+//         if (!studentId || !month || !amount) {
+//             return res.status(400).send(
+//                 "Student ID, month and amount are required"
+//             );
+//         }
+//         const feeAmount = Number(amount);
+
+//         if (isNaN(feeAmount) || feeAmount <= 0) {
+//             return res.status(400).send(
+//                 "Please enter a valid amount"
+//             );
+//         }
+
+
+//         // =========================
+//         // 2. FIND STUDENT
+//         // =========================
+
+//         const student = await Student.findOne({
+//             studentID: studentId.trim()
+//         });
+
+//         if (!student) {
+//             return res.status(404).send(
+//                 "Student not found"
+//             );
+//         }
+//         // =========================
+//         // 3. CHECK MONTH
+//         // =========================
+
+//         const validMonths = [
+//             "january",
+//             "february",
+//             "march",
+//             "april",
+//             "may",
+//             "june",
+//             "july",
+//             "august",
+//             "september",
+//             "october",
+//             "november",
+//             "december"
+//         ];
+
+//         if (!validMonths.includes(month.toLowerCase())) {
+//             return res.status(400).send(
+//                 "Invalid month"
+//             );
+//         }
+//         const selectedMonth = month.toLowerCase();
+//         // =========================
+//         // 4. UPDATE MONTHLY FEE
+//         // =========================
+
+//         student.monthlyFee[selectedMonth] = feeAmount;
+//         await student.save();
+
+//         // =========================
+//         // 5. CREATE RECEIPT NUMBER
+//         // =========================
+
+//         const receiptNo =
+//             `FEE-${new Date().getFullYear()}-${Date.now()}`;
+
+
+//         // =========================
+//         // 6. CREATE FEE RECEIPT
+//         // =========================
+
+//         const receipt = await Receipt.create({
+
+//             receiptNo: receiptNo,
+
+//             // Connect receipt with student
+//             student: student._id,
+
+//             studentID: student.studentID,
+
+//             type: "fee",
+
+//             amount: feeAmount,
+
+//             month: selectedMonth,
+
+//             paymentDate: paymentDate
+//                 ? new Date(paymentDate)
+//                 : new Date(),
+
+//             paymentMethod: paymentMethod || "",
+
+//             note: note || ""
+
+//         });
+
+
+//         // =========================
+//         // 7. ADD RECEIPT TO STUDENT
+//         // =========================
+
+//         student.receipts.push(receipt._id);
+
+//         await student.save();
+
+
+//         // =========================
+        
+//         // 8. SHOW RECEIPT
+//         // =========================
+
+//         res.render("admission/FeeRecept.ejs", {
+
+//             student: student,
+
+//             receipt: receipt
+
+//         });
+
+
+//     } catch (error) {
+
+//         console.log("Fee Payment Error:", error);
+
+//         res.status(500).send(
+//             "Fee payment failed"
+//         );
+
+//     }
+
+// }
+
+exports.postFeePayment = async (req, res) => {
     try {
         const {
             studentId,
@@ -263,142 +411,72 @@ exports.postFeePayment=async(req, res)=> {
             note
         } = req.body;
 
-
-        // =========================
-        // 1. VALIDATION
-        // =========================
-
         if (!studentId || !month || !amount) {
-            return res.status(400).send(
-                "Student ID, month and amount are required"
-            );
+            return res.status(400).send("Student ID, month and amount are required");
         }
+
         const feeAmount = Number(amount);
 
         if (isNaN(feeAmount) || feeAmount <= 0) {
-            return res.status(400).send(
-                "Please enter a valid amount"
-            );
+            return res.status(400).send("Please enter a valid amount");
         }
-
-
-        // =========================
-        // 2. FIND STUDENT
-        // =========================
 
         const student = await Student.findOne({
             studentID: studentId.trim()
         });
 
         if (!student) {
-            return res.status(404).send(
-                "Student not found"
-            );
+            return res.status(404).send("Student not found");
         }
-        // =========================
-        // 3. CHECK MONTH
-        // =========================
 
         const validMonths = [
-            "january",
-            "february",
-            "march",
-            "april",
-            "may",
-            "june",
-            "july",
-            "august",
-            "september",
-            "october",
-            "november",
-            "december"
+            "january", "february", "march", "april",
+            "may", "june", "july", "august",
+            "september", "october", "november", "december"
         ];
 
-        if (!validMonths.includes(month.toLowerCase())) {
-            return res.status(400).send(
-                "Invalid month"
-            );
-        }
         const selectedMonth = month.toLowerCase();
-        // =========================
-        // 4. UPDATE MONTHLY FEE
-        // =========================
+
+        if (!validMonths.includes(selectedMonth)) {
+            return res.status(400).send("Invalid month");
+        }
+
+        // Fee year = jis year ki fee pay ki ja rahi hai
+        const feeYear = Number(req.body.feeYear) || new Date().getFullYear();
 
         student.monthlyFee[selectedMonth] = feeAmount;
         await student.save();
 
-        // =========================
-        // 5. CREATE RECEIPT NUMBER
-        // =========================
-
-        const receiptNo =
-            `FEE-${new Date().getFullYear()}-${Date.now()}`;
-
-
-        // =========================
-        // 6. CREATE FEE RECEIPT
-        // =========================
+        const receiptNo = `FEE-${feeYear}-${Date.now()}`;
 
         const receipt = await Receipt.create({
-
-            receiptNo: receiptNo,
-
-            // Connect receipt with student
+            receiptNo,
             student: student._id,
-
             studentID: student.studentID,
-
             type: "fee",
-
             amount: feeAmount,
-
             month: selectedMonth,
-
+            feeYear: feeYear,
             paymentDate: paymentDate
                 ? new Date(paymentDate)
                 : new Date(),
-
             paymentMethod: paymentMethod || "",
-
             note: note || ""
-
         });
-
-
-        // =========================
-        // 7. ADD RECEIPT TO STUDENT
-        // =========================
 
         student.receipts.push(receipt._id);
-
         await student.save();
 
-
-        // =========================
-        
-        // 8. SHOW RECEIPT
-        // =========================
-
         res.render("admission/FeeRecept.ejs", {
-
-            student: student,
-
-            receipt: receipt
-
+            student,
+            receipt
         });
 
-
     } catch (error) {
-
         console.log("Fee Payment Error:", error);
-
-        res.status(500).send(
-            "Fee payment failed"
-        );
-
+        res.status(500).send("Fee payment failed");
     }
-
-}
+};
 
 
 exports. getStudentForFee= async(req, res)=> {
@@ -1043,3 +1121,76 @@ exports.getStudentAttendanceReport = async (req, res) => {
 };
 
 
+// this routes help to check due and done payment
+// =====================================================
+// CHECK PAYMENT DONE / DUE
+// =====================================================
+// =====================================================
+// CHECK PAYMENT DONE / DUE
+// =====================================================
+
+exports.DueDonePayment = async (req, res) => {
+    try {
+        const currentDate = new Date();
+
+        const selectedMonth =
+            req.query.month ||
+            currentDate.toLocaleString("en-US", {
+                month: "long"
+            }).toLowerCase();
+
+        const selectedYear =
+            Number(req.query.year) || currentDate.getFullYear();
+
+        const students = await Student.find({
+            status: { $ne: "inactive" }
+        }).sort({ studentID: 1 });
+
+        // Receipt ko paymentDate se nahi,
+        // month + feeYear se find kar rahe hain
+        const receipts = await Receipt.find({
+            type: "fee",
+            month: selectedMonth,
+            feeYear: selectedYear
+        });
+
+        const paidMap = new Map();
+
+        receipts.forEach(receipt => {
+            const id = String(receipt.studentID);
+
+            paidMap.set(id, {
+                amount: receipt.amount || 0,
+                paymentDate: receipt.paymentDate
+            });
+        });
+
+        const paidStudents = [];
+        const dueStudents = [];
+
+        students.forEach(student => {
+            const payment = paidMap.get(String(student.studentID));
+
+            if (payment) {
+                paidStudents.push({
+                    ...student.toObject(),
+                    paidAmount: payment.amount,
+                    paymentDate: payment.paymentDate
+                });
+            } else {
+                dueStudents.push(student);
+            }
+        });
+
+        res.render("admin/feeStatus", {
+            paidStudents,
+            dueStudents,
+            selectedMonth,
+            selectedYear
+        });
+
+    } catch (error) {
+        console.log("Due Done Payment Error:", error);
+        res.status(500).send("Unable to load payment status");
+    }
+};

@@ -38,6 +38,10 @@ const receiptSchema = new mongoose.Schema(
             type: String,
             default: null
         },
+        feeYear: {
+            type: Number,
+            default:null
+        },
 
         paymentDate: {
             type: Date,

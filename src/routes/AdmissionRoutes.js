@@ -47,7 +47,9 @@ app.post("/students/:id/edit",isAdmin,upload.single("studentPic"),AdmissionContr
 app.get("/attendance",isAdmin,AdmissionControllers.getAttendancePage);
 app.post("/attendance/:studentID/present",isAdmin,AdmissionControllers.markPresent)
 
-app.get("/report",isAdmin,AdmissionControllers.getStudentAttendanceReport)
+app.get("/report",isAdmin,AdmissionControllers.getStudentAttendanceReport);
+
+app.get("/due-done-payment",isAdmin,AdmissionControllers.DueDonePayment); // this route help to find Due and Done Pyment moth wise
 
 
 module.exports=app;

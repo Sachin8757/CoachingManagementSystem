@@ -1,4 +1,6 @@
+
 <% layout("./layout/boilerplate") %>
+
 <link rel="stylesheet" href="/css/admission/admission.css">
 
 <div class="admission-page">
@@ -10,6 +12,7 @@
     <div class="admission-header">
 
         <div>
+
             <span class="page-badge">
                 Student Management
             </span>
@@ -23,6 +26,7 @@
                 Enter the student's personal, parent
                 and fee details below.
             </p>
+
         </div>
 
         <a
@@ -33,6 +37,7 @@
         </a>
 
     </div>
+
 
 
     <!-- ==============================
@@ -60,6 +65,7 @@
                 </div>
 
                 <div>
+
                     <h2>
                         Personal Information
                     </h2>
@@ -67,20 +73,26 @@
                     <p>
                         Basic information about the student.
                     </p>
+
                 </div>
 
             </div>
 
 
+
             <div class="form-grid">
+
 
                 <!-- Student Name -->
 
                 <div class="form-group">
 
                     <label for="name">
+
                         Student Name
+
                         <span>*</span>
+
                     </label>
 
                     <input
@@ -94,13 +106,17 @@
                 </div>
 
 
+
                 <!-- Father Name -->
 
                 <div class="form-group">
 
                     <label for="fatherName">
+
                         Father Name
+
                         <span>*</span>
+
                     </label>
 
                     <input
@@ -114,13 +130,17 @@
                 </div>
 
 
+
                 <!-- Mother Name -->
 
                 <div class="form-group">
 
                     <label for="motherName">
+
                         Mother Name
+
                         <span>*</span>
+
                     </label>
 
                     <input
@@ -134,13 +154,17 @@
                 </div>
 
 
+
                 <!-- Student Phone -->
 
                 <div class="form-group">
 
                     <label for="phone">
+
                         Student Phone
+
                         <span>*</span>
+
                     </label>
 
                     <input
@@ -155,13 +179,17 @@
                 </div>
 
 
+
                 <!-- Father Phone -->
 
                 <div class="form-group">
 
                     <label for="fatherPhone">
+
                         Father Phone
+
                         <span>*</span>
+
                     </label>
 
                     <input
@@ -174,59 +202,120 @@
                     >
 
                 </div>
+
+
+
+                <!-- Monthly Fee -->
+
                 <div class="form-group">
 
                     <label for="MonthlyFee">
+
                         Monthly Fee
+
                         <span>*</span>
+
                     </label>
 
                     <input
-                        type="tel"
-                        id="fatherPhone"
+                        type="number"
+                        id="MonthlyFee"
                         name="monthFee"
                         placeholder="Enter Monthly Fee"
-                        maxlength="10"
+                        min="0"
                         required
                     >
 
                 </div>
+
+
+
                 <!-- Student Class -->
 
-            <div class="form-group">
+                <div class="form-group">
 
-                <label for="class">
-                    Class
-                    <span>*</span>
-                </label>
+                    <label for="class">
 
-                <select
-                    id="class"
-                    name="classs"
-                    required
-                >
-                    <option value="">Choose Class</option>
+                        Class
 
-                    <option value="Nursery">Nursery</option>
-                    <option value="LKG">LKG</option>
-                    <option value="UKG">UKG</option>
+                        <span>*</span>
 
-                    <option value="1">Class 1</option>
-                    <option value="2">Class 2</option>
-                    <option value="3">Class 3</option>
-                    <option value="4">Class 4</option>
-                    <option value="5">Class 5</option>
-                    <option value="6">Class 6</option>
-                    <option value="7">Class 7</option>
-                    <option value="8">Class 8</option>
-                    <option value="9">Class 9</option>
-                    <option value="10">Class 10</option>
-                    <option value="11">Class 11</option>
-                    <option value="12">Class 12</option>
+                    </label>
 
-                </select>
+                    <select
+                        id="class"
+                        name="classs"
+                        required
+                    >
 
-            </div>
+                        <option value="">
+                            Choose Class
+                        </option>
+
+                        <option value="Nursery">
+                            Nursery
+                        </option>
+
+                        <option value="LKG">
+                            LKG
+                        </option>
+
+                        <option value="UKG">
+                            UKG
+                        </option>
+
+                        <option value="1">
+                            Class 1
+                        </option>
+
+                        <option value="2">
+                            Class 2
+                        </option>
+
+                        <option value="3">
+                            Class 3
+                        </option>
+
+                        <option value="4">
+                            Class 4
+                        </option>
+
+                        <option value="5">
+                            Class 5
+                        </option>
+
+                        <option value="6">
+                            Class 6
+                        </option>
+
+                        <option value="7">
+                            Class 7
+                        </option>
+
+                        <option value="8">
+                            Class 8
+                        </option>
+
+                        <option value="9">
+                            Class 9
+                        </option>
+
+                        <option value="10">
+                            Class 10
+                        </option>
+
+                        <option value="11">
+                            Class 11
+                        </option>
+
+                        <option value="12">
+                            Class 12
+                        </option>
+
+                    </select>
+
+                </div>
+
 
 
                 <!-- Address -->
@@ -234,8 +323,11 @@
                 <div class="form-group full-width">
 
                     <label for="address">
+
                         Address
+
                         <span>*</span>
+
                     </label>
 
                     <textarea
@@ -252,6 +344,7 @@
             </div>
 
         </section>
+
 
 
 
@@ -282,7 +375,11 @@
             </div>
 
 
+
             <div class="photo-upload">
+
+
+                <!-- Photo Preview -->
 
                 <div class="photo-preview">
 
@@ -299,22 +396,38 @@
                 </div>
 
 
+
+                <!-- Photo Content -->
+
                 <div class="photo-content">
 
                     <label
                         for="studentPic"
                         class="upload-btn"
                     >
-                        Choose Photo
+                        📷 Choose Photo
                     </label>
 
                     <input
                         type="file"
                         id="studentPic"
                         name="studentPic"
-                        accept="image/*"
+                        accept="image/jpeg,image/jpg,image/png"
                         hidden
                     >
+
+
+
+                    <!-- Selected File Name -->
+
+                    <div
+                        id="fileName"
+                        class="file-name"
+                    >
+                        No photo selected
+                    </div>
+
+
 
                     <p>
                         JPG, JPEG or PNG
@@ -329,6 +442,7 @@
             </div>
 
         </section>
+
 
 
 
@@ -359,6 +473,7 @@
             </div>
 
 
+
             <div class="form-grid">
 
 
@@ -367,13 +482,18 @@
                 <div class="form-group">
 
                     <label for="admissionFee">
+
                         Admission Fee
+
                         <span>*</span>
+
                     </label>
 
                     <div class="input-prefix">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -389,12 +509,15 @@
                 </div>
 
 
+
                 <!-- Admission Date -->
 
                 <div class="form-group">
 
                     <label for="admissionDate">
+
                         Admission Date
+
                     </label>
 
                     <input
@@ -409,6 +532,7 @@
             </div>
 
         </section>
+
 
 
 
@@ -439,6 +563,7 @@
             </div>
 
 
+
             <div class="fee-info">
 
                 <div class="fee-info-icon">
@@ -446,11 +571,15 @@
                 </div>
 
                 <p>
-                    Enter <strong>0</strong> if no fee is
-                    applicable for a particular month.
+
+                    Enter
+                    <strong>0</strong>
+                    if no fee is applicable for a particular month.
+
                 </p>
 
             </div>
+
 
 
             <div class="fee-grid">
@@ -466,7 +595,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -481,6 +612,7 @@
                 </div>
 
 
+
                 <!-- February -->
 
                 <div class="fee-group">
@@ -491,7 +623,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -506,6 +640,7 @@
                 </div>
 
 
+
                 <!-- March -->
 
                 <div class="fee-group">
@@ -516,7 +651,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -531,6 +668,7 @@
                 </div>
 
 
+
                 <!-- April -->
 
                 <div class="fee-group">
@@ -541,7 +679,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -556,6 +696,7 @@
                 </div>
 
 
+
                 <!-- May -->
 
                 <div class="fee-group">
@@ -566,7 +707,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -581,6 +724,7 @@
                 </div>
 
 
+
                 <!-- June -->
 
                 <div class="fee-group">
@@ -591,7 +735,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -606,6 +752,7 @@
                 </div>
 
 
+
                 <!-- July -->
 
                 <div class="fee-group">
@@ -616,7 +763,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -631,6 +780,7 @@
                 </div>
 
 
+
                 <!-- August -->
 
                 <div class="fee-group">
@@ -641,7 +791,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -656,6 +808,7 @@
                 </div>
 
 
+
                 <!-- September -->
 
                 <div class="fee-group">
@@ -666,7 +819,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -681,6 +836,7 @@
                 </div>
 
 
+
                 <!-- October -->
 
                 <div class="fee-group">
@@ -691,7 +847,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -706,6 +864,7 @@
                 </div>
 
 
+
                 <!-- November -->
 
                 <div class="fee-group">
@@ -716,7 +875,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -731,6 +892,7 @@
                 </div>
 
 
+
                 <!-- December -->
 
                 <div class="fee-group">
@@ -741,7 +903,9 @@
 
                     <div class="fee-input">
 
-                        <span>₹</span>
+                        <span>
+                            ₹
+                        </span>
 
                         <input
                             type="number"
@@ -759,6 +923,7 @@
             </div>
 
         </section>
+
 
 
 
@@ -780,8 +945,13 @@
                 type="submit"
                 class="submit-btn"
             >
-                <span>✓</span>
+
+                <span>
+                    ✓
+                </span>
+
                 Add Student
+
             </button>
 
         </div>
@@ -790,3 +960,92 @@
     </form>
 
 </div>
+
+
+
+<!-- ==============================
+     PHOTO PREVIEW JAVASCRIPT
+=============================== -->
+
+<script>
+
+    const studentPic =
+        document.getElementById("studentPic");
+
+    const photoPreview =
+        document.getElementById("photoPreview");
+
+    const photoPlaceholder =
+        document.getElementById("photoPlaceholder");
+
+    const fileName =
+        document.getElementById("fileName");
+
+
+    studentPic.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+
+        // No photo selected
+
+        if (!file) {
+
+            photoPreview.style.display = "none";
+
+            photoPlaceholder.style.display = "flex";
+
+            fileName.innerText =
+                "No photo selected";
+
+            return;
+
+        }
+
+
+        // Check image
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select an image file.");
+
+            this.value = "";
+
+            return;
+
+        }
+
+
+        // Show file name
+
+        fileName.innerText =
+            file.name;
+
+
+        // Create image preview
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload = function (event) {
+
+            photoPreview.src =
+                event.target.result;
+
+            photoPreview.style.display =
+                "block";
+
+            photoPlaceholder.style.display =
+                "none";
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+</script>
+

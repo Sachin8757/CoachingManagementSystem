@@ -1,0 +1,536 @@
+<% layout("./layout/boilerplate") -%>
+
+<link rel="stylesheet" href="/css/admin/feeStatus.css">
+
+<div class="fee-status-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="page-header">
+        <div>
+            <h1>💰 Fee Status</h1>
+            <p>
+                Check payment status for
+                <strong>
+                    <%= selectedMonth.charAt(0).toUpperCase() + selectedMonth.slice(1) %>
+                    <%= selectedYear %>
+                </strong>
+            </p>
+        </div>
+    </div>
+
+
+    <!-- ================= FILTER ================= -->
+
+    <div class="filter-card">
+
+        <form action="/due-done-payment" method="GET">
+
+            <div class="filter-group">
+
+                <div class="field">
+                    <label for="month">Month</label>
+
+                    <select name="month" id="month" required>
+
+                        <% const months = [
+                            "january",
+                            "february",
+                            "march",
+                            "april",
+                            "may",
+                            "june",
+                            "july",
+                            "august",
+                            "september",
+                            "october",
+                            "november",
+                            "december"
+                        ]; %>
+
+                        <% months.forEach(m => { %>
+
+                            <option
+                                value="<%= m %>"
+                                <%= selectedMonth === m ? "selected" : "" %>
+                            >
+                                <%= m.charAt(0).toUpperCase() + m.slice(1) %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+                </div>
+
+
+                <div class="field">
+
+                    <label for="year">Year</label>
+
+                    <select name="year" id="year" required>
+
+                        <% for(let year = 2024; year <= 2030; year++) { %>
+
+                            <option
+                                value="<%= year %>"
+                                <%= Number(selectedYear) === year ? "selected" : "" %>
+                            >
+                                <%= year %>
+                            </option>
+
+                        <% } %>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="check-btn">
+                    Check Status
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    <div class="summary">
+
+        <div class="summary-card paid-summary">
+
+            <div class="summary-icon">
+                ✅
+            </div>
+
+            <div>
+                <span>Payment Done</span>
+                <strong><%= paidStudents.length %></strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card due-summary">
+
+            <div class="summary-icon">
+                💰
+            </div>
+
+            <div>
+                <span>Payment Due</span>
+                <strong><%= dueStudents.length %></strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAYMENT DONE
+    ====================================================== -->
+
+    <section class="payment-section paid-section">
+
+        <div class="section-header">
+
+            <div>
+                <h2>✅ Payment Done</h2>
+
+                <p>
+                    <%= selectedMonth.charAt(0).toUpperCase() + selectedMonth.slice(1) %>
+                    <%= selectedYear %>
+                </p>
+            </div>
+
+            <span class="count-badge">
+                <%= paidStudents.length %>
+            </span>
+
+        </div>
+
+
+        <% if (paidStudents.length === 0) { %>
+
+            <div class="empty-state">
+
+                <div>📭</div>
+
+                <h3>No payment found</h3>
+
+                <p>
+                    No student has paid for this month.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table class="fee-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Photo</th>
+
+                            <th>Student</th>
+
+                            <th>Father Name</th>
+
+                            <th>Mobile</th>
+
+                            <th>Monthly Fee</th>
+
+                            <th>Jama</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% paidStudents.forEach(student => { %>
+
+                            <tr>
+
+                                <!-- PHOTO -->
+
+                                <td>
+
+                                    <div class="student-photo">
+
+                                        <% if (student.studentPic) { %>
+
+                                            <img
+                                                src="<%= student.studentPic %>"
+                                                alt="<%= student.name %>"
+                                            >
+
+                                        <% } else if (student.pic) { %>
+
+                                            <img
+                                                src="<%= student.pic %>"
+                                                alt="<%= student.name %>"
+                                            >
+
+                                        <% } else { %>
+
+                                            <div class="photo-placeholder">
+                                                <%= student.name
+                                                    .charAt(0)
+                                                    .toUpperCase() %>
+                                            </div>
+
+                                        <% } %>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- STUDENT -->
+
+                                <td>
+
+                                    <div class="student-name">
+
+                                        <strong>
+                                            <%= student.name %>
+                                        </strong>
+
+                                        <span>
+                                            <%= student.studentID %>
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- FATHER -->
+
+                                <td>
+
+                                    <%= student.fatherName || "N/A" %>
+
+                                </td>
+
+
+                                <!-- MOBILE -->
+
+                                <td>
+
+                                    <%= student.phone || "N/A" %>
+
+                                </td>
+
+
+                                <!-- MONTHLY FEE -->
+
+                                <td>
+
+                                    <strong class="fee-amount">
+
+                                        ₹<%= student.monthlyFee?.[selectedMonth] || 0 %>
+
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- PAID -->
+
+                                <td>
+
+                                    <strong class="paid-amount">
+
+                                        ₹<%= student.paidAmount || 0 %>
+
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+                                    <span class="status paid">
+                                        PAID
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        <% } %>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PAYMENT DUE
+    ====================================================== -->
+
+    <section class="payment-section due-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>💰 Payment Due</h2>
+
+                <p>
+                    <%= selectedMonth.charAt(0).toUpperCase() + selectedMonth.slice(1) %>
+                    <%= selectedYear %>
+                </p>
+
+            </div>
+
+            <span class="count-badge">
+                <%= dueStudents.length %>
+            </span>
+
+        </div>
+
+
+        <% if (dueStudents.length === 0) { %>
+
+            <div class="empty-state">
+
+                <div>🎉</div>
+
+                <h3>All payments are done!</h3>
+
+                <p>
+                    No pending payment for this month.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="table-wrapper">
+
+                <table class="fee-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Photo</th>
+
+                            <th>Student</th>
+
+                            <th>Father Name</th>
+
+                            <th>Mobile</th>
+
+                            <th>Monthly Fee</th>
+
+                            <th>Jama</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% dueStudents.forEach(student => { %>
+
+                            <tr>
+
+                                <!-- PHOTO -->
+
+                                <td>
+
+                                    <div class="student-photo">
+
+                                        <% if (student.studentPic) { %>
+
+                                            <img
+                                                src="<%= student.studentPic %>"
+                                                alt="<%= student.name %>"
+                                            >
+
+                                        <% } else if (student.pic) { %>
+
+                                            <img
+                                                src="<%= student.pic %>"
+                                                alt="<%= student.name %>"
+                                            >
+
+                                        <% } else { %>
+
+                                            <div class="photo-placeholder">
+                                                <%= student.name
+                                                    .charAt(0)
+                                                    .toUpperCase() %>
+                                            </div>
+
+                                        <% } %>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- STUDENT -->
+
+                                <td>
+
+                                    <div class="student-name">
+
+                                        <strong>
+                                            <%= student.name %>
+                                        </strong>
+
+                                        <span>
+                                            <%= student.studentID %>
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- FATHER -->
+
+                                <td>
+
+                                    <%= student.fatherName || "N/A" %>
+
+                                </td>
+
+
+                                <!-- MOBILE -->
+
+                                <td>
+
+                                    <%= student.phone || "N/A" %>
+
+                                </td>
+
+
+                                <!-- MONTHLY FEE -->
+
+                                <td>
+
+                                    <strong class="fee-amount">
+
+                                        ₹<%= student.monthlyFee?.[selectedMonth] || 0 %>
+
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- JAMA -->
+
+                                <td>
+
+                                    <strong class="due-amount">
+
+                                        ₹0
+
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+                                    <span class="status due">
+                                        DUE
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        <% } %>
+
+    </section>
+
+
+</div>

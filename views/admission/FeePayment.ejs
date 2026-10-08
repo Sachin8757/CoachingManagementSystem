@@ -1,15 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+<% layout("./layout/boilerplate") -%>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Fee Payment | CoachPro</title>
-
-    <link rel="stylesheet" href="/css/admission/FeePayment.css">
-</head>
-
+<link rel="stylesheet" href="/css/admission/FeePayment.css">
 <body>
 
     <div class="fee-page">
@@ -19,12 +10,16 @@
         <header class="topbar">
 
             <div class="brand">
-                <div class="brand-logo">C</div>
+
+                <div class="brand-logo">
+                    C
+                </div>
 
                 <div>
                     <h2>CoachPro</h2>
                     <span>Coaching Management System</span>
                 </div>
+
             </div>
 
             <a href="/dashboard" class="back-link">
@@ -43,14 +38,20 @@
             <div class="page-heading">
 
                 <div>
-                    <span class="eyebrow">FEE MANAGEMENT</span>
 
-                    <h1>Record Fee Payment</h1>
+                    <span class="eyebrow">
+                        FEE MANAGEMENT
+                    </span>
+
+                    <h1>
+                        Record Fee Payment
+                    </h1>
 
                     <p>
                         Search a student by Student ID and record
                         their monthly fee payment.
                     </p>
+
                 </div>
 
                 <div class="receipt-icon">
@@ -67,11 +68,15 @@
                 <div class="card-header">
 
                     <div>
-                        <h2>Payment Details</h2>
+
+                        <h2>
+                            Payment Details
+                        </h2>
 
                         <p>
                             Search student and enter payment details
                         </p>
+
                     </div>
 
                     <span class="status-badge">
@@ -90,7 +95,9 @@
 
                     <div class="form-section">
 
-                        <h3>Student Information</h3>
+                        <h3>
+                            Student Information
+                        </h3>
 
 
                         <div class="form-group">
@@ -180,7 +187,9 @@
 
                                     <div>
 
-                                        <span>Student ID</span>
+                                        <span>
+                                            Student ID
+                                        </span>
 
                                         <strong id="displayStudentId">
                                             -
@@ -191,7 +200,9 @@
 
                                     <div>
 
-                                        <span>Class</span>
+                                        <span>
+                                            Class
+                                        </span>
 
                                         <strong id="studentClass">
                                             -
@@ -202,7 +213,9 @@
 
                                     <div>
 
-                                        <span>Father Name</span>
+                                        <span>
+                                            Father Name
+                                        </span>
 
                                         <strong id="fatherName">
                                             -
@@ -213,16 +226,22 @@
 
                                     <div>
 
-                                        <span>Phone</span>
+                                        <span>
+                                            Phone
+                                        </span>
 
                                         <strong id="studentPhone">
                                             -
                                         </strong>
 
                                     </div>
+
+
                                     <div>
 
-                                        <span>monthly Fee</span>
+                                        <span>
+                                            Monthly Fee
+                                        </span>
 
                                         <strong id="MonthlyFee">
                                             -
@@ -246,7 +265,9 @@
 
                     <div class="form-section">
 
-                        <h3>Fee Details</h3>
+                        <h3>
+                            Fee Details
+                        </h3>
 
 
                         <div class="form-grid">
@@ -272,53 +293,86 @@
                                         Select month
                                     </option>
 
-                                    <option value="January">
+                                    <option value="january">
                                         January
                                     </option>
 
-                                    <option value="February">
+                                    <option value="february">
                                         February
                                     </option>
 
-                                    <option value="March">
+                                    <option value="march">
                                         March
                                     </option>
 
-                                    <option value="April">
+                                    <option value="april">
                                         April
                                     </option>
 
-                                    <option value="May">
+                                    <option value="may">
                                         May
                                     </option>
 
-                                    <option value="June">
+                                    <option value="june">
                                         June
                                     </option>
 
-                                    <option value="July">
+                                    <option value="july">
                                         July
                                     </option>
 
-                                    <option value="August">
+                                    <option value="august">
                                         August
                                     </option>
 
-                                    <option value="September">
+                                    <option value="september">
                                         September
                                     </option>
 
-                                    <option value="October">
+                                    <option value="october">
                                         October
                                     </option>
 
-                                    <option value="November">
+                                    <option value="november">
                                         November
                                     </option>
 
-                                    <option value="December">
+                                    <option value="december">
                                         December
                                     </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <!-- Fee Year -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Fee Year
+                                    <span>*</span>
+                                </label>
+
+
+                                <select
+                                    name="feeYear"
+                                    id="feeYear"
+                                    required
+                                >
+
+                                    <% for(let year = 2024; year <= 2030; year++) { %>
+
+                                        <option
+                                            value="<%= year %>"
+                                            <%= year === new Date().getFullYear() ? "selected" : "" %>
+                                        >
+                                            <%= year %>
+                                        </option>
+
+                                    <% } %>
 
                                 </select>
 
@@ -338,7 +392,9 @@
 
                                 <div class="amount-input">
 
-                                    <span>₹</span>
+                                    <span>
+                                        ₹
+                                    </span>
 
                                     <input
                                         type="number"
@@ -422,7 +478,9 @@
 
                     <div class="form-section">
 
-                        <h3>Additional Information</h3>
+                        <h3>
+                            Additional Information
+                        </h3>
 
 
                         <div class="form-group">
@@ -580,12 +638,10 @@
                 const student = data.student;
 
 
-
                 // Student Name
 
                 document.getElementById("studentName").innerText =
                     student.name;
-
 
 
                 // Student ID
@@ -594,12 +650,10 @@
                     student.studentID;
 
 
-
                 // Class
 
                 document.getElementById("studentClass").innerText =
                     student.classs;
-
 
 
                 // Father Name
@@ -608,16 +662,16 @@
                     student.fatherName || "-";
 
 
-
                 // Phone
 
                 document.getElementById("studentPhone").innerText =
                     student.phone || "-";
-                // Phone
+
+
+                // Monthly Fee
 
                 document.getElementById("MonthlyFee").innerText =
                     student.monthFee || "0";
-
 
 
                 // Student Photo
@@ -635,18 +689,15 @@
                 }
 
 
-
                 // Student Status
 
                 document.getElementById("studentStatus").innerText =
                     student.status || "Active";
 
 
-
                 // Show student
 
                 studentResult.style.display = "flex";
-
 
 
                 // Enable payment button
@@ -719,4 +770,5 @@
 
 </body>
 
-</html>
+
+
