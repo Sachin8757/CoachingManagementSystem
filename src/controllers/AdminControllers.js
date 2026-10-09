@@ -782,3 +782,108 @@ exports.getYearlyCollection = async (req, res) => {
     }
 
 };
+
+
+// Here is change password controllers
+
+
+// GET: Open change password page
+exports.getChangePassword = (req, res) => {
+    res.render("admin/changePassword", {
+        error: "",
+        success: ""
+    });
+};
+
+// POST: Change admin password
+exports.postChangePassword = async (req, res) => {
+    try {
+        const {
+            currentPassword,
+            newPassword,
+            confirmPassword
+        } = req.body;
+
+        // Check empty fields
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return res.status(400).render("admin/changePassword", {
+                error: "Please fill in all fields.",
+                success: ""
+            });
+        }
+
+        // Check new password length
+        if (newPassword.length < 8) {
+            return res.status(400).render("admin/changePassword", {
+                error: "New password must be at least 8 characters.",
+                success: ""
+            });
+        }
+
+        // Check password confirmation
+        if (newPassword !== confirmPassword) {
+            return res.status(400).render("admin/changePassword", {
+                error: "New password and confirm password do not match.",
+                success: ""
+            });
+        }
+
+        // Find the logged-in admin.
+        // Change adminId if your login uses a different session key.
+        const adminId =
+            req.session.adminId ||
+            req.session.admin?._id ||
+            req.session.admin?.id;
+
+        if (!adminId) {
+            return res.status(401).send("Please log in again.");
+        }
+
+        const admin = await Admin.findById(adminId);
+
+        if (!admin) {
+            return res.status(404).render("admin/changePassword", {
+                error: "Admin account not found.",
+                success: ""
+            });
+        }
+
+        // Verify current password
+        const isPasswordCorrect = await bcrypt.compare(
+            currentPassword,
+            admin.password
+        );
+
+        if (!isPasswordCorrect) {
+            return res.status(400).render("admin/changePassword", {
+                error: "Your current password is incorrect.",
+                success: ""
+            });
+        }
+
+        // Prevent reusing the same password
+        if (currentPassword === newPassword) {
+            return res.status(400).render("admin/changePassword", {
+                error: "New password must be different from the current password.",
+                success: ""
+            });
+        }
+
+        // Hash and save the new password
+        admin.password = await bcrypt.hash(newPassword, 12);
+        await admin.save();
+
+        return res.render("admin/changePassword", {
+            error: "",
+            success: "Password changed successfully!"
+        });
+
+    } catch (error) {
+        console.error("Change password error:", error);
+
+        return res.status(500).render("admin/changePassword", {
+            error: "Something went wrong. Please try again.",
+            success: ""
+        });
+    }
+};

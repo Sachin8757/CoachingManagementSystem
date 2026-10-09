@@ -34,20 +34,9 @@ app.get("/students/:id/delete",isAdmin,AdmissionControllers.deleteStudent);
 // ========================================
 
 app.get("/students/:id/edit",isAdmin,AdmissionControllers.getEditStudent);
-
-
-// ========================================
-// UPDATE STUDENT
-// ========================================
-
 app.post("/students/:id/edit",isAdmin,upload.single("studentPic"),AdmissionControllers.updateStudent);
 
 
-// Make Attendance Routes
-app.get("/attendance",isAdmin,AdmissionControllers.getAttendancePage);
-app.post("/attendance/:studentID/present",isAdmin,AdmissionControllers.markPresent)
-
-app.get("/report",isAdmin,AdmissionControllers.getStudentAttendanceReport);
 
 app.get("/due-done-payment",isAdmin,AdmissionControllers.DueDonePayment); // this route help to find Due and Done Pyment moth wise
 

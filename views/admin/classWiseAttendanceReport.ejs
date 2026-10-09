@@ -1,0 +1,447 @@
+<% layout("./layout/boilerplate") -%>
+
+    <link rel="stylesheet" href="/css/admin/classWiseAttendanceReport.css">
+
+    <main class="class-report-page">
+
+        <!-- Page Header -->
+        <header class="report-header no-print">
+            <div>
+                <span class="report-eyebrow">SSC CLASSES · ADMIN</span>
+                <h1>Class-Wise Attendance</h1>
+                <p>Check student attendance by class and date.</p>
+            </div>
+
+            <div class="header-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+        </header>
+
+
+        <!-- Filters -->
+        <section class="filter-card no-print">
+            <form action="/class-report" method="GET" id="attendanceFilter">
+
+                <div class="filter-grid">
+
+                    <div class="filter-field">
+                        <label for="classs">Select Class</label>
+
+                        <select name="classs" id="classs" required>
+                            <option value="">Choose class</option>
+
+                            <% classOptions.forEach(className=> { %>
+                                <option value="<%= className %>" <%=filters.classs===className ? "selected" : "" %>
+                                    >
+                                    <%= className %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-field">
+                        <label for="date">Select Date</label>
+
+                        <select name="date" id="date" required>
+                            <option value="">Choose date</option>
+
+                            <% for (let day=1; day <=31; day++) { %>
+                                <option value="<%= day %>" <%=filters.date===String(day) ? "selected" : "" %>
+                                    >
+                                    <%= String(day).padStart(2, "0" ) %>
+                                </option>
+                                <% } %>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-field">
+                        <label for="month">Select Month</label>
+
+                        <select name="month" id="month" required>
+                            <option value="">Choose month</option>
+
+                            <% const months=[ "January" , "February" , "March" , "April" , "May" , "June" , "July"
+                                , "August" , "September" , "October" , "November" , "December" ]; %>
+
+                                <% months.forEach((monthName, index)=> { %>
+                                    <option value="<%= index + 1 %>" <%=filters.month===String(index + 1) ? "selected"
+                                        : "" %>
+                                        >
+                                        <%= monthName %>
+                                    </option>
+                                    <% }) %>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-field">
+                        <label for="year">Select Year</label>
+
+                        <select name="year" id="year" required>
+                            <option value="">Choose year</option>
+
+                            <% for (let y=currentYear + 1; y>= currentYear - 5; y--) { %>
+                                <option value="<%= y %>" <%=filters.year===String(y) ? "selected" : "" %>
+                                    >
+                                    <%= y %>
+                                </option>
+                                <% } %>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Show Attendance
+                    </button>
+
+                    <a href="/class-report" class="reset-btn">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+
+        <!-- Error -->
+        <% if (error) { %>
+            <div class="report-message error-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>
+                    <%= error %>
+                </span>
+            </div>
+            <% } %>
+
+
+                <!-- Results -->
+                <% if (searched && !error) { %>
+
+                    <section class="results-heading">
+                        <div>
+                            <h2>Attendance Summary</h2>
+
+                            <p>
+                                Class <strong>
+                                    <%= filters.classs %>
+                                </strong>
+                                <span>·</span>
+
+                                <%= new Date( Number(filters.year), Number(filters.month) - 1, Number(filters.date)
+                                    ).toLocaleDateString("en-IN", { day: "2-digit" , month: "long" , year: "numeric" })
+                                    %>
+                            </p>
+                        </div>
+
+                        <button type="button" class="print-btn no-print" onclick="window.print()">
+                            <i class="fa-solid fa-print"></i>
+                            Print
+                        </button>
+                    </section>
+
+
+                    <% if (isHoliday) { %>
+
+                        <div class="holiday-banner">
+                            <i class="fa-solid fa-sun"></i>
+                            <div>
+                                <strong>Sunday Holiday</strong>
+                                <p>Attendance is not counted for this Sunday.</p>
+                            </div>
+                        </div>
+
+                        <% } else { %>
+
+                            <!-- Summary Cards -->
+                            <section class="summary-grid">
+
+                                <div class="summary-card total-card">
+                                    <span class="summary-icon">
+                                        <i class="fa-solid fa-users"></i>
+                                    </span>
+
+                                    <div>
+                                        <p>Total Students</p>
+                                        <strong>
+                                            <%= students.length %>
+                                        </strong>
+                                    </div>
+                                </div>
+
+
+                                <div class="summary-card present-summary">
+                                    <span class="summary-icon">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </span>
+
+                                    <div>
+                                        <p>Present</p>
+                                        <strong>
+                                            <%= presentStudents.length %>
+                                        </strong>
+                                    </div>
+                                </div>
+
+
+                                <div class="summary-card absent-summary">
+                                    <span class="summary-icon">
+                                        <i class="fa-solid fa-user-xmark"></i>
+                                    </span>
+
+                                    <div>
+                                        <p>Absent</p>
+                                        <strong>
+                                            <%= absentStudents.length %>
+                                        </strong>
+                                    </div>
+                                </div>
+
+                            </section>
+
+
+                            <!-- Present and Absent Panels -->
+                            <section class="attendance-lists">
+
+                                <!-- Present Students -->
+                                <div class="attendance-panel present-panel">
+
+                                    <div class="panel-header">
+                                        <div class="panel-title">
+                                            <span class="panel-status-icon">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                            </span>
+
+                                            <div>
+                                                <h3>Present Students</h3>
+                                                <p>Students marked present</p>
+                                            </div>
+                                        </div>
+
+                                        <span class="panel-count">
+                                            <%= presentStudents.length %>
+                                        </span>
+                                    </div>
+
+
+                                    <div class="attendance-panel-body">
+
+                                        <% if (presentStudents.length===0) { %>
+
+                                            <div class="empty-panel">
+                                                <i class="fa-solid fa-user-slash"></i>
+                                                <p>No present students found.</p>
+                                            </div>
+
+                                            <% } %>
+
+
+                                                <% presentStudents.forEach(student=> { %>
+
+
+                                                    <article class="attendance-student-card">
+
+                                                        <div class="student-avatar">
+                                                            <% if (student.studentPic) { %>
+                                                                <img src="<%= student.studentPic %>"
+                                                                    alt="<%= student.name %>" loading="lazy">
+                                                                <% } else { %>
+                                                                    <div class="avatar-placeholder">
+                                                                        <%= student.name ?
+                                                                            student.name.charAt(0).toUpperCase() : "S"
+                                                                            %>
+                                                                    </div>
+                                                                    <% } %>
+                                                        </div>
+
+                                                        <div class="student-card-content">
+
+                                                            <div class="student-card-header">
+                                                                <strong class="student-name">
+                                                                    <%= student.name %>
+                                                                </strong>
+
+                                                                <span class="student-id">
+                                                                    <%= student.studentID %>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="student-meta">
+                                                                <span>
+                                                                    <i class="fa-solid fa-phone"></i>
+                                                                    <%= student.phone || "N/A" %>
+                                                                </span>
+
+                                                                <span>
+                                                                    <i class="fa-solid fa-graduation-cap"></i>
+                                                                    Class <%= student.classs %>
+                                                                </span>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </article>
+
+
+
+                                                    <% }) %>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Absent Students -->
+                                <div class="attendance-panel absent-panel">
+
+                                    <div class="panel-header">
+                                        <div class="panel-title">
+                                            <span class="panel-status-icon">
+                                                <i class="fa-solid fa-circle-xmark"></i>
+                                            </span>
+
+                                            <div>
+                                                <h3>Absent Students</h3>
+                                                <p>Students not marked present</p>
+                                            </div>
+                                        </div>
+
+                                        <span class="panel-count">
+                                            <%= absentStudents.length %>
+                                        </span>
+                                    </div>
+
+
+                                    <div class="attendance-panel-body">
+
+                                        <% if (absentStudents.length===0) { %>
+
+                                            <div class="empty-panel">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                <p>No absent students found.</p>
+                                            </div>
+
+                                            <% } %>
+
+
+                                                <% absentStudents.forEach(student=> { %>
+
+
+                                                    <article class="attendance-student-card">
+
+                                                        <div class="student-avatar">
+                                                            <% if (student.studentPic) { %>
+                                                                <img src="<%= student.studentPic %>"
+                                                                    alt="<%= student.name %>" loading="lazy">
+                                                                <% } else { %>
+                                                                    <div class="avatar-placeholder">
+                                                                        <%= student.name ?
+                                                                            student.name.charAt(0).toUpperCase() : "S"
+                                                                            %>
+                                                                    </div>
+                                                                    <% } %>
+                                                        </div>
+
+                                                        <div class="student-card-content">
+
+                                                            <div class="student-card-header">
+                                                                <strong class="student-name">
+                                                                    <%= student.name %>
+                                                                </strong>
+
+                                                                <span class="student-id">
+                                                                    <%= student.studentID %>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="student-meta">
+                                                                <span>
+                                                                    <i class="fa-solid fa-phone"></i>
+                                                                    <%= student.phone || "N/A" %>
+                                                                </span>
+
+                                                                <span>
+                                                                    <i class="fa-solid fa-graduation-cap"></i>
+                                                                    Class <%= student.classs %>
+                                                                </span>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </article>
+
+
+
+                                                    <% }) %>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <% } %>
+
+                                <% } else if (!error) { %>
+
+                                    <section class="empty-report no-print">
+                                        <div class="empty-report-icon">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                        </div>
+
+                                        <h2>View Attendance Report</h2>
+
+                                        <p>
+                                            Select a class, date, month and year to see
+                                            present and absent students.
+                                        </p>
+                                    </section>
+
+                                    <% } %>
+
+    </main>
+
+
+    <script>
+        const monthSelect = document.getElementById("month");
+        const yearSelect = document.getElementById("year");
+        const dateSelect = document.getElementById("date");
+
+        function updateAvailableDates() {
+            const month = Number(monthSelect.value);
+            const year = Number(yearSelect.value);
+            const previousDate = dateSelect.value;
+
+            // Wait until month and year are selected.
+            if (!month || !year) {
+                Array.from(dateSelect.options).forEach(option => {
+                    if (option.value) {
+                        option.disabled = false;
+                    }
+                });
+                return;
+            }
+
+            const daysInMonth = new Date(year, month, 0).getDate();
+
+            Array.from(dateSelect.options).forEach(option => {
+                if (!option.value) return;
+
+                const day = Number(option.value);
+                option.disabled = day > daysInMonth;
+            });
+
+            if (previousDate && Number(previousDate) > daysInMonth) {
+                dateSelect.value = "";
+            }
+        }
+
+        monthSelect.addEventListener("change", updateAvailableDates);
+        yearSelect.addEventListener("change", updateAvailableDates);
+
+        updateAvailableDates();
+    </script>

@@ -10,7 +10,7 @@ const path = require("path");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
-
+const AttendanceRoutes=require("./src/routes/AttendanceRoutes.js")
 
 
 
@@ -56,7 +56,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({extended: true}));
 app.use(AdminRoutes) // access Admin routes form routes/adminRoutes.js
 app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
-
+app.use(AttendanceRoutes)// access Attendance routes 
 app.use((req, res) => {
     res.status(404).render("error.ejs");
 });

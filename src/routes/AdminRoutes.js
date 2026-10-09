@@ -18,47 +18,29 @@ const loginLimiter = rateLimit({
 // ==============================
 // AUTH
 // ==============================
-router.get("/",(req,res)=>{
-    res.redirect("/dashboard")
-})
+router.get("/",(req,res)=>{res.redirect("/dashboard")})
 
 router.get("/auth", adminController.showAuthPage);
 
 router.post("/register", adminController.registerAdmin);
 
 router.post("/login",loginLimiter, adminController.loginAdmin);
-
+// it's help to change password
+router.get("/changePassword",adminAuth,adminController.getChangePassword)
+router.post( "/admin/change-password",adminAuth,adminController.postChangePassword);
 
 router.get("/logout", adminController.logoutAdmin);
 
+
 // ==============================
-// PROTECTED ROUTES
+// these route help to show monthly and yearly payment collection
 // ==============================
 
 router.get("/dashboard",adminAuth,adminController.admindashboard);
 
-// ==============================
-// LOGOUT
-// ==============================
-    router.get(
-        "/dashboard",
-        adminAuth,
-        adminController.admindashboard
-    );
+router.get("/dashboard/collection",adminAuth,adminController.getCollection);
 
-
-    router.get(
-        "/dashboard/collection",
-        adminAuth,
-        adminController.getCollection
-    );
-
-
-    router.get(
-        "/dashboard/yearly-collection",
-        adminAuth,
-        adminController.getYearlyCollection
-    );
+router.get("/dashboard/yearly-collection",adminAuth,adminController.getYearlyCollection);
 
 
 module.exports = router;
