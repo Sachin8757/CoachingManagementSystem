@@ -397,43 +397,35 @@ exports.getAllStudents = async (req, res) => {
 // STUDENT PROFILE
 // ========================================
 
+// Add this import at the top of your student controller.
+// If Receipt is already imported, do not add it again.
 exports.getStudentProfile = async (req, res) => {
-
     try {
-
         const { id } = req.params;
 
+        // Find student
         const student = await Student.findById(id);
 
         if (!student) {
-
-            return res.status(404).send(
-                "Student not found."
-            );
+            return res.status(404).send("Student not found.");
         }
 
-        res.render(
-            "admin/students/profile",
-            {
-                title: "Student Profile",
+        // Find all receipts belonging to this student
+        const receipts = await Receipt.find({
+            studentID: student.studentID
+        }).sort({ paymentDate: -1, createdAt: -1 }).lean();
 
-                pageCSS:
-                    "/css/admin/students/profile.css",
-
-                student
-            }
-        );
+        // Open profile page with student and receipts
+        res.render("admin/students/profile", {
+            title: "Student Profile",
+            pageCSS: "/css/admin/students/profile.css",
+            student,
+            receipts
+        });
 
     } catch (error) {
-
-        console.error(
-            "STUDENT PROFILE ERROR:",
-            error
-        );
-
-        res.status(500).send(
-            "Unable to load student profile."
-        );
+        console.error("STUDENT PROFILE ERROR:", error);
+        res.status(500).send("Unable to load student profile.");
     }
 };
 
@@ -751,5 +743,45 @@ exports.DueDonePayment = async (req, res) => {
     } catch (error) {
         console.log("Due Done Payment Error:", error);
         res.status(500).send("Unable to load payment status");
+    }
+};
+
+
+
+exports.getStudentReceipt = async (req, res) => {
+    try {
+        const { id, receiptId } = req.params;
+
+        // Find the student
+        const student = await Student.findById(id).lean();
+
+        if (!student) {
+            return res.status(404).send("Student not found.");
+        }
+
+        // Find this receipt and verify that it belongs to this student
+        const receipt = await Receipt.findOne({
+            _id: receiptId,
+            studentID: student.studentID
+        }).lean();
+
+        if (!receipt) {
+            return res.status(404).send("Receipt not found.");
+        }
+
+        res.render("admin/students/receiptDetail", {
+            title: "Payment Receipt",
+            student,
+            receipt
+        });
+
+    } catch (error) {
+        console.error("STUDENT RECEIPT ERROR:", error);
+
+        if (error.name === "CastError") {
+            return res.status(404).send("Receipt not found.");
+        }
+
+        res.status(500).send("Unable to load receipt.");
     }
 };

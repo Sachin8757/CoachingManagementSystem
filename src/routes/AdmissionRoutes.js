@@ -37,8 +37,10 @@ app.get("/students/:id/edit",isAdmin,AdmissionControllers.getEditStudent);
 app.post("/students/:id/edit",isAdmin,upload.single("studentPic"),AdmissionControllers.updateStudent);
 
 
-
+// this route help to show due and done payment of student 
 app.get("/due-done-payment",isAdmin,AdmissionControllers.DueDonePayment); // this route help to find Due and Done Pyment moth wise
+
+app.get("/admin/students/:id/receipts/:receiptId",isAdmin,AdmissionControllers.getStudentReceipt);
 
 
 module.exports=app;

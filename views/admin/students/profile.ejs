@@ -407,5 +407,82 @@
         </div>
 
     </section>
+    
+<!-- RECEIPT HISTORY -->
+<section class="info-card receipts-card">
+
+    <div class="section-heading">
+        <div class="section-icon green">
+            <i class="fa-solid fa-receipt"></i>
+        </div>
+
+        <div>
+            <h2>Payment Receipts</h2>
+            <p>All receipts for this student</p>
+        </div>
+
+        <span class="receipt-total"><%= receipts.length %></span>
+    </div>
+
+    <% if (receipts.length === 0) { %>
+
+        <div class="no-receipts">
+            <i class="fa-solid fa-file-circle-xmark"></i>
+            <p>No receipts found for this student.</p>
+        </div>
+
+    <% } else { %>
+
+        <div class="receipt-list">
+
+            <% receipts.forEach(receipt => { %>
+
+                <a
+                    href="/admin/students/<%= student._id %>/receipts/<%= receipt._id %>"
+                    class="receipt-item"
+                >
+                    <div class="receipt-item-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <div class="receipt-item-details">
+                        <strong>
+                            Receipt #<%= receipt.receiptNo || "N/A" %>
+                        </strong>
+
+                        <span>
+                            <%= receipt.type === "admission"
+                                ? "Admission Fee"
+                                : "Monthly Fee" %>
+
+                            <% if (receipt.month) { %>
+                                · <%= receipt.month %>
+                            <% } %>
+                        </span>
+
+                        <small>
+                            <%= receipt.paymentDate
+                                ? new Date(receipt.paymentDate).toLocaleDateString("en-IN")
+                                : "Date not available" %>
+                        </small>
+                    </div>
+
+                    <div class="receipt-item-amount">
+                        <strong>
+                            ₹<%= Number(receipt.amount || 0).toLocaleString("en-IN") %>
+                        </strong>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</section>
+
 
 </main>

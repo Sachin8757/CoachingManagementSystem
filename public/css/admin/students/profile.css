@@ -391,6 +391,145 @@
 }
 
 
+.receipts-card .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.receipt-total {
+    display: grid;
+    min-width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0 8px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.receipt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.receipt-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.receipt-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.receipt-item-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.receipt-item-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.receipt-item-details strong {
+    color: var(--text-primary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-item-details span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.receipt-item-details small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.receipt-item-amount {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.receipt-item-amount strong {
+    color: #4ade80;
+    font-size: 14px;
+}
+
+.receipt-item-amount i {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.no-receipts {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.no-receipts > i {
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.no-receipts p {
+    margin: 0;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .receipt-item {
+        gap: 9px;
+        padding: 11px 9px;
+    }
+
+    .receipt-item-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 15px;
+    }
+
+    .receipt-item-amount {
+        gap: 7px;
+    }
+
+    .receipt-item-amount strong {
+        font-size: 12px;
+    }
+}
+
+
 /* =====================================
    RESPONSIVE
 ===================================== */

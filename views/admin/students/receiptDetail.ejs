@@ -1,0 +1,236 @@
+
+<% layout("./layout/boilerplate") -%>
+
+<link rel="stylesheet" href="/css/admin/students/receiptDetail.css">
+
+<main class="receipt-page">
+    <!-- Screen-only actions -->
+    <div class="receipt-actions no-print">
+        <a href="/admin/students/<%= student._id %>" class="action-btn back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Profile
+        </a>
+
+        <button type="button" class="action-btn print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Print Receipt
+        </button>
+    </div>
+
+    <!-- A4 RECEIPT -->
+    <article class="receipt-paper">
+
+        <!-- Header -->
+        <header class="receipt-header">
+            <div class="school-brand">
+                <div class="school-logo">
+                     <img src="/images/SCC.png" alt="SSC Classes Logo">
+                </div>
+
+                <div class="school-title">
+                    <h1>SCC CLASSES</h1>
+                    <p>COACHING & EDUCATION CENTRE</p>
+                    <span>OFFICIAL FEE RECEIPT</span>
+                </div>
+            </div>
+
+            <div class="receipt-meta">
+                <div>
+                    <span>Receipt No.</span>
+                    <strong><%= receipt.receiptNo || "N/A" %></strong>
+                </div>
+
+                <div>
+                    <span>Payment Date</span>
+                    <strong>
+                        <%= receipt.paymentDate
+                            ? new Date(receipt.paymentDate).toLocaleDateString("en-IN")
+                            : "N/A" %>
+                    </strong>
+                </div>
+            </div>
+        </header>
+
+        <div class="receipt-divider"></div>
+
+        <!-- Student details -->
+        <section class="receipt-section">
+            <h2 class="section-title">STUDENT INFORMATION</h2>
+
+            <div class="student-information">
+
+                <div class="student-photo">
+                    <% if (student.studentPic) { %>
+                        <img
+                            src="<%= student.studentPic %>"
+                            alt="Student Photo"
+                        >
+                    <% } else { %>
+                        <div class="photo-placeholder">
+                            <i class="fa-solid fa-user"></i>
+                            <span>No Photo</span>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="student-details">
+                    <div class="detail">
+                        <span>Student Name</span>
+                        <strong><%= student.name || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Student ID</span>
+                        <strong><%= student.studentID || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Father's Name</span>
+                        <strong><%= student.fatherName || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Mother's Name</span>
+                        <strong><%= student.motherName || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Class</span>
+                        <strong><%= student.classs || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Admission / Joining Date</span>
+                        <strong>
+                            <%= student.admissionDate
+                                ? new Date(student.admissionDate).toLocaleDateString("en-IN")
+                                : "N/A" %>
+                        </strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Student Mobile</span>
+                        <strong><%= student.phone || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Father's Mobile</span>
+                        <strong><%= student.fatherPhone || "N/A" %></strong>
+                    </div>
+
+                    <div class="detail full-width">
+                        <span>Address</span>
+                        <strong><%= student.address || "N/A" %></strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment details -->
+        <section class="receipt-section payment-section">
+            <h2 class="section-title">PAYMENT DETAILS</h2>
+
+            <table class="payment-table">
+                <thead>
+                    <tr>
+                        <th>Particulars</th>
+                        <th>Month / Period</th>
+                        <th>Payment Date</th>
+                        <th class="amount-column">Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>
+                                <%= receipt.type === "admission"
+                                    ? "Admission Fee"
+                                    : "Monthly Tuition Fee" %>
+                            </strong>
+                        </td>
+
+                        <td>
+                            <%= receipt.type === "admission"
+                                ? "Admission"
+                                : (receipt.month || "N/A") %>
+                        </td>
+
+                        <td>
+                            <%= receipt.paymentDate
+                                ? new Date(receipt.paymentDate).toLocaleDateString("en-IN")
+                                : "N/A" %>
+                        </td>
+
+                        <td class="amount-column">
+                            ₹<%= Number(receipt.amount || 0).toLocaleString("en-IN") %>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="payment-summary">
+                <div class="summary-detail">
+                    <span>Regular Monthly Fee</span>
+                    <strong>
+                        ₹<%= Number(student.monthFee || 0).toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+                <div class="summary-detail">
+                    <span>Payment Method</span>
+                    <strong><%= receipt.paymentMethod || "Cash" %></strong>
+                </div>
+
+                <div class="summary-detail">
+                    <span>Fee Type</span>
+                    <strong>
+                        <%= receipt.type === "admission"
+                            ? "Admission Fee"
+                            : "Monthly Fee" %>
+                    </strong>
+                </div>
+
+                <% if (receipt.note) { %>
+                    <div class="summary-detail">
+                        <span>Remarks</span>
+                        <strong><%= receipt.note %></strong>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="total-box">
+                <span>TOTAL AMOUNT PAID</span>
+                <strong>
+                    ₹<%= Number(receipt.amount || 0).toLocaleString("en-IN") %>
+                </strong>
+            </div>
+        </section>
+
+        <!-- Receipt confirmation -->
+        <div class="receipt-notice">
+            <i class="fa-solid fa-circle-check"></i>
+            Payment received successfully. Please keep this receipt for your records.
+        </div>
+
+        <!-- Signatures -->
+        <footer class="receipt-signatures">
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <span>Student / Parent Signature</span>
+            </div>
+
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <span>Authorized Signature</span>
+                <strong>SCC CLASSES</strong>
+            </div>
+        </footer>
+
+        <div class="receipt-bottom">
+            <span>SCC CLASSES · OFFICIAL PAYMENT RECORD</span>
+            <span>Receipt No: <%= receipt.receiptNo || "N/A" %></span>
+        </div>
+
+    </article>
+</main>
