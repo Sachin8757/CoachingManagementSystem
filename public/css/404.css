@@ -1,15 +1,7 @@
-:root {
-    --bg-primary: #070b14;
-    --bg-secondary: #0d1321;
-    --bg-card: #111827;
-    --border: #1e293b;
-    --primary: #3b82f6;
-    --secondary: #7c3aed;
-    --cyan: #06b6d4;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
 
 * {
     margin: 0;
@@ -20,50 +12,58 @@
 body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    background: #f8fafc;
+    color: #0f172a;
 }
+
+
+/* ========================================
+   ERROR PAGE
+======================================== */
 
 .error-page {
     min-height: 100vh;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 20px;
 
     background:
         radial-gradient(
             circle at top left,
-            rgba(6, 182, 212, 0.12),
+            rgba(59, 130, 246, 0.10),
             transparent 35%
         ),
         radial-gradient(
             circle at bottom right,
-            rgba(124, 58, 237, 0.12),
+            rgba(37, 99, 235, 0.08),
             transparent 35%
         ),
-        var(--bg-primary);
+        #f8fafc;
 }
+
+
+/* ========================================
+   ERROR CARD
+======================================== */
 
 .error-card {
     width: 100%;
     max-width: 600px;
-
     text-align: center;
-
     padding: 55px 35px;
 
-    background: var(--bg-card);
-
-    border: 1px solid var(--border);
-
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 24px;
 
-    box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
 }
+
+
+/* ========================================
+   ERROR CODE
+======================================== */
 
 .error-code {
     font-size: clamp(90px, 20vw, 160px);
@@ -72,27 +72,42 @@ body {
 
     background: linear-gradient(
         135deg,
-        var(--cyan),
-        var(--primary),
-        var(--secondary)
+        #60a5fa,
+        #2563eb,
+        #1d4ed8
     );
 
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
 }
+
+
+/* ========================================
+   ERROR ICON
+======================================== */
 
 .error-icon {
     font-size: 45px;
     margin: 20px 0;
+    color: #2563eb;
 }
+
+
+/* ========================================
+   ERROR TEXT
+======================================== */
 
 .error-card h1 {
     font-size: 30px;
+    line-height: 1.3;
     margin-bottom: 15px;
+    color: #0f172a;
 }
 
 .error-card p {
-    color: var(--text-secondary);
+    color: #64748b;
     font-size: 16px;
     line-height: 1.7;
 
@@ -100,39 +115,66 @@ body {
     margin: 0 auto 30px;
 }
 
+
+/* ========================================
+   HOME BUTTON
+======================================== */
+
 .home-btn {
     display: inline-block;
-
     padding: 12px 24px;
 
+    border: 1px solid #2563eb;
     border-radius: 10px;
 
     background: linear-gradient(
         135deg,
-        var(--cyan),
-        var(--primary),
-        var(--secondary)
+        #3b82f6,
+        #2563eb
     );
 
-    color: white;
+    color: #ffffff;
     text-decoration: none;
-
     font-weight: 600;
 
-    transition: 0.3s ease;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.16);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
 }
 
 .home-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
     transform: translateY(-2px);
 
-    box-shadow:
-        0 10px 25px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
 }
 
+.home-btn:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
 @media (max-width: 500px) {
+    .error-page {
+        padding: 16px;
+    }
 
     .error-card {
         padding: 40px 20px;
+        border-radius: 18px;
     }
 
     .error-card h1 {
@@ -143,4 +185,11 @@ body {
         font-size: 14px;
     }
 
+    .error-icon {
+        font-size: 38px;
+    }
+
+    .home-btn {
+        padding: 11px 22px;
+    }
 }

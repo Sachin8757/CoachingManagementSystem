@@ -1,606 +1,467 @@
+
 /* =====================================
    PAGE
 ===================================== */
 
 .edit-page {
-
     max-width: 1050px;
-
     margin: 0 auto;
-
     padding: 40px 25px 70px;
-
-    color: var(--text-primary);
+    color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
 }
-
 
 /* =====================================
    HEADER
 ===================================== */
 
 .edit-header {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: flex-end;
-
     gap: 25px;
-
     margin-bottom: 30px;
 }
 
 .back-link {
-
     display: block;
-
     width: fit-content;
-
-    color: var(--text-muted);
-
+    color: #64748b;
     text-decoration: none;
-
     font-size: 12px;
-
     margin-bottom: 18px;
+    transition: color 0.2s ease;
 }
 
 .back-link:hover {
-
-    color: var(--primary);
+    color: #2563eb;
 }
 
 .page-badge {
-
     display: inline-block;
-
     padding: 6px 11px;
-
     border-radius: 20px;
-
-    background:
-        rgba(59, 130, 246, .1);
-
-    border:
-        1px solid rgba(59, 130, 246, .2);
-
-    color: #60a5fa;
-
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
     font-size: 10px;
-
     font-weight: 700;
-
     margin-bottom: 9px;
 }
 
 .edit-header h1 {
-
+    color: #0f172a;
     font-size: 30px;
-
-    margin-bottom: 7px;
+    margin: 0 0 7px;
 }
 
 .edit-header p {
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 13px;
+    margin: 0;
 }
 
 .student-id-display {
-
     padding: 12px 16px;
-
-    background: var(--bg-card);
-
-    border:
-        1px solid var(--border);
-
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 .student-id-display span {
-
     display: block;
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 10px;
-
     margin-bottom: 4px;
 }
 
 .student-id-display strong {
-
-    color: var(--cyan);
-
+    color: #0891b2;
     font-size: 13px;
 }
-
 
 /* =====================================
    FORM SECTION
 ===================================== */
 
 .form-section {
-
-    background: var(--bg-card);
-
-    border:
-        1px solid var(--border);
-
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
-
     padding: 27px;
-
     margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
-
 
 /* =====================================
    SECTION HEADER
 ===================================== */
 
 .section-header {
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     padding-bottom: 20px;
-
     margin-bottom: 23px;
-
-    border-bottom:
-        1px solid var(--border);
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .section-icon {
-
     width: 40px;
-
     height: 40px;
-
+    flex-shrink: 0;
     border-radius: 9px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
-    background:
-        rgba(59, 130, 246, .1);
-
-    color: var(--primary);
+    background: #eff6ff;
+    color: #2563eb;
 }
 
 .section-icon.purple {
-
-    background:
-        rgba(124, 58, 237, .1);
-
-    color: #a78bfa;
+    background: #f5f3ff;
+    color: #7c3aed;
 }
 
 .section-icon.cyan {
-
-    background:
-        rgba(6, 182, 212, .1);
-
-    color: var(--cyan);
+    background: #ecfeff;
+    color: #0891b2;
 }
 
 .section-icon.green {
-
-    background:
-        rgba(34, 197, 94, .1);
-
-    color: #4ade80;
+    background: #f0fdf4;
+    color: #15803d;
 }
 
 .section-icon.orange {
-
-    background:
-        rgba(249, 115, 22, .1);
-
-    color: #fb923c;
+    background: #fff7ed;
+    color: #c2410c;
 }
 
 .section-header h2 {
-
+    color: #0f172a;
     font-size: 16px;
-
-    margin-bottom: 4px;
+    margin: 0 0 4px;
 }
 
 .section-header p {
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 11px;
+    margin: 0;
 }
-
 
 /* =====================================
    FORM GRID
 ===================================== */
 
 .form-grid {
-
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
 .full-width {
-
     grid-column: 1 / -1;
 }
-
 
 /* =====================================
    FORM GROUP
 ===================================== */
 
 .form-group {
-
     min-width: 0;
 }
 
 .form-group label {
-
     display: block;
-
     margin-bottom: 8px;
-
-    color: var(--text-secondary);
-
+    color: #334155;
     font-size: 12px;
-
     font-weight: 600;
 }
 
 .form-group label span {
-
-    color: #f87171;
+    color: #dc2626;
 }
 
 .form-group input,
 .form-group textarea {
-
     width: 100%;
-
     padding: 12px 13px;
-
-    border:
-        1px solid var(--border);
-
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
-
-    background: var(--bg-secondary);
-
-    color: var(--text-primary);
-
+    background: #ffffff;
+    color: #0f172a;
     outline: none;
-
+    font-family: inherit;
     font-size: 13px;
-
-    transition: .2s;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
 }
 
-.form-group textarea {
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
 
-    min-height: 90px;
-
-    resize: vertical;
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: #94a3b8;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px
-        rgba(59, 130, 246, .1);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Keep date and number fields readable */
+
+.form-group input[type="date"],
+.form-group input[type="number"] {
+    color-scheme: light;
+}
 
 /* =====================================
    AMOUNT
 ===================================== */
 
 .amount-input {
-
     position: relative;
 }
 
 .amount-input span {
-
     position: absolute;
-
     left: 13px;
-
     top: 50%;
-
     transform: translateY(-50%);
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 13px;
+    pointer-events: none;
 }
 
 .amount-input input {
-
     padding-left: 30px;
 }
-
 
 /* =====================================
    PHOTO
 ===================================== */
 
 .photo-area {
-
     display: flex;
-
     align-items: center;
-
     gap: 20px;
-
     padding: 18px;
-
-    border:
-        1px dashed #334155;
-
+    border: 1px dashed #cbd5e1;
     border-radius: 10px;
-
-    background: var(--bg-secondary);
+    background: #f8fafc;
 }
 
 .current-photo {
-
     width: 90px;
-
     height: 90px;
-
     flex-shrink: 0;
-
     overflow: hidden;
-
     border-radius: 11px;
-
-    background: #0a101d;
-
-    border:
-        1px solid var(--border);
-
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
-    color: var(--text-muted);
-
+    color: #94a3b8;
     font-size: 27px;
 }
 
 .current-photo img {
-
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
 }
 
 .upload-btn {
-
     display: inline-flex;
-
     align-items: center;
-
+    justify-content: center;
     gap: 7px;
-
     padding: 10px 14px;
-
+    border: 1px solid #2563eb;
     border-radius: 7px;
-
-    background: var(--gradient);
-
-    color: white;
-
+    background: #2563eb;
+    color: #ffffff;
     font-size: 12px;
-
     font-weight: 600;
-
     cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.upload-btn:hover {
+    background: #1d4ed8;
 }
 
 .upload-note {
-
     margin-top: 8px;
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 10px;
+    line-height: 1.5;
 }
-
 
 /* =====================================
    FEE GRID
 ===================================== */
 
 .fee-grid {
-
     display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
+/* Fee inputs inside the grid */
+
+.fee-grid .form-group input {
+    background: #f8fafc;
+}
+
+.fee-grid .form-group input:focus {
+    background: #ffffff;
+}
 
 /* =====================================
    ACTIONS
 ===================================== */
 
 .form-actions {
-
     display: flex;
-
     justify-content: flex-end;
-
     gap: 10px;
-
     margin-top: 25px;
 }
 
 .cancel-btn,
 .save-btn {
-
     padding: 12px 20px;
-
     border-radius: 8px;
-
+    font-family: inherit;
     font-size: 13px;
-
     font-weight: 600;
-
     text-decoration: none;
-
     cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .cancel-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
 
-    background: var(--bg-card);
-
-    border:
-        1px solid var(--border);
-
-    color: var(--text-secondary);
+.cancel-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
 }
 
 .save-btn {
-
-    border: none;
-
-    background: var(--gradient);
-
-    color: white;
-
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
     display: flex;
-
     align-items: center;
-
+    justify-content: center;
     gap: 8px;
 }
 
 .save-btn:hover {
-
+    background: #1d4ed8;
+    border-color: #1d4ed8;
     transform: translateY(-1px);
-
-    box-shadow:
-        0 7px 20px
-        rgba(59, 130, 246, .25);
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
 }
 
+.cancel-btn:focus-visible,
+.save-btn:focus-visible,
+.upload-btn:focus-visible {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 2px;
+}
 
 /* =====================================
    RESPONSIVE
 ===================================== */
 
 @media (max-width: 800px) {
-
     .fee-grid {
-
-        grid-template-columns:
-            repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
 
-
 @media (max-width: 650px) {
-
     .edit-page {
-
         padding: 25px 15px 50px;
     }
 
     .edit-header {
-
         align-items: flex-start;
-
         flex-direction: column;
     }
 
     .student-id-display {
-
         width: 100%;
     }
 
     .form-section {
-
         padding: 20px 17px;
     }
 
     .form-grid {
-
         grid-template-columns: 1fr;
     }
 
     .full-width {
-
         grid-column: auto;
     }
 
     .fee-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .photo-area {
-
         align-items: flex-start;
-
         flex-direction: column;
     }
 
     .form-actions {
-
         flex-direction: column-reverse;
     }
 
     .cancel-btn,
     .save-btn {
-
         width: 100%;
-
         justify-content: center;
-
         text-align: center;
     }
-
 }
 
-
 @media (max-width: 400px) {
-
     .fee-grid {
-
         grid-template-columns: 1fr;
     }
 
+    .edit-header h1 {
+        font-size: 25px;
+    }
+
+    .section-header {
+        gap: 9px;
+    }
 }

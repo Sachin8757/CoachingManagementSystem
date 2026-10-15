@@ -1,19 +1,26 @@
 
-/* PAGE */
+/* ========================================
+   RECEIPT PAGE — LIGHT THEME
+======================================== */
+
 .receipt-page {
     min-height: 80vh;
     padding: 24px 16px 40px;
-    background: var(--bg-primary, #070b14);
+    background: #f1f5f9;
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
     margin-top: 70px;
+    color: #0f172a;
 }
 
 .receipt-page * {
     box-sizing: border-box;
 }
 
-/* ACTIONS */
+/* ========================================
+   ACTIONS
+======================================== */
+
 .receipt-actions {
     max-width: 210mm;
     margin: 0 auto 18px;
@@ -31,40 +38,58 @@
     justify-content: center;
     gap: 8px;
     border-radius: 8px;
-    border: 1px solid var(--border, #1e293b);
+    border: 1px solid #cbd5e1;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .back-btn {
-    background: var(--bg-secondary, #0d1321);
-    color: var(--text-primary, #f8fafc);
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.back-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
 }
 
 .print-btn {
     border-color: #2563eb;
     background: #2563eb;
-    color: #fff;
+    color: #ffffff;
 }
 
-/* A4 PAPER */
+.print-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* ========================================
+   A4 RECEIPT PAPER
+======================================== */
+
 .receipt-paper {
     width: 210mm;
     min-height: 297mm;
     margin: 0 auto;
     padding: 14mm 13mm 10mm;
-    background: #fff;
+    background: #ffffff;
     color: #172033;
     border: 1px solid #d1d5db;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.10);
     display: flex;
     flex-direction: column;
     font-size: 11px;
 }
 
-/* HEADER */
+/* ========================================
+   HEADER
+======================================== */
+
 .receipt-header {
     display: grid;
     grid-template-columns: 1fr 62mm;
@@ -79,16 +104,30 @@
     min-width: 0;
 }
 
+/* School logo */
+
 .school-logo {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: #102b52;
-    color: #fff;
-    font-size: 27px;
+    width: 65px;
+    height: 65px;
+    flex: 0 0 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.school-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.school-title {
+    min-width: 0;
 }
 
 .school-title h1 {
@@ -101,7 +140,7 @@
 
 .school-title p {
     margin: 5px 0;
-    color: #526176;
+    color: #64748b;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -110,20 +149,22 @@
 .school-title > span {
     display: inline-block;
     margin-top: 4px;
-    color: #1764b0;
+    color: #2563eb;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.2px;
 }
+
+/* Receipt metadata */
 
 .receipt-meta {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 11px;
-    border: 1px solid #dce3ed;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
-    background: #f7f9fc;
+    background: #f8fafc;
 }
 
 .receipt-meta div {
@@ -135,7 +176,7 @@
 .receipt-meta span,
 .detail span,
 .summary-detail span {
-    color: #68768a;
+    color: #64748b;
     font-size: 9px;
 }
 
@@ -145,13 +186,23 @@
     overflow-wrap: anywhere;
 }
 
+/* Color divider */
+
 .receipt-divider {
     height: 3px;
     margin: 16px 0 18px;
-    background: linear-gradient(90deg, #06b6d4, #2563eb, #7c3aed);
+    background: linear-gradient(
+        90deg,
+        #06b6d4,
+        #2563eb,
+        #7c3aed
+    );
 }
 
-/* SECTIONS */
+/* ========================================
+   SECTIONS
+======================================== */
+
 .receipt-section {
     margin-bottom: 20px;
 }
@@ -159,14 +210,17 @@
 .section-title {
     margin: 0 0 13px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #dbe3ed;
+    border-bottom: 1px solid #e2e8f0;
     color: #102b52;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.8px;
 }
 
-/* STUDENT */
+/* ========================================
+   STUDENT INFORMATION
+======================================== */
+
 .student-information {
     display: grid;
     grid-template-columns: 29mm minmax(0, 1fr);
@@ -180,7 +234,7 @@
     overflow: hidden;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
-    background: #f1f5f9;
+    background: #f8fafc;
 }
 
 .student-photo img {
@@ -198,7 +252,7 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    color: #64748b;
+    color: #94a3b8;
 }
 
 .photo-placeholder i {
@@ -235,7 +289,10 @@
     grid-column: 1 / -1;
 }
 
-/* PAYMENT TABLE */
+/* ========================================
+   PAYMENT TABLE
+======================================== */
+
 .payment-section {
     margin-top: 2px;
 }
@@ -249,24 +306,29 @@
 .payment-table th,
 .payment-table td {
     padding: 11px 9px;
-    border: 1px solid #d6deea;
+    border: 1px solid #dbe3ed;
     text-align: left;
     vertical-align: middle;
     overflow-wrap: anywhere;
 }
 
 .payment-table th {
-    background: #edf3fa;
-    color: #233b5d;
+    background: #eff6ff;
+    color: #1e3a5f;
     font-size: 9px;
     font-weight: 800;
     text-transform: uppercase;
 }
 
 .payment-table td {
+    background: #ffffff;
     color: #172033;
     font-size: 10px;
     line-height: 1.5;
+}
+
+.payment-table tbody tr:nth-child(even) td {
+    background: #f8fafc;
 }
 
 .payment-table th:nth-child(1) {
@@ -290,15 +352,19 @@
     white-space: nowrap;
 }
 
-/* SUMMARY */
+/* ========================================
+   PAYMENT SUMMARY
+======================================== */
+
 .payment-summary {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 18px;
     margin-top: 14px;
     padding: 12px;
-    border: 1px solid #dce3ed;
+    border: 1px solid #e2e8f0;
     border-radius: 6px;
+    background: #ffffff;
 }
 
 .summary-detail {
@@ -316,6 +382,8 @@
     line-height: 1.4;
 }
 
+/* Total amount */
+
 .total-box {
     display: flex;
     align-items: center;
@@ -323,26 +391,29 @@
     gap: 12px;
     margin-top: 13px;
     padding: 15px 16px;
-    border: 1px solid #b9d5f8;
+    border: 1px solid #bfdbfe;
     border-left: 4px solid #2563eb;
     border-radius: 5px;
     background: #eff6ff;
 }
 
 .total-box span {
-    color: #163b70;
+    color: #1e40af;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.5px;
 }
 
 .total-box strong {
-    color: #1246a0;
+    color: #1d4ed8;
     font-size: 21px;
     white-space: nowrap;
 }
 
-/* NOTICE & SIGNATURE */
+/* ========================================
+   NOTICE & SIGNATURE
+======================================== */
+
 .receipt-notice {
     display: flex;
     align-items: flex-start;
@@ -379,11 +450,11 @@
 .signature-line {
     width: 100%;
     height: 1px;
-    border-top: 1px solid #475569;
+    border-top: 1px solid #94a3b8;
 }
 
 .signature-block span {
-    color: #475569;
+    color: #64748b;
     font-size: 9px;
 }
 
@@ -393,19 +464,26 @@
     letter-spacing: 1px;
 }
 
+/* ========================================
+   RECEIPT FOOTER
+======================================== */
+
 .receipt-bottom {
     display: flex;
     justify-content: space-between;
     gap: 10px;
     margin-top: 20px;
     padding-top: 9px;
-    border-top: 1px solid #dbe3ed;
+    border-top: 1px solid #e2e8f0;
     color: #64748b;
     font-size: 8px;
     letter-spacing: 0.3px;
 }
 
-/* SMALL SCREEN PREVIEW */
+/* ========================================
+   SMALL SCREEN PREVIEW
+======================================== */
+
 @media screen and (max-width: 800px) {
     .receipt-page {
         padding: 14px 8px 25px;
@@ -424,9 +502,10 @@
     }
 }
 
-/* PRINT SETTINGS */
+/* ========================================
+   PRINT SETTINGS
+======================================== */
 
-/* A4 PRINT SETTINGS */
 @page {
     size: A4 portrait;
     margin: 0;
@@ -449,7 +528,8 @@
         print-color-adjust: exact;
     }
 
-    /* Hide website elements without affecting the receipt */
+    /* Hide website elements except the receipt */
+
     body * {
         visibility: hidden !important;
     }
@@ -520,27 +600,3 @@
         text-decoration: none !important;
     }
 }
-
-
-
-
-.school-logo {
-    width: 65px;
-    height: 65px;
-    flex: 0 0 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #ffffff;
-}
-
-.school-logo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-

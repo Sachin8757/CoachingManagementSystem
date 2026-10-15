@@ -18,15 +18,15 @@ exports.getadmisionpage = async (req, res) => {
 // POST ADMISSION
 // ========================================
 
+
+
 exports.postadmission = async (req, res) => {
+    let student = null;
+    let receipt = null;
 
     try {
-
-        // ========================================
-        // GET FORM DATA
-        // ========================================
-
         const {
+            admissionToken,
             name,
             fatherName,
             motherName,
@@ -37,190 +37,138 @@ exports.postadmission = async (req, res) => {
             monthFee,
             admissionDate,
             classs,
-
-            january,
-            february,
-            march,
-            april,
-            may,
-            june,
-            july,
-            august,
-            september,
-            october,
-            november,
-            december
-
+            monthlyFee = {}
         } = req.body;
-        // ========================================
-        // GENERATE STUDENT ID
-        // ========================================
 
-        const lastStudent = await Student
-            .findOne({
-                studentID: /^SCC\d+$/
-            })
-            .sort({
-                studentID: -1
+        // 1. Validate the form's unique submission token
+        if (
+            typeof admissionToken !== "string" ||
+            !/^[a-f0-9-]{36}$/i.test(admissionToken)
+        ) {
+            return res.status(400).send(
+                "Invalid admission form. Please reopen the admission page."
+            );
+        }
+
+        // 2. If this form was already processed, reuse its result
+        const existingStudent = await Student.findOne({
+            admissionToken
+        });
+
+        if (existingStudent) {
+            const existingReceipt = await Receipt.findOne({
+                student: existingStudent._id,
+                type: "admission"
             });
 
-
-        let nextNumber = 101;
-
-
-        if (lastStudent) {
-
-            const lastNumber = parseInt(
-                lastStudent.studentID.replace("SCC", "")
-            );
-
-            if (!isNaN(lastNumber)) {
-
-                nextNumber = lastNumber + 1;
-
+            if (existingReceipt) {
+                return res.render(
+                    "admission/AdmissionRecept.ejs",
+                    {
+                        student: existingStudent,
+                        receipt: existingReceipt
+                    }
+                );
             }
 
+            return res.status(409).send(
+                "This admission is already being processed or its receipt needs attention. Please contact the administrator before submitting again."
+            );
         }
 
-        const studentID = `SCC${nextNumber}`;
-        // ========================================
-        // CLOUDINARY IMAGE
-        // ========================================
+        // 3. Generate the next SCC student ID
+        // Numeric comparison avoids string sorting errors such as SCC99/SCC100.
+        const existingIDs = await Student.find({
+            studentID: /^SCC\d+$/
+        }).select("studentID").lean();
 
-        let studentPic = "";
+        let maxNumber = 100;
 
-        if (req.file) {
+        for (const record of existingIDs) {
+            const number = Number(
+                record.studentID.replace("SCC", "")
+            );
 
-            studentPic = req.file.path;
-
+            if (Number.isInteger(number) && number > maxNumber) {
+                maxNumber = number;
+            }
         }
 
+        const studentID = `SCC${maxNumber + 1}`;
 
-        // ========================================
-        // CREATE STUDENT
-        // ========================================
+        // 4. Prepare the student's photo
+        const studentPic = req.file ? req.file.path : "";
 
-        const student = new Student({
-
+        // 5. Create the student with the unique submission token
+        student = new Student({
+            admissionToken,
             studentID,
-
             name,
-
             fatherName,
-
             motherName,
-
             studentPic,
-
             address,
-
             phone,
-
             fatherPhone,
-
-            monthFee,
-
-            admissionFee,
-
-            admissionDate,
+            monthFee: Number(monthFee) || 0,
+            admissionFee: Number(admissionFee) || 0,
+            admissionDate: admissionDate || undefined,
             classs,
 
             monthlyFee: {
-
-                january:
-                    Number(january) || 0,
-
-                february:
-                    Number(february) || 0,
-
-                march:
-                    Number(march) || 0,
-
-                april:
-                    Number(april) || 0,
-
-                may:
-                    Number(may) || 0,
-
-                june:
-                    Number(june) || 0,
-
-                july:
-                    Number(july) || 0,
-
-                august:
-                    Number(august) || 0,
-
-                september:
-                    Number(september) || 0,
-
-                october:
-                    Number(october) || 0,
-
-                november:
-                    Number(november) || 0,
-
-                december:
-                    Number(december) || 0
-
+                january: Number(monthlyFee.january) || 0,
+                february: Number(monthlyFee.february) || 0,
+                march: Number(monthlyFee.march) || 0,
+                april: Number(monthlyFee.april) || 0,
+                may: Number(monthlyFee.may) || 0,
+                june: Number(monthlyFee.june) || 0,
+                july: Number(monthlyFee.july) || 0,
+                august: Number(monthlyFee.august) || 0,
+                september: Number(monthlyFee.september) || 0,
+                october: Number(monthlyFee.october) || 0,
+                november: Number(monthlyFee.november) || 0,
+                december: Number(monthlyFee.december) || 0
             },
 
-            status: "active"
-
+            status: "active",
+            receipts: []
         });
-        // ========================================
-        // SAVE STUDENT FIRST
-        // ========================================
 
+        // Unique index on admissionToken prevents duplicate students.
         await student.save();
-        // ========================================
-        // CREATE ADMISSION RECEIPT
-        // ========================================
 
+        // 6. Create the admission receipt
         const receiptNo =
             `ADM-${new Date().getFullYear()}-${Date.now()}`;
 
+        try {
+            receipt = await Receipt.create({
+                receiptNo,
+                student: student._id,
+                studentID: student.studentID,
+                type: "admission",
+                amount: Number(student.admissionFee) || 0,
+                paymentDate: new Date(),
+                paymentMethod: "",
+                note: "Student admission receipt"
+            });
 
-        const receipt = await Receipt.create({
+            student.receipts.push(receipt._id);
+            await student.save();
 
-            receiptNo,
+        } catch (receiptError) {
+            // Avoid leaving a half-created admission if receipt creation fails.
+            if (receipt) {
+                await Receipt.deleteOne({ _id: receipt._id }).catch(() => {});
+            }
 
-            student: student._id,
+            await Student.deleteOne({ _id: student._id }).catch(() => {});
 
-            studentID: student.studentID,
+            throw receiptError;
+        }
 
-            type: "admission",
-
-            amount:
-                Number(student.admissionFee) || 0,
-
-            paymentDate: new Date(),
-
-            paymentMethod: "",
-
-            note:
-                "Student admission receipt"
-
-        });
-
-
-        // ========================================
-        // ADD RECEIPT TO STUDENT
-        // ========================================
-
-        student.receipts.push(
-            receipt._id
-        );
-
-
-        await student.save();
-
-
-        // ========================================
-        // SHOW RECEIPT
-        // ========================================
-
-        res.render(
+        // 7. Display the receipt
+        return res.render(
             "admission/AdmissionRecept.ejs",
             {
                 student,
@@ -228,18 +176,48 @@ exports.postadmission = async (req, res) => {
             }
         );
 
-
     } catch (error) {
+        console.error("STUDENT ADMISSION ERROR:", error);
 
-        console.error(
-            "STUDENT ADMISSION ERROR:",
-            error
+        // A concurrent request may have saved the same token first.
+        if (error.code === 11000) {
+            const token = req.body?.admissionToken;
+
+            if (token) {
+                const savedStudent = await Student.findOne({
+                    admissionToken: token
+                });
+
+                if (savedStudent) {
+                    const savedReceipt = await Receipt.findOne({
+                        student: savedStudent._id,
+                        type: "admission"
+                    });
+
+                    if (savedReceipt) {
+                        return res.render(
+                            "admission/AdmissionRecept.ejs",
+                            {
+                                student: savedStudent,
+                                receipt: savedReceipt
+                            }
+                        );
+                    }
+                }
+            }
+
+            return res.status(409).send(
+                "This admission request has already been received. Please check the student list before trying again."
+            );
+        }
+
+        return res.status(500).send(
+            "Admission could not be completed. Please check the server logs before trying again."
         );
-        res.status(500).send(error);
-
     }
-
 };
+
+
 
 
 

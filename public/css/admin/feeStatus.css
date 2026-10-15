@@ -1,113 +1,57 @@
-/* =========================================================
-   SSC CLASSES - FEE STATUS PAGE
-========================================================= */
-
-:root {
-    --bg-main: #070b14;
-    --bg-card: #0d1321;
-    --bg-card-2: #111827;
-
-    --border: #1e293b;
-    --border-light: #263449;
-
-    --text-main: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-
-    --primary: #3b82f6;
-    --primary-dark: #2563eb;
-
-    --secondary: #7c3aed;
-    --cyan: #06b6d4;
-
-    --success: #22c55e;
-    --success-bg: rgba(34, 197, 94, 0.10);
-    --success-border: rgba(34, 197, 94, 0.25);
-
-    --danger: #ef4444;
-    --danger-bg: rgba(239, 68, 68, 0.10);
-    --danger-border: rgba(239, 68, 68, 0.25);
-
-    --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-
-    --gradient: linear-gradient(
-        135deg,
-        #06b6d4,
-        #3b82f6,
-        #7c3aed
-    );
-}
-
 
 /* =========================================================
-   PAGE
+   PAATHSHALA - FEE STATUS PAGE (LIGHT THEME)
 ========================================================= */
 
+/* PAGE */
 .fee-status-page {
     width: 100%;
     min-height: 100vh;
     padding: 30px;
-    background: var(--bg-main);
-    color: var(--text-main);
+    background: #f8fafc;
+    color: #0f172a;
 }
 
-
-/* =========================================================
-   PAGE HEADER
-========================================================= */
-
+/* PAGE HEADER */
 .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-bottom: 25px;
 }
 
 .page-header h1 {
     margin: 0 0 7px;
-
     font-size: 30px;
     font-weight: 700;
-
     letter-spacing: -0.5px;
+    color: #0f172a;
 }
 
 .page-header p {
     margin: 0;
-
-    color: var(--text-secondary);
+    color: #64748b;
     font-size: 14px;
 }
 
 .page-header strong {
-    color: var(--text-main);
+    color: #0f172a;
 }
 
-
-/* =========================================================
-   FILTER CARD
-========================================================= */
-
+/* FILTER CARD */
 .filter-card {
     width: 100%;
-
     padding: 20px;
-
     margin-bottom: 25px;
-
-    background: var(--bg-card);
-
-    border: 1px solid var(--border);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 16px;
-
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .filter-group {
     display: flex;
     align-items: flex-end;
-
     gap: 16px;
 }
 
@@ -117,615 +61,385 @@
 
 .field label {
     display: block;
-
     margin-bottom: 8px;
-
-    color: var(--text-secondary);
-
+    color: #475569;
     font-size: 13px;
     font-weight: 600;
 }
 
 .field select {
     width: 100%;
-
     height: 46px;
-
     padding: 0 14px;
-
-    background: var(--bg-card-2);
-
-    color: var(--text-main);
-
-    border: 1px solid var(--border-light);
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
     border-radius: 10px;
-
     outline: none;
-
     font-size: 14px;
-
     cursor: pointer;
-
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field select:hover {
-    border-color: #334155;
+    border-color: #93c5fd;
 }
 
 .field select:focus {
-    border-color: var(--primary);
-
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-
-/* =========================================================
-   CHECK STATUS BUTTON
-========================================================= */
-
+/* CHECK STATUS BUTTON */
 .check-btn {
     height: 46px;
-
     padding: 0 25px;
-
     border: none;
     border-radius: 10px;
-
-    background: var(--gradient);
-
-    color: white;
-
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
-
     white-space: nowrap;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .check-btn:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 25px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
 }
 
 .check-btn:active {
     transform: translateY(0);
 }
 
-
-/* =========================================================
-   SUMMARY
-========================================================= */
-
+/* SUMMARY */
 .summary {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 20px;
-
     margin-bottom: 30px;
 }
 
 .summary-card {
     display: flex;
     align-items: center;
-
     gap: 16px;
-
     padding: 20px;
-
-    background: var(--bg-card);
-
-    border: 1px solid var(--border);
-
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 16px;
-
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .summary-icon {
     width: 52px;
     height: 52px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
-
     border-radius: 14px;
-
     font-size: 23px;
 }
 
 .paid-summary .summary-icon {
-    background: var(--success-bg);
-
-    border: 1px solid var(--success-border);
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
 }
 
 .due-summary .summary-icon {
-    background: var(--danger-bg);
-
-    border: 1px solid var(--danger-border);
+    background: #fee2e2;
+    border: 1px solid #fecaca;
 }
 
 .summary-card span {
     display: block;
-
     margin-bottom: 5px;
-
-    color: var(--text-secondary);
-
+    color: #64748b;
     font-size: 13px;
 }
 
 .summary-card strong {
     display: block;
-
-    color: var(--text-main);
-
+    color: #0f172a;
     font-size: 25px;
 }
 
-
-/* =========================================================
-   PAYMENT SECTION
-========================================================= */
-
+/* PAYMENT SECTION */
 .payment-section {
     width: 100%;
-
     margin-bottom: 30px;
-
-    background: var(--bg-card);
-
-    border: 1px solid var(--border);
-
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 18px;
-
     overflow: hidden;
-
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
 }
 
-
-/* =========================================================
-   SECTION HEADER
-========================================================= */
-
+/* SECTION HEADER */
 .section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 20px 22px;
-
-    border-bottom: 1px solid var(--border);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(59, 130, 246, 0.06),
-            rgba(124, 58, 237, 0.05)
-        );
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
 }
 
 .section-header h2 {
     margin: 0 0 5px;
-
     font-size: 19px;
     font-weight: 700;
+    color: #0f172a;
 }
 
 .section-header p {
     margin: 0;
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 13px;
 }
 
 .count-badge {
     min-width: 38px;
     height: 30px;
-
     padding: 0 10px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 20px;
-
-    background: var(--bg-card-2);
-
-    border: 1px solid var(--border-light);
-
-    color: var(--text-main);
-
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
     font-size: 13px;
     font-weight: 700;
 }
 
-
-/* =========================================================
-   TABLE SCROLLING
-========================================================= */
-
+/* TABLE SCROLLING */
 .table-wrapper {
     width: 100%;
-
-    /*
-       Important:
-       Table section will scroll after
-       550px height.
-    */
     max-height: 550px;
-
     overflow-y: auto;
     overflow-x: auto;
-
     position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
 }
 
-
-/* =========================================================
-   TABLE
-========================================================= */
-
+/* TABLE */
 .fee-table {
     width: 100%;
-
     min-width: 850px;
-
     border-collapse: separate;
     border-spacing: 0;
-
-    color: var(--text-main);
-
+    color: #334155;
     font-size: 14px;
 }
 
-
-/* =========================================================
-   TABLE HEADER
-========================================================= */
-
+/* TABLE HEADER */
 .fee-table thead {
     position: sticky;
     top: 0;
-
     z-index: 10;
 }
 
 .fee-table thead th {
     padding: 15px 16px;
-
-    background: #111827;
-
-    border-bottom: 1px solid var(--border-light);
-
-    color: #cbd5e1;
-
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
     font-size: 12px;
     font-weight: 700;
-
     text-align: left;
-
     white-space: nowrap;
-
     text-transform: uppercase;
-
     letter-spacing: 0.4px;
 }
 
-
-/* =========================================================
-   TABLE BODY
-========================================================= */
-
+/* TABLE BODY */
 .fee-table tbody td {
     padding: 14px 16px;
-
-    border-bottom: 1px solid rgba(30, 41, 59, 0.75);
-
-    color: #cbd5e1;
-
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
     vertical-align: middle;
 }
 
 .fee-table tbody tr {
-    background: transparent;
-
+    background: #ffffff;
     transition: background 0.2s ease;
 }
 
 .fee-table tbody tr:hover {
-    background: rgba(59, 130, 246, 0.045);
+    background: #f8fbff;
 }
 
 .fee-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-
-/* =========================================================
-   STUDENT PHOTO
-========================================================= */
-
+/* STUDENT PHOTO */
 .student-photo {
     width: 45px;
     height: 45px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow: hidden;
-
     border-radius: 50%;
-
-    background: var(--bg-card-2);
-
-    border: 2px solid var(--border-light);
-
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
     flex-shrink: 0;
 }
 
 .student-photo img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-
     display: block;
 }
 
 .photo-placeholder {
     width: 100%;
     height: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: var(--gradient);
-
-    color: white;
-
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
     font-size: 17px;
     font-weight: 700;
 }
 
-
-/* =========================================================
-   STUDENT NAME
-========================================================= */
-
+/* STUDENT NAME */
 .student-name {
     display: flex;
-
     flex-direction: column;
-
     gap: 4px;
-
     min-width: 150px;
 }
 
 .student-name strong {
-    color: var(--text-main);
-
+    color: #0f172a;
     font-size: 14px;
-
     font-weight: 600;
 }
 
 .student-name span {
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 11px;
-
     font-weight: 500;
 }
 
-
-/* =========================================================
-   FEE AMOUNT
-========================================================= */
-
+/* FEE AMOUNT */
 .fee-amount {
-    color: #e2e8f0;
-
+    color: #334155;
     font-size: 14px;
-
     white-space: nowrap;
 }
 
-
-/* =========================================================
-   PAID AMOUNT
-========================================================= */
-
+/* PAID AMOUNT */
 .paid-amount {
-    color: var(--success);
-
+    color: #15803d;
     font-size: 14px;
-
     white-space: nowrap;
 }
 
-
-/* =========================================================
-   DUE AMOUNT
-========================================================= */
-
+/* DUE AMOUNT */
 .due-amount {
-    color: var(--danger);
-
+    color: #dc2626;
     font-size: 14px;
-
     white-space: nowrap;
 }
 
-
-/* =========================================================
-   STATUS
-========================================================= */
-
+/* STATUS */
 .status {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-width: 65px;
-
     padding: 6px 10px;
-
     border-radius: 20px;
-
     font-size: 10px;
-
     font-weight: 800;
-
     letter-spacing: 0.5px;
 }
 
 .status.paid {
-    color: #4ade80;
-
-    background: var(--success-bg);
-
-    border: 1px solid var(--success-border);
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
 }
 
 .status.due {
-    color: #f87171;
-
-    background: var(--danger-bg);
-
-    border: 1px solid var(--danger-border);
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
 }
 
-
-/* =========================================================
-   EMPTY STATE
-========================================================= */
-
+/* EMPTY STATE */
 .empty-state {
     min-height: 260px;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     padding: 40px 20px;
-
     text-align: center;
 }
 
 .empty-state > div {
     width: 65px;
     height: 65px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     margin-bottom: 15px;
-
     border-radius: 18px;
-
-    background: var(--bg-card-2);
-
-    border: 1px solid var(--border);
-
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
     font-size: 28px;
 }
 
 .empty-state h3 {
     margin: 0 0 7px;
-
-    color: var(--text-main);
-
+    color: #0f172a;
     font-size: 17px;
 }
 
 .empty-state p {
     margin: 0;
-
     max-width: 400px;
-
-    color: var(--text-muted);
-
+    color: #64748b;
     font-size: 13px;
-
     line-height: 1.6;
 }
 
-
-/* =========================================================
-   CUSTOM SCROLLBAR
-========================================================= */
-
-/* Chrome / Edge / Safari */
-
+/* CUSTOM SCROLLBAR - CHROME / EDGE / SAFARI */
 .table-wrapper::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 
 .table-wrapper::-webkit-scrollbar-track {
-    background: #0a0f1a;
+    background: #f1f5f9;
 }
 
 .table-wrapper::-webkit-scrollbar-thumb {
-    background: #334155;
-
+    background: #cbd5e1;
     border-radius: 20px;
 }
 
 .table-wrapper::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    background: #94a3b8;
 }
 
-
-/* =========================================================
-   FIREFOX SCROLLBAR
-========================================================= */
-
-.table-wrapper {
-    scrollbar-width: thin;
-
-    scrollbar-color:
-        #334155
-        #0a0f1a;
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
+/* MOBILE */
 @media (max-width: 768px) {
-
     .fee-status-page {
         padding: 18px 12px;
     }
-
-
-    /* Header */
 
     .page-header {
         margin-bottom: 18px;
@@ -739,20 +453,14 @@
         font-size: 12px;
     }
 
-
-    /* Filter */
-
     .filter-card {
         padding: 15px;
-
         border-radius: 14px;
     }
 
     .filter-group {
         flex-direction: column;
-
         align-items: stretch;
-
         gap: 13px;
     }
 
@@ -760,14 +468,9 @@
         width: 100%;
     }
 
-
-    /* Summary */
-
     .summary {
         grid-template-columns: 1fr;
-
         gap: 12px;
-
         margin-bottom: 20px;
     }
 
@@ -778,7 +481,6 @@
     .summary-icon {
         width: 45px;
         height: 45px;
-
         font-size: 20px;
     }
 
@@ -786,12 +488,8 @@
         font-size: 22px;
     }
 
-
-    /* Section */
-
     .payment-section {
         margin-bottom: 20px;
-
         border-radius: 14px;
     }
 
@@ -807,16 +505,9 @@
         font-size: 11px;
     }
 
-
-    /*
-       Smaller table height on mobile
-       so both sections remain manageable.
-    */
-
     .table-wrapper {
         max-height: 450px;
     }
-
 
     .fee-table {
         min-width: 850px;
@@ -824,16 +515,12 @@
 
     .fee-table thead th {
         padding: 13px 12px;
-
         font-size: 10px;
     }
 
     .fee-table tbody td {
         padding: 12px;
     }
-
-
-    /* Photo */
 
     .student-photo {
         width: 40px;
@@ -844,9 +531,6 @@
         font-size: 15px;
     }
 
-
-    /* Student */
-
     .student-name strong {
         font-size: 13px;
     }
@@ -856,13 +540,8 @@
     }
 }
 
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
+/* SMALL MOBILE */
 @media (max-width: 480px) {
-
     .fee-status-page {
         padding: 15px 9px;
     }
@@ -877,26 +556,22 @@
 
     .field select {
         height: 43px;
-
         font-size: 13px;
     }
 
     .check-btn {
         height: 43px;
-
         font-size: 13px;
     }
 
     .summary-card {
         gap: 12px;
-
         padding: 14px;
     }
 
     .summary-icon {
         width: 42px;
         height: 42px;
-
         border-radius: 12px;
     }
 
@@ -907,7 +582,6 @@
     .count-badge {
         min-width: 34px;
         height: 28px;
-
         font-size: 12px;
     }
 
@@ -916,13 +590,8 @@
     }
 }
 
-
-/* =========================================================
-   LARGE SCREENS
-========================================================= */
-
+/* LARGE SCREENS */
 @media (min-width: 1400px) {
-
     .fee-status-page {
         padding: 35px;
     }

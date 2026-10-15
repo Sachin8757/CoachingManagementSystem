@@ -75,7 +75,12 @@ const studentSchema = new mongoose.Schema(
             type: Date,
             default: Date.now
         },
-
+        
+        admissionToken: {
+            type: String,
+            unique: true,
+            sparse: true
+        },
 
         // ==============================
         // MONTHLY FEES
