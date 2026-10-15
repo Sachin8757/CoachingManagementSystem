@@ -45,36 +45,70 @@
      SEARCH
 ======================================= -->
 
+
 <section class="attendance-tools">
 
-    <div class="search-box">
+    <div class="attendance-filters">
 
-        <span class="search-icon">⌕</span>
+        <!-- CLASS FILTER -->
+        <div class="class-filter">
+            <label for="classFilter">Select Class</label>
 
-        <input
-            type="text"
-            id="studentSearch"
-            placeholder="Search by Student ID, Name or Father Name..."
-            autocomplete="off"
-        >
+            <select id="classFilter">
+                <option value="">All Classes</option>
 
-        <button
-            type="button"
-            id="clearSearch"
-            class="clear-search"
-            style="display: none;"
-        >
-            ×
-        </button>
+                <% 
+                    const classList = [...new Set(
+                        students.map(student => student.classs)
+                            .filter(Boolean)
+                    )].sort((a, b) =>
+                        String(a).localeCompare(String(b), undefined, {
+                            numeric: true
+                        })
+                    );
+                %>
+
+                <% classList.forEach(className => { %>
+                    <option value="<%= className %>">
+                        Class <%= className %>
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                id="studentSearch"
+                placeholder="Search by Student ID, Name or Father Name..."
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="clearSearch"
+                class="clear-search"
+                style="display: none;"
+            >
+                ×
+            </button>
+
+        </div>
 
     </div>
 
+    <!-- STUDENT COUNT -->
     <div class="student-count">
         Showing <strong id="visibleCount"><%= students.length %></strong>
-        of <strong><%= students.length %></strong> students
+        of <strong id="totalCount"><%= students.length %></strong> students
     </div>
 
 </section>
+
 
 
 <!-- ======================================
@@ -127,9 +161,10 @@
 
                     <tr
                         class="student-row"
-                        data-name="<%= student.name.toLowerCase() %>"
-                        data-student-id="<%= student.studentID.toLowerCase() %>"
-                        data-father-name="<%= student.fatherName.toLowerCase() %>"
+                        data-name="<%= (student.name || '').toLowerCase() %>"
+                        data-student-id="<%= (student.studentID || '').toLowerCase() %>"
+                        data-father-name="<%= (student.fatherName || '').toLowerCase() %>"
+                        data-class="<%= String(student.classs || '').trim() %>"
                     >
 
                         <!-- NUMBER -->
@@ -267,99 +302,75 @@
 ====================================== -->
 
 <script>
+const searchInput = document.getElementById("studentSearch");
+const clearSearch = document.getElementById("clearSearch");
+const classFilter = document.getElementById("classFilter");
 
-    const searchInput = document.getElementById("studentSearch");
-
-    const clearSearch = document.getElementById("clearSearch");
-
-    const studentRows = document.querySelectorAll(".student-row");
-
-    const visibleCount = document.getElementById("visibleCount");
-
-    const noSearchResult = document.getElementById("noSearchResult");
+const studentRows = document.querySelectorAll(".student-row");
+const visibleCount = document.getElementById("visibleCount");
+const totalCount = document.getElementById("totalCount");
+const noSearchResult = document.getElementById("noSearchResult");
 
 
-    searchInput.addEventListener("input", function () {
+function filterStudents() {
+    const searchValue = searchInput.value.toLowerCase().trim();
 
-        const searchValue = this.value
-            .toLowerCase()
-            .trim();
+    const selectedClass = String(classFilter.value || "")
+        .trim()
+        .toLowerCase();
 
+    let count = 0;
 
-        let count = 0;
+    studentRows.forEach(row => {
+        const name = row.dataset.name || "";
+        const studentID = row.dataset.studentId || "";
+        const fatherName = row.dataset.fatherName || "";
 
+        const studentClass = String(row.dataset.class || "")
+            .trim()
+            .toLowerCase();
 
-        studentRows.forEach(row => {
+        const matchesSearch =
+            name.includes(searchValue) ||
+            studentID.includes(searchValue) ||
+            fatherName.includes(searchValue);
 
-            const name = row.dataset.name;
+        const matchesClass =
+            selectedClass === "" ||
+            studentClass === selectedClass;
 
-            const studentID = row.dataset.studentId;
+        const matched = matchesSearch && matchesClass;
 
-            const fatherName = row.dataset.fatherName;
+        row.style.display = matched ? "" : "none";
 
-
-            const matched =
-                name.includes(searchValue) ||
-                studentID.includes(searchValue) ||
-                fatherName.includes(searchValue);
-
-
-            if (matched) {
-
-                row.style.display = "";
-
-                count++;
-
-            } else {
-
-                row.style.display = "none";
-
-            }
-
-        });
-
-
-        visibleCount.textContent = count;
-
-
-        // Show / hide clear button
-
-        if (searchValue.length > 0) {
-
-            clearSearch.style.display = "block";
-
-        } else {
-
-            clearSearch.style.display = "none";
-
-        }
-
-
-        // Show no-result message
-
-        if (count === 0 && searchValue !== "") {
-
-            noSearchResult.style.display = "table-row";
-
-        } else {
-
-            noSearchResult.style.display = "none";
-
-        }
-
+        if (matched) count++;
     });
 
+    visibleCount.textContent = count;
 
-    // Clear search
+    clearSearch.style.display =
+        searchValue ? "block" : "none";
 
-    clearSearch.addEventListener("click", function () {
+    noSearchResult.style.display =
+        count === 0 ? "table-row" : "none";
+}
 
-        searchInput.value = "";
 
-        searchInput.dispatchEvent(new Event("input"));
+// Search
+searchInput.addEventListener("input", filterStudents);
 
-        searchInput.focus();
+// Class dropdown
+classFilter.addEventListener("change", filterStudents);
 
-    });
+// Clear search only; selected class remains active
+clearSearch.addEventListener("click", function () {
+    searchInput.value = "";
+    filterStudents();
+    searchInput.focus();
+});
+
+// Initial filtering
+filterStudents();
+
 
 </script>
