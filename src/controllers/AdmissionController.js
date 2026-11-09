@@ -1,5 +1,7 @@
 const Student = require("../Models/Student.js");
 const Receipt = require("../Models/Receipt.js");
+
+
 // ========================================
 // GET ADMISSION PAGE
 // ========================================
