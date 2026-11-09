@@ -194,3 +194,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const sidebar = document.getElementById("adminSidebar");
+
+    if (!menuBtn || !sidebar) {
+        console.error("Mobile menu button or sidebar not found!");
+        return;
+    }
+
+    menuBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+
+        console.log("Sidebar active:", sidebar.classList.contains("active"));
+    });
+});
