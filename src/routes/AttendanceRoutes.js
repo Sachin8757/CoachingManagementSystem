@@ -9,8 +9,11 @@ const AttendanceController=require("../controllers/AttendanceController.js")
 
 
 // Make Attendance Routes
-app.get("/attendance",isAdmin,AttendanceController.getAttendancePage);
-app.post("/attendance/:studentID/present",isAdmin,AttendanceController.markPresent)
+
+app.get("/attendance", AttendanceController.getAttendancePage);
+
+app.post("/attendance/bulk",AttendanceController.bulkMarkAttendance);
+
 
 app.get("/report",isAdmin,AttendanceController.getStudentAttendanceReport);
 

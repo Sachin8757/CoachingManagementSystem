@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const attendanceSchema = new mongoose.Schema(
@@ -42,13 +43,11 @@ const attendanceSchema = new mongoose.Schema(
     }
 );
 
-
-// Prevent duplicate attendance
-// for the same student on the same date
+// One attendance record per student per calendar date.
+// Date is stored at the start of the day by the bulk controller.
 attendanceSchema.index(
     { studentID: 1, date: 1 },
     { unique: true }
 );
-
 
 module.exports = mongoose.model("Attendance", attendanceSchema);

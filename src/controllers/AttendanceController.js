@@ -5,12 +5,9 @@ const Attendance = require("../Models/Attendance");
 // SHOW ATTENDANCE PAGE
 // ==========================================
 
+
 exports.getAttendancePage = async (req, res) => {
     try {
-
-        // ==========================================
-        // TODAY'S DATE
-        // ==========================================
 
         const now = new Date();
 
@@ -20,49 +17,34 @@ exports.getAttendancePage = async (req, res) => {
         const endOfDay = new Date(now);
         endOfDay.setHours(23, 59, 59, 999);
 
+        // Get all active students
+        const students = await Student.find({
+            status: "active"
+        })
+            .sort({ studentID: 1 })
+            .lean();
 
-        // ==========================================
-        // GET STUDENTS WHO ARE ALREADY PRESENT TODAY
-        // ==========================================
-
-        const todayAttendance = await Attendance.find({
+        // Get all attendance records for today
+        const records = await Attendance.find({
             date: {
                 $gte: startOfDay,
                 $lte: endOfDay
-            },
-            status: "Present"
-        }).select("student");
-
-
-        // Get their Student ObjectIds
-        const presentStudentIds = todayAttendance.map(
-            attendance => attendance.student
-        );
-
-
-        // ==========================================
-        // GET ACTIVE STUDENTS
-        // EXCLUDE TODAY'S PRESENT STUDENTS
-        // ==========================================
-
-        const students = await Student.find({
-            status: "active",
-            _id: {
-                $nin: presentStudentIds
             }
-        }).sort({
-            studentID: 1
+        })
+            .select("studentID status")
+            .lean();
+
+        // Build attendance map
+        const attendanceMap = {};
+
+        records.forEach(record => {
+            attendanceMap[record.studentID] = record.status;
         });
-
-
-        // ==========================================
-        // SEND TO EJS
-        // ==========================================
 
         res.render("admin/attendance", {
-            students
+            students,
+            attendanceMap
         });
-
 
     } catch (error) {
 
@@ -72,69 +54,154 @@ exports.getAttendancePage = async (req, res) => {
     }
 };
 
+
 // ==========================================
-// MARK STUDENT PRESENT
+// BULK MARK ATTENDANCE
 // ==========================================
 
-exports.markPresent = async (req, res) => {
+exports.bulkMarkAttendance = async (req, res) => {
     try {
-        const { studentID } = req.params;
-        // Find student
-        const student = await Student.findOne({
-            studentID: studentID
-        });
-        if (!student) {
-            return res.status(404).send("Student not found");
+
+        const { classs, records } = req.body;
+
+        if (
+            !classs ||
+            !Array.isArray(records) ||
+            records.length === 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please select a class and mark attendance."
+            });
         }
-        // ==========================================
-        // CURRENT DATE
-        // ==========================================
+
+        const studentIDs = records.map(record =>
+            String(record.studentID || "").trim()
+        );
+
+        // Prevent empty or duplicate IDs
+        if (
+            studentIDs.some(id => !id) ||
+            new Set(studentIDs).size !== studentIDs.length
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or duplicate student records."
+            });
+        }
+
+        // Validate attendance status
+        const validStatuses = ["Present", "Absent"];
+
+        if (records.some(record =>
+            !validStatuses.includes(record.status)
+        )) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid attendance status."
+            });
+        }
+
+        // Fetch students from selected class
+        const students = await Student.find({
+            status: "active",
+            classs: classs
+        })
+            .select("_id studentID classs")
+            .lean();
+
+        if (!students.length) {
+            return res.status(404).json({
+                success: false,
+                message: "No active students found in this class."
+            });
+        }
+
+        // Verify submitted list against database
+        const submittedIDs = new Set(studentIDs);
+
+        if (
+            students.length !== records.length ||
+            students.some(student =>
+                !submittedIDs.has(student.studentID)
+            )
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Student list does not match the selected class. Refresh and try again."
+            });
+        }
+
+        const statusMap = new Map(
+            records.map(record => [
+                String(record.studentID).trim(),
+                record.status
+            ])
+        );
+
+        // Today's date range
         const now = new Date();
-        const month = now.getMonth() + 1;
-        const year = now.getFullYear();
-        // ==========================================
-        // CHECK TODAY'S ATTENDANCE
-        // ==========================================
+
         const startOfDay = new Date(now);
         startOfDay.setHours(0, 0, 0, 0);
+
         const endOfDay = new Date(now);
         endOfDay.setHours(23, 59, 59, 999);
-        const alreadyMarked = await Attendance.findOne({
-            student: student._id,
-            date: {
-                $gte: startOfDay,
-                $lte: endOfDay
+
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+
+        // Prepare bulk updates
+        const operations = students.map(student => ({
+
+            updateOne: {
+
+                filter: {
+                    student: student._id,
+                    date: {
+                        $gte: startOfDay,
+                        $lte: endOfDay
+                    }
+                },
+
+                update: {
+                    $set: {
+                        studentID: student.studentID,
+                        date: startOfDay,
+                        month,
+                        year,
+                        status: statusMap.get(student.studentID)
+                    }
+                },
+
+                upsert: true
             }
-        });
-        if (alreadyMarked) {
-            return res.redirect("/attendance");
-        }
-        // ==========================================
-        // CREATE ATTENDANCE
-        // ==========================================
 
-        const attendance = new Attendance({
-            student: student._id,
-            studentID: student.studentID,
-            date: now,
-            month: month,
-            year: year,
-            status: "Present"
+        }));
 
+        await Attendance.bulkWrite(operations, {
+            ordered: true
         });
-        await attendance.save();
-        // ==========================================
-        // REDIRECT BACK
-        // ==========================================
-        res.redirect("/attendance");
+
+        return res.json({
+            success: true,
+            message: `Attendance saved successfully for ${students.length} students.`,
+            total: students.length
+        });
 
     } catch (error) {
 
-        console.error("Mark attendance error:", error);
+        console.error("Bulk attendance error:", error);
 
-        res.status(500).send("Unable to mark attendance");
+        res.status(500).json({
+            success: false,
+            message: "Unable to save attendance. Please try again."
+        });
     }
 };
+
+
+
 
 // ======================================================
 // STUDENT ATTENDANCE REPORT
