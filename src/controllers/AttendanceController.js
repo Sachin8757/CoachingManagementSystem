@@ -6,9 +6,9 @@ const Attendance = require("../Models/Attendance");
 // ==========================================
 
 
+
 exports.getAttendancePage = async (req, res) => {
     try {
-
         const now = new Date();
 
         const startOfDay = new Date(now);
@@ -24,7 +24,7 @@ exports.getAttendancePage = async (req, res) => {
             .sort({ studentID: 1 })
             .lean();
 
-        // Get all attendance records for today
+        // Get today's attendance
         const records = await Attendance.find({
             date: {
                 $gte: startOfDay,
@@ -34,7 +34,7 @@ exports.getAttendancePage = async (req, res) => {
             .select("studentID status")
             .lean();
 
-        // Build attendance map
+        // Build today's attendance map
         const attendanceMap = {};
 
         records.forEach(record => {
@@ -47,9 +47,7 @@ exports.getAttendancePage = async (req, res) => {
         });
 
     } catch (error) {
-
         console.error("Attendance page error:", error);
-
         res.status(500).send("Something went wrong");
     }
 };
@@ -59,9 +57,9 @@ exports.getAttendancePage = async (req, res) => {
 // BULK MARK ATTENDANCE
 // ==========================================
 
+
 exports.bulkMarkAttendance = async (req, res) => {
     try {
-
         const { classs, records } = req.body;
 
         if (
@@ -79,7 +77,7 @@ exports.bulkMarkAttendance = async (req, res) => {
             String(record.studentID || "").trim()
         );
 
-        // Prevent empty or duplicate IDs
+        // Validate IDs
         if (
             studentIDs.some(id => !id) ||
             new Set(studentIDs).size !== studentIDs.length
@@ -90,7 +88,7 @@ exports.bulkMarkAttendance = async (req, res) => {
             });
         }
 
-        // Validate attendance status
+        // Validate statuses
         const validStatuses = ["Present", "Absent"];
 
         if (records.some(record =>
@@ -117,18 +115,18 @@ exports.bulkMarkAttendance = async (req, res) => {
             });
         }
 
-        // Verify submitted list against database
-        const submittedIDs = new Set(studentIDs);
+        // Validate submitted students
+        const studentMap = new Map(
+            students.map(student => [
+                String(student.studentID).trim(),
+                student
+            ])
+        );
 
-        if (
-            students.length !== records.length ||
-            students.some(student =>
-                !submittedIDs.has(student.studentID)
-            )
-        ) {
+        if (studentIDs.some(id => !studentMap.has(id))) {
             return res.status(400).json({
                 success: false,
-                message: "Student list does not match the selected class. Refresh and try again."
+                message: "Invalid student list. Please refresh and try again."
             });
         }
 
@@ -151,11 +149,41 @@ exports.bulkMarkAttendance = async (req, res) => {
         const month = now.getMonth() + 1;
         const year = now.getFullYear();
 
-        // Prepare bulk updates
-        const operations = students.map(student => ({
+        // Find students already marked Present today
+        const alreadyPresent = await Attendance.find({
+            studentID: { $in: studentIDs },
+            date: {
+                $gte: startOfDay,
+                $lte: endOfDay
+            },
+            status: "Present"
+        })
+            .select("studentID")
+            .lean();
 
+        const alreadyPresentIDs = new Set(
+            alreadyPresent.map(record =>
+                String(record.studentID).trim()
+            )
+        );
+
+        // Exclude already-Present students
+        const pendingStudents = studentIDs
+            .filter(id => !alreadyPresentIDs.has(id))
+            .map(id => studentMap.get(id));
+
+        if (pendingStudents.length === 0) {
+            return res.json({
+                success: true,
+                message: "All submitted students are already marked Present.",
+                total: 0,
+                skipped: alreadyPresent.length
+            });
+        }
+
+        // Save only pending students
+        const operations = pendingStudents.map(student => ({
             updateOne: {
-
                 filter: {
                     student: student._id,
                     date: {
@@ -163,20 +191,19 @@ exports.bulkMarkAttendance = async (req, res) => {
                         $lte: endOfDay
                     }
                 },
-
                 update: {
                     $set: {
                         studentID: student.studentID,
                         date: startOfDay,
                         month,
                         year,
-                        status: statusMap.get(student.studentID)
+                        status: statusMap.get(
+                            String(student.studentID).trim()
+                        )
                     }
                 },
-
                 upsert: true
             }
-
         }));
 
         await Attendance.bulkWrite(operations, {
@@ -185,12 +212,12 @@ exports.bulkMarkAttendance = async (req, res) => {
 
         return res.json({
             success: true,
-            message: `Attendance saved successfully for ${students.length} students.`,
-            total: students.length
+            message: `Attendance saved for ${pendingStudents.length} students. ${alreadyPresent.length} already-Present students skipped.`,
+            total: pendingStudents.length,
+            skipped: alreadyPresent.length
         });
 
     } catch (error) {
-
         console.error("Bulk attendance error:", error);
 
         res.status(500).json({
@@ -199,6 +226,8 @@ exports.bulkMarkAttendance = async (req, res) => {
         });
     }
 };
+
+
 
 
 

@@ -223,28 +223,29 @@
                             <!-- ATTENDANCE BUTTONS -->
                             <td>
 
-                                <div
-                                    class="attendance-actions"
-                                    data-status="<%= attendanceMap[student.studentID] || 'Absent' %>"
+
+                            <div
+                                class="attendance-actions"
+                                data-status="<%= attendanceMap[student.studentID] || 'Absent' %>"
+                                data-saved-status="<%= attendanceMap[student.studentID] || 'NotMarked' %>"
+                            >
+                                <button
+                                    type="button"
+                                    class="attendance-status-btn present-btn"
+                                    data-status="Present"
                                 >
+                                    ✓ Present
+                                </button>
 
-                                    <button
-                                        type="button"
-                                        class="attendance-status-btn present-btn"
-                                        data-status="Present"
-                                    >
-                                        ✓ Present
-                                    </button>
+                                <button
+                                    type="button"
+                                    class="attendance-status-btn absent-btn"
+                                    data-status="Absent"
+                                >
+                                    ✕ Absent
+                                </button>
+                            </div>
 
-                                    <button
-                                        type="button"
-                                        class="attendance-status-btn absent-btn"
-                                        data-status="Absent"
-                                    >
-                                        ✕ Absent
-                                    </button>
-
-                                </div>
 
                             </td>
 
@@ -273,6 +274,7 @@
 
 </main>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -280,7 +282,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const clearSearch = document.getElementById("clearSearch");
     const classFilter = document.getElementById("classFilter");
 
-    const studentRows = [...document.querySelectorAll(".student-row")];
+    const studentRows = [
+        ...document.querySelectorAll(".student-row")
+    ];
 
     const visibleCount = document.getElementById("visibleCount");
     const totalCount = document.getElementById("totalCount");
@@ -291,26 +295,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const markAllPresent = document.getElementById("markAllPresent");
     const markAllAbsent = document.getElementById("markAllAbsent");
-    const submitAttendance = document.getElementById("submitAttendance");
 
+    const submitAttendance = document.getElementById("submitAttendance");
     const attendanceMessage = document.getElementById("attendanceMessage");
 
-    // Set a student's attendance status
+
+    // Get attendance box inside student row
+    function getAttendanceBox(row) {
+        return row.querySelector(".attendance-actions");
+    }
+
+
+    // Check whether student is already saved as Present
+    function isAlreadyPresent(row) {
+
+        const box = getAttendanceBox(row);
+
+        return box &&
+            box.dataset.savedStatus === "Present";
+    }
+
+
+    // Set attendance status
     function setAttendance(row, status) {
 
-        const box = row.querySelector(".attendance-actions");
+        const box = getAttendanceBox(row);
+
+        if (!box || isAlreadyPresent(row)) return;
 
         box.dataset.status = status;
 
-        box.querySelectorAll("button").forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.status === status
-            );
-        });
+        box.querySelectorAll(".attendance-status-btn")
+            .forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.status === status
+                );
+
+            });
     }
 
-    // Update attendance counts for selected class
+
+    // Update counts for pending students only
     function updateCounts() {
 
         let present = 0;
@@ -320,19 +347,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (row.dataset.classSelected !== "true") return;
 
-            const status = row.querySelector(
-                ".attendance-actions"
-            ).dataset.status;
+            // Ignore already Present students
+            if (isAlreadyPresent(row)) return;
 
-            if (status === "Present") present++;
-            else absent++;
+            const box = getAttendanceBox(row);
+            const status = box.dataset.status || "Absent";
+
+            if (status === "Present") {
+                present++;
+            } else {
+                absent++;
+            }
+
         });
 
         presentCount.textContent = present;
         absentCount.textContent = absent;
     }
 
-    // Filter students by class and search
+
+    // Filter students by class, search and saved attendance
     function filterStudents() {
 
         const searchValue = searchInput.value
@@ -344,55 +378,99 @@ document.addEventListener("DOMContentLoaded", function () {
             .toLowerCase();
 
         let count = 0;
+        let pendingCount = 0;
 
         studentRows.forEach(row => {
 
-            const name = row.dataset.name || "";
-            const studentID = (
-                row.dataset.studentId || ""
-            ).toLowerCase();
+            const name = (row.dataset.name || "")
+                .toLowerCase();
 
-            const fatherName = row.dataset.fatherName || "";
+            const studentID = (row.dataset.studentId || "")
+                .toLowerCase();
 
-            const studentClass = (
-                row.dataset.class || ""
-            ).trim().toLowerCase();
+            const fatherName = (row.dataset.fatherName || "")
+                .toLowerCase();
+
+            const studentClass = (row.dataset.class || "")
+                .trim()
+                .toLowerCase();
+
 
             const matchesSearch =
                 name.includes(searchValue) ||
                 studentID.includes(searchValue) ||
                 fatherName.includes(searchValue);
 
+
             const matchesClass =
                 selectedClass !== "" &&
                 studentClass === selectedClass;
 
-            const matched = matchesSearch && matchesClass;
 
-            row.style.display = matched ? "" : "none";
-
+            // Store class selection independently of search
             row.dataset.classSelected = matchesClass
                 ? "true"
                 : "false";
 
-            if (matched) count++;
+
+            // Check saved Present status from attendance-actions
+            const alreadyPresent = isAlreadyPresent(row);
+
+
+            // Count pending students
+            if (matchesClass && !alreadyPresent) {
+                pendingCount++;
+            }
+
+
+            // Show only matching students who are not Present
+            const matched =
+                matchesClass &&
+                matchesSearch &&
+                !alreadyPresent;
+
+            row.style.display = matched ? "" : "none";
+
+            if (matched) {
+                count++;
+            }
+
         });
+
 
         visibleCount.textContent = count;
 
-        clearSearch.style.display =
-            searchValue ? "block" : "none";
+        clearSearch.style.display = searchValue
+            ? "block"
+            : "none";
 
+
+        // No student message
         noSearchResult.style.display =
             selectedClass && count === 0
                 ? "table-row"
                 : "none";
 
+
+        if (selectedClass && pendingCount === 0) {
+
+            noSearchResult.querySelector("td").textContent =
+                "All students in this class are already marked Present.";
+
+        } else {
+
+            noSearchResult.querySelector("td").textContent =
+                "No student found matching your search.";
+
+        }
+
+
         submitAttendance.disabled =
-            !selectedClass || count === 0;
+            !selectedClass || pendingCount === 0;
 
         updateCounts();
     }
+
 
     // Individual Present / Absent buttons
     document.querySelectorAll(".attendance-status-btn")
@@ -402,13 +480,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const row = this.closest(".student-row");
 
+                if (isAlreadyPresent(row)) return;
+
                 setAttendance(row, this.dataset.status);
 
                 updateCounts();
+
             });
+
         });
 
-    // Mark all students of selected class Present
+
+    // Mark all pending students Present
     markAllPresent.addEventListener("click", function () {
 
         if (!classFilter.value) {
@@ -418,15 +501,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         studentRows.forEach(row => {
 
-            if (row.dataset.classSelected === "true") {
+            if (
+                row.dataset.classSelected === "true" &&
+                !isAlreadyPresent(row)
+            ) {
+
                 setAttendance(row, "Present");
+
             }
+
         });
 
         updateCounts();
     });
 
-    // Mark all students of selected class Absent
+
+    // Mark all pending students Absent
     markAllAbsent.addEventListener("click", function () {
 
         if (!classFilter.value) {
@@ -436,29 +526,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
         studentRows.forEach(row => {
 
-            if (row.dataset.classSelected === "true") {
+            if (
+                row.dataset.classSelected === "true" &&
+                !isAlreadyPresent(row)
+            ) {
+
                 setAttendance(row, "Absent");
+
             }
+
         });
 
         updateCounts();
     });
 
+
     // Search events
     searchInput.addEventListener("input", filterStudents);
 
+
+    // Class selection event
     classFilter.addEventListener("change", function () {
+
         attendanceMessage.textContent = "";
+
         filterStudents();
+
     });
 
+
+    // Clear search
     clearSearch.addEventListener("click", function () {
+
         searchInput.value = "";
+
         filterStudents();
+
         searchInput.focus();
+
     });
 
-    // Submit all attendance in one request
+
+    // Submit attendance
     submitAttendance.addEventListener("click", async function () {
 
         const selectedClass = classFilter.value;
@@ -468,24 +577,44 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Include every student in the selected class,
-        // even if hidden by search.
-        const classRows = studentRows.filter(row =>
-            row.dataset.class.trim().toLowerCase() ===
-            selectedClass.trim().toLowerCase()
-        );
+
+        // Get all students of selected class except saved Present students
+        const classRows = studentRows.filter(row => {
+
+            const studentClass = (row.dataset.class || "")
+                .trim()
+                .toLowerCase();
+
+            return (
+                studentClass === selectedClass.trim().toLowerCase() &&
+                !isAlreadyPresent(row)
+            );
+
+        });
+
 
         if (classRows.length === 0) {
-            alert("No students found in this class.");
+
+            alert("All students are already marked Present.");
+
+            filterStudents();
+
             return;
         }
 
-        const records = classRows.map(row => ({
-            studentID: row.dataset.studentId,
-            status: row.querySelector(
-                ".attendance-actions"
-            ).dataset.status
-        }));
+
+        // Prepare attendance records
+        const records = classRows.map(row => {
+
+            const box = getAttendanceBox(row);
+
+            return {
+                studentID: row.dataset.studentId,
+                status: box.dataset.status || "Absent"
+            };
+
+        });
+
 
         const present = records.filter(
             record => record.status === "Present"
@@ -493,42 +622,78 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const absent = records.length - present;
 
+
         const confirmed = confirm(
+
             `Submit attendance for ${selectedClass}?\n\n` +
-            `Total Students: ${records.length}\n` +
+            `Pending Students: ${records.length}\n` +
             `Present: ${present}\n` +
             `Absent: ${absent}`
+
         );
+
 
         if (!confirmed) return;
 
+
         submitAttendance.disabled = true;
         submitAttendance.textContent = "Saving...";
+
         attendanceMessage.textContent = "";
+
 
         try {
 
             const response = await fetch("/attendance/bulk", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     classs: selectedClass,
                     records
                 })
+
             });
+
 
             const result = await response.json();
 
+
             if (!response.ok || !result.success) {
+
                 throw new Error(
                     result.message || "Unable to save attendance."
                 );
+
             }
+
+
+            // IMPORTANT:
+            // Update saved status inside attendance-actions,
+            // NOT on the outer student-row.
+            classRows.forEach(row => {
+
+                const box = getAttendanceBox(row);
+
+                const currentStatus =
+                    box.dataset.status || "Absent";
+
+                box.dataset.savedStatus = currentStatus;
+
+            });
+
 
             attendanceMessage.textContent = result.message;
             attendanceMessage.style.color = "green";
+
+
+            // Hide newly Present students immediately
+            filterStudents();
+
 
         } catch (error) {
 
@@ -537,28 +702,47 @@ document.addEventListener("DOMContentLoaded", function () {
             attendanceMessage.textContent = error.message;
             attendanceMessage.style.color = "red";
 
+
         } finally {
 
-            submitAttendance.disabled = false;
             submitAttendance.textContent = "Submit Attendance";
+
+            filterStudents();
+
         }
+
     });
 
-    // Initialize saved statuses
+
+    // Initialize attendance status from EJS data
     studentRows.forEach(row => {
 
-        const box = row.querySelector(".attendance-actions");
+        const box = getAttendanceBox(row);
 
-        setAttendance(
-            row,
-            box.dataset.status || "Absent"
-        );
+        if (!box) return;
+
+        // Preserve saved status from database
+        const savedStatus = box.dataset.savedStatus || "NotMarked";
+
+        const currentStatus = box.dataset.status || "Absent";
+
+        // Keep saved status separate from editable status
+        box.dataset.savedStatus = savedStatus;
+
+        // Set button appearance
+        if (savedStatus !== "Present") {
+            setAttendance(row, currentStatus);
+        }
+
     });
+
 
     totalCount.textContent = studentRows.length;
 
-    // Initially ask teacher to select a class
+
+    // Initial page load
     filterStudents();
 
 });
 </script>
+

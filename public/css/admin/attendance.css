@@ -114,6 +114,8 @@
     font-weight: 650;
     cursor: pointer;
     transition: all 0.2s ease;
+    background-color: #2563eb;
+    color: white;
 }
 
 .mark-all-present {
