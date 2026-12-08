@@ -55,9 +55,9 @@ app.set("views", path.join(__dirname, "views"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({extended: true}));
-// app.use(AdminRoutes) // access Admin routes form routes/adminRoutes.js
-// app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
-// app.use(AttendanceRoutes)// access Attendance routes 
+app.use(AdminRoutes) // access Admin routes form routes/adminRoutes.js
+app.use(AdmissionRoutes) // access Admin routes form routes/Admission.js
+app.use(AttendanceRoutes)// access Attendance routes 
 app.use((req, res) => {
     res.status(404).render("error.ejs");
 });
